@@ -6,7 +6,7 @@ year:
 venue:
 status: to-read
 subjects: ["statistics"]
-topics: ["[[Gauss-Markov Assumptions]]", "[[Omitted Variable Bias]]", "[[Multicollinearity]]", "[[Heteroskedasticity and Robust Standard Errors]]", "[[Panel Regressions and Fixed Effects]]", "[[Endogeneity and Instrumental Variables]]"]
+topics: ["[[OLS Regression]]", "[[Gauss-Markov Assumptions]]", "[[Omitted Variable Bias]]", "[[Multicollinearity]]", "[[Heteroskedasticity and Robust Standard Errors]]", "[[Panel Regressions and Fixed Effects]]", "[[Endogeneity and Instrumental Variables]]"]
 rating:
 started:
 finished:
@@ -19,6 +19,7 @@ Jeffrey M. Wooldridge
 Clear treatment of regression assumptions and what breaks when they fail: heteroskedasticity, serial correlation, omitted variables, panel data.
 
 ## Key Topics
+- [[OLS Regression]]
 - [[Gauss-Markov Assumptions]]
 - [[Omitted Variable Bias]]
 - [[Multicollinearity]]

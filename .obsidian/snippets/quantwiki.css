@@ -50,6 +50,10 @@ body.theme-light,
   --qw-accent-rgb: 77, 82, 213;
 
   --hl2: hsla(45, 100%, 55%, 0.32);        /* ==highlight==: soft amber, not neon yellow */
+
+  /* Formulas: chalk green, a hue no heading or link uses (7.7:1 on white) */
+  --qw-math: #23572a;
+  --qw-math-rgb: 35, 87, 42;
 }
 
 body.theme-dark,
@@ -86,6 +90,10 @@ body.theme-dark,
   --qw-accent-rgb: 132, 144, 245;
 
   --hl2: hsla(40, 90%, 60%, 0.26);
+
+  /* Formulas: pistachio chalk on the ink page (9.4:1) */
+  --qw-math: #bde28d;
+  --qw-math-rgb: 189, 226, 141;
 }
 
 body {
@@ -228,11 +236,71 @@ body {
   --blockquote-border-color: var(--qw-accent-line);
 }
 
-/* Long display equations scroll sideways instead of overflowing the page */
-.markdown-rendered mjx-container[display="true"] {
+/* Formulas ------------------------------------------------------------------
+   Their own ink colour, a little larger than the text, inline maths on a faint
+   chip, and display equations in a card with a green spine. Long equations
+   scroll sideways inside the card. Tune the four variables below; set a
+   background to transparent to drop the chip or the card. */
+body {
+  --qw-math-inline-size: 1.07em;
+  --qw-math-block-size: 1.13em;
+  --qw-math-inline-bg: rgba(var(--qw-math-rgb), 0.07);
+  --qw-math-block-bg: rgba(var(--qw-math-rgb), 0.055);
+}
+body.theme-dark {
+  --qw-math-inline-bg: rgba(var(--qw-math-rgb), 0.09);
+  --qw-math-block-bg: rgba(var(--qw-math-rgb), 0.07);
+}
+
+/* Inline: $...$  (reading view: span.math.math-inline; Live Preview: span.math) */
+.math:not(.math-block) {
+  color: var(--qw-math);
+  font-size: var(--qw-math-inline-size);
+  padding: 0.04em 0.24em;
+  border-radius: 5px;
+  background-color: var(--qw-math-inline-bg);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Display: $$...$$ (reading view and Live Preview) */
+.math.math-block {
+  display: block;
+  margin: 0.9em 0;
+  padding: 0.2em 1.1em;
+  border-left: 3px solid rgba(var(--qw-math-rgb), 0.55);
+  border-radius: 10px;
+  background-color: var(--qw-math-block-bg);
+  color: var(--qw-math);
+  font-size: var(--qw-math-block-size);
+}
+.markdown-rendered .math-block > mjx-container[display="true"],
+.markdown-source-view.mod-cm6 .math-block > mjx-container {
+  margin: 0;
+  padding: 0.55em 0;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 2px 0;
+}
+/* Live Preview draws display maths as an embed block: keep the card's corners
+   on hover and use a small margin (large margins confuse the editor's layout) */
+.markdown-source-view.mod-cm6 .cm-embed-block.math-block,
+.markdown-source-view.mod-cm6 .cm-embed-block.math-block:not(.cm-table-widget):hover {
+  margin: 0.35em 0;
+  border-radius: 10px;
+}
+/* A display equation inside a callout or table sits a little tighter */
+:is(.callout-content, td, th) > .math.math-block,
+:is(.callout-content, td, th) .math.math-block {
+  margin: 0.6em 0;
+}
+
+/* While editing: the raw LaTeX in the maths colour, upright, with faint $ signs */
+.markdown-source-view.mod-cm6 .cm-math {
+  color: var(--qw-math);
+  font-style: normal;
+}
+.markdown-source-view.mod-cm6 span.cm-formatting-math {
+  color: var(--text-faint);
 }
 
 

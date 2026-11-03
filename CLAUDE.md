@@ -7,7 +7,10 @@ This folder is an Obsidian vault the user studies from to prepare for **buy-side
 
 ## Learner Profile
 - Goal: Quantitative Researcher, buy side.
-- Background: _not filled in yet_
+- Background: MSc in Control Theory, MSc in Financial Mathematics, PhD in Engineering. Currently a strat in the QIS (Quantitative Investment Strategies) team at Morgan Stanley (sell side), moving to buy-side QR.
+  - Likely strong already: linear algebra, optimisation, state-space/Kalman filtering, stochastic calculus and derivatives, systematic-strategy backtesting.
+  - Likely to need the most work: econometric inference with financial data, alpha research methodology (overfitting, out-of-sample design), cross-sectional/ML prediction, buy-side portfolio construction and risk.
+  - For topics in the strong areas, assess with `/quiz` before teaching from scratch. Use rigorous, graduate-level depth, and lean on control-theory and QIS analogies where they help.
 - Target firms and asset classes: _not filled in yet_
 - Time available: about 15–20 hours a week (assumed)
 - Plan start: 2026-11-02 (see `01-Curriculum/Study Plan.md`)

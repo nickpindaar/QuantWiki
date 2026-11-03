@@ -6,7 +6,7 @@ year: 2009
 venue:
 status: to-read
 subjects: ["machine-learning", "statistics"]
-topics: ["[[Bias-Variance Tradeoff]]", "[[Ridge Regression]]", "[[Lasso and Elastic Net]]", "[[Gradient Boosting]]"]
+topics: ["[[OLS Regression]]", "[[Bias-Variance Tradeoff]]", "[[Ridge Regression]]", "[[Lasso and Elastic Net]]", "[[Gradient Boosting]]"]
 rating:
 started:
 finished:
@@ -19,6 +19,7 @@ Trevor Hastie, Robert Tibshirani, Jerome Friedman · 2009
 The rigorous companion to ISL: the theory behind regularization, boosting and model selection.
 
 ## Key Topics
+- [[OLS Regression]]
 - [[Bias-Variance Tradeoff]]
 - [[Ridge Regression]]
 - [[Lasso and Elastic Net]]
