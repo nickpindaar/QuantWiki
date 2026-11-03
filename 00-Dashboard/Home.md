@@ -1,95 +1,287 @@
 ---
 type: dashboard
+cssclasses:
+  - qw-home
 ---
-# Quant Research Prep
+```dataviewjs
+// Hero and roadmap: read-only. Uses the Study Plan start date and the tracking fields.
+const DT = dv.luxon.DateTime;
+const now = DT.now();
+const today = now.startOf("day");
+const asDate = v => !v ? null : (v.isLuxonDateTime ? v : DT.fromISO(String(v)));
+const onOrBefore = (v, d) => { const x = asDate(v); return !!x && x.isValid && x.startOf("day") <= d; };
+const pct = (x, n) => n ? Math.round(100 * x / n) : 0;
+const width = v => v ? `max(${v}%, 6px)` : "0";
+const link = (parent, path, text, cls) => {
+  const el = dv.el("span", dv.fileLink(path, false, text), cls ? { cls } : undefined);
+  parent.appendChild(el);
+  return el;
+};
 
-[[Study Plan]] · [[Knowledge Gaps]] · [[Mistakes]]
+// Plan clock
+let start = asDate(dv.page("01-Curriculum/Study Plan")?.start_date);
+start = (start && start.isValid ? start : today).startOf("day");
+const end = start.plus({ months: 6 }).startOf("month").minus({ days: 1 });
+const totalDays = Math.round(end.diff(start, "days").days) + 1;
+const dayN = Math.round(today.diff(start, "days").days) + 1;
+const phase = Math.min(6, Math.max(1, (today.year - start.year) * 12 + today.month - start.month + 1));
+const PHASES = ["Foundations", "Statistics & Time Series", "ML & Research Methods",
+                "Factors & Portfolios", "Markets & Derivatives", "Interview Prep"];
 
-> [!tip] Daily loop
-> Open Claude Code in this vault, then: `/today` → `/quiz due` → `/learn` the next topic → `/problem`.
+// Numbers
+const topics = dv.pages('"02-Topics"').where(p => p.type === "topic");
+const problems = dv.pages('"03-Problems"').where(p => p.type === "problem");
+const due = topics.where(p => onOrBefore(p.next_review, today)).length;
+const retry = problems.where(p => onOrBefore(p.next_attempt, today) ||
+  ((p.result === "failed" || p.result === "partial") && !p.next_attempt)).length;
+const weak = topics.where(p => (p.confidence ?? 0) >= 1 && (p.confidence ?? 0) <= 2).length;
+const total = topics.length;
+const started = topics.where(p => p.status !== "not-started").length;
+const ready = topics.where(p => (p.confidence ?? 0) >= 4).length;
+const sum = key => topics.array().reduce((s, p) => s + (Number(p[key]) || 0), 0);
+const asked = sum("gap_count"), mistakes = sum("mistake_count");
+const logged = new Set(dv.pages('"06-Log/Daily"').array().map(p => p.file.name));
+let streak = 0;
+for (let d = logged.has(today.toISODate()) ? today : today.minus({ days: 1 });
+     logged.has(d.toISODate()); d = d.minus({ days: 1 })) streak++;
+const rank = p => ({ high: 1, medium: 2 })[p.priority] ?? 3;
+const nextUp = topics.where(p => p.status === "not-started").array().sort((a, b) =>
+  (a.phase ?? 99) - (b.phase ?? 99) || rank(a) - rank(b) || (a.order ?? 999) - (b.order ?? 999))[0];
+
+// Hero
+const hero = dv.container.createDiv({ cls: "qw-hero" });
+
+// Background: a random walk, seeded by today's date
+let seed = Number(today.toFormat("yyyyLLdd"));
+const rand = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+const N = 120, W = 1000, H = 200, ys = [];
+for (let i = 0, y = 0; i < N; i++) ys.push(y += rand() + rand() + rand() - 1.5 + 0.05);
+const lo = Math.min(...ys), hi = Math.max(...ys);
+const pts = ys.map((v, i) =>
+  `${(i * W / (N - 1)).toFixed(1)},${(H - 8 - (v - lo) / ((hi - lo) || 1) * (H - 24)).toFixed(1)}`);
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+const gid = "qw-walk-" + Math.random().toString(36).slice(2, 8);
+svg.setAttribute("class", "qw-hero-walk");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.setAttribute("preserveAspectRatio", "none");
+svg.innerHTML =
+  `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">` +
+  `<stop offset="0" stop-color="currentColor" stop-opacity="0.2"/>` +
+  `<stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>` +
+  `<path d="M${pts.join(" L")} L${W},${H} L0,${H} Z" fill="url(#${gid})"/>` +
+  `<path class="qw-walk-line" d="M${pts.join(" L")}"/>`;
+hero.appendChild(svg);
+
+const greet = now.hour < 5 ? "Burning the midnight oil" : now.hour < 12 ? "Good morning"
+            : now.hour < 18 ? "Good afternoon" : "Good evening";
+hero.createDiv({ cls: "qw-eyebrow", text: `${greet} · ${now.toFormat("cccc d LLLL yyyy")}` });
+hero.createDiv({ cls: "qw-title", text: "Quant Research Prep" });
+
+const sub = hero.createDiv({ cls: "qw-subtitle" });
+if (dayN < 1) {
+  sub.setText(`The plan starts on ${start.toFormat("cccc d LLLL")}, in ${1 - dayN} day${dayN === 0 ? "" : "s"}.`);
+} else if (dayN > totalDays) {
+  sub.setText(`All ${totalDays} days of the plan are behind you. Keep reviewing and keep solving problems.`);
+} else {
+  sub.createEl("strong", { text: `Day ${dayN} of ${totalDays}` });
+  sub.appendText(` · Phase ${phase}: ${PHASES[phase - 1]} · ${totalDays - dayN} days left`);
+}
+
+const pace = hero.createDiv({ cls: "qw-pace" });
+for (const [label, v, cls] of [
+  ["Plan elapsed", Math.min(100, Math.max(0, pct(dayN, totalDays))), "is-time"],
+  ["Topics started", pct(started, total), ""],
+  ["Interview-ready", pct(ready, total), ""],
+]) {
+  pace.createSpan({ text: label });
+  pace.createDiv({ cls: "qw-bar " + cls }).createSpan().style.width = width(v);
+  pace.createSpan({ cls: "qw-pace-pct", text: v + "%" });
+}
+
+const focus = hero.createDiv({ cls: "qw-focus" });
+focus.createSpan({ cls: "qw-focus-label", text: "Next" });
+if (due) {
+  focus.createEl("strong", { text: `${due} review${due === 1 ? "" : "s"} due` });
+  focus.appendText(": run ");
+  focus.createEl("code", { text: "/quiz due" });
+  focus.appendText(nextUp ? ", then learn " : ".");
+} else {
+  focus.appendText(nextUp ? "No reviews due. Learn " : "No reviews due. ");
+}
+if (nextUp) {
+  link(focus, nextUp.file.path, nextUp.file.name);
+  focus.appendText(" with ");
+  focus.createEl("code", { text: `/learn ${nextUp.file.name}` });
+  focus.appendText(".");
+} else {
+  focus.appendText("Every topic is started: work on weak spots with ");
+  focus.createEl("code", { text: "/quiz weak" });
+  focus.appendText(".");
+}
+if (retry) {
+  focus.appendText(` ${retry} problem${retry === 1 ? "" : "s"} to retry: `);
+  focus.createEl("code", { text: "/problem retry" });
+  focus.appendText(".");
+}
+
+const nav = hero.createDiv({ cls: "qw-nav" });
+for (const [path, text] of [
+  ["01-Curriculum/Study Plan.md", "Study Plan"],
+  ["00-Dashboard/Knowledge Gaps.md", "Knowledge Gaps"],
+  ["00-Dashboard/Mistakes.md", "Mistakes"],
+  [`06-Log/Daily/${today.toISODate()}.md`, "Today's log"],
+  [`06-Log/Questions/${today.toISODate()} Questions.md`, "Today's questions"],
+]) if (dv.page(path)) link(nav, path, text, "qw-pill");
+
+const stats = hero.createDiv({ cls: "qw-stats" });
+const stat = (value, label, note, mod) => {
+  const t = stats.createDiv({ cls: mod ? `qw-stat is-${mod}` : "qw-stat" });
+  t.createDiv({ cls: "qw-stat-value", text: String(value) });
+  t.createDiv({ cls: "qw-stat-label", text: label });
+  t.createDiv({ cls: "qw-stat-note", text: note });
+};
+stat(due, "Reviews due", due ? "/quiz due" : "all clear", due ? "hot" : "");
+stat(retry, "Problems to retry", retry ? "/problem retry" : "none waiting", retry ? "hot" : "");
+stat(weak, "Weak spots", "confidence 1–2", weak ? "warn" : "");
+stat(`${started}/${total}`, "Topics started", `${ready} interview-ready`, "");
+stat(streak, "Day streak", streak ? "sessions in a row" : "log a session today", streak ? "good" : "");
+stat(asked, "Questions asked", `${mistakes} mistake${mistakes === 1 ? "" : "s"} logged`, "");
+
+// Roadmap: the six phases of the Study Plan
+const SHORT = {
+  probability: "Probability", "linear-algebra": "Linear Algebra", programming: "Programming",
+  statistics: "Statistics", "time-series": "Time Series", optimization: "Optimization",
+  "machine-learning": "Machine Learning", "research-methods": "Research Methods",
+  "asset-pricing": "Asset Pricing", "portfolio-risk": "Portfolio & Risk",
+  microstructure: "Microstructure", "stochastic-calculus": "Stochastic Calculus",
+};
+const mocs = dv.pages('"01-Curriculum"').where(p => p.type === "moc").array();
+const road = dv.container.createDiv({ cls: "qw-roadmap" });
+PHASES.forEach((name, i) => {
+  const n = i + 1;
+  const state = dayN < 1 ? "future" : n < phase ? "past" : n === phase ? "current" : "future";
+  const card = road.createDiv({ cls: `qw-step is-${state}` });
+  const head = card.createDiv({ cls: "qw-step-head" });
+  head.createSpan({ text: `Phase ${n} · ${start.plus({ months: i }).toFormat("LLL")}` });
+  if (state === "current") head.createSpan({ cls: "qw-badge", text: "Now" });
+  card.createDiv({ cls: "qw-step-title", text: name });
+  const subj = card.createDiv({ cls: "qw-step-subjects" });
+  const ms = mocs.filter(m => m.phase === n)
+    .sort((a, b) => Object.keys(SHORT).indexOf(a.subject) - Object.keys(SHORT).indexOf(b.subject));
+  ms.forEach((m, j) => {
+    if (j) subj.appendText(" · ");
+    link(subj, m.file.path, SHORT[m.subject] ?? m.file.name);
+  });
+  let done, of, label;
+  if (ms.length) {
+    const ps = topics.where(p => p.phase === n);
+    of = ps.length;
+    done = ps.where(p => p.status !== "not-started").length;
+    label = `${done}/${of} started`;
+  } else {
+    subj.setText("Problems, mock interviews, weak spots");
+    of = problems.length;
+    done = problems.where(p => p.result === "solved").length;
+    label = of ? `${done}/${of} problems solved` : "no problems yet";
+  }
+  card.createDiv({ cls: "qw-bar" }).createSpan().style.width = width(pct(done, of));
+  card.createDiv({ cls: "qw-step-pct", text: label });
+});
+```
+
+> [!qw-loop] Daily loop
+> Open Claude Code in this vault, then `/today` → `/quiz due` → `/learn` the next topic → `/problem`.
 > Ask questions any time; the agent logs every gap automatically.
 
-## Progress by Subject
-```dataviewjs
-const topics = dv.pages('"02-Topics"').where(p => p.type === "topic");
-const mocs = dv.pages('"01-Curriculum"').where(p => p.type === "moc").sort(p => p.phase);
-const bar = (x, n) => `<progress value="${x}" max="${n || 1}"></progress> ${n ? Math.round(100 * x / n) : 0}%`;
-const total = {n: 0, started: 0, ready: 0, mastered: 0};
-const rows = [];
-for (const m of mocs) {
-  const ps = topics.where(p => p.subject === m.subject);
-  const n = ps.length;
-  const started = ps.where(p => p.status !== "not-started").length;
-  const ready = ps.where(p => (p.confidence ?? 0) >= 4).length;
-  const mastered = ps.where(p => p.status === "mastered").length;
-  const rated = ps.where(p => (p.confidence ?? 0) > 0).array();
-  const avg = rated.length ? (rated.reduce((s, p) => s + p.confidence, 0) / rated.length).toFixed(1) : "–";
-  total.n += n; total.started += started; total.ready += ready; total.mastered += mastered;
-  rows.push([m.phase, m.file.link, n, avg, bar(started, n), bar(ready, n), mastered]);
-}
-rows.push(["", "**Total**", total.n, "", bar(total.started, total.n), bar(total.ready, total.n), total.mastered]);
-dv.table(["Phase", "Subject", "Topics", "Avg conf", "Started", "Interview-ready (≥4)", "Mastered"], rows);
-```
+## Today
 
-## Due for Review
-```dataview
-TABLE WITHOUT ID file.link AS Topic, subject AS Subject, confidence AS Conf, next_review AS Due
-FROM "02-Topics"
-WHERE type = "topic" AND next_review AND next_review <= date(today)
-SORT next_review ASC, confidence ASC
-```
+> [!qw-grid]
+> > [!qw-due] Due for Review
+> > ```dataview
+> > TABLE WITHOUT ID file.link AS Topic, subject AS Subject, confidence AS Conf, next_review AS Due
+> > FROM "02-Topics"
+> > WHERE type = "topic" AND next_review AND next_review <= date(today)
+> > SORT next_review ASC, confidence ASC
+> > ```
+>
+> > [!qw-retry] Problems to Retry
+> > ```dataview
+> > TABLE WITHOUT ID file.link AS Problem, difficulty AS Difficulty, result AS "Last result", next_attempt AS Due
+> > FROM "03-Problems"
+> > WHERE type = "problem" AND ((next_attempt AND next_attempt <= date(today)) OR ((result = "failed" OR result = "partial") AND !next_attempt))
+> > SORT next_attempt ASC
+> > ```
+>
+> > [!qw-weak] Weak Spots
+> > ```dataview
+> > TABLE WITHOUT ID file.link AS Topic, subject AS Subject, confidence AS Conf, mistake_count AS Mistakes, gap_count AS Asked
+> > FROM "02-Topics"
+> > WHERE type = "topic" AND confidence >= 1 AND confidence <= 2
+> > SORT choice(priority = "high", 1, choice(priority = "medium", 2, 3)) ASC, confidence ASC
+> > LIMIT 15
+> > ```
+>
+> > [!qw-next] Next Up
+> > ```dataview
+> > TABLE WITHOUT ID file.link AS Topic, subject AS Subject, priority AS Priority
+> > FROM "02-Topics"
+> > WHERE type = "topic" AND status = "not-started"
+> > SORT phase ASC, choice(priority = "high", 1, choice(priority = "medium", 2, 3)) ASC, order ASC
+> > LIMIT 10
+> > ```
 
-## Problems to Retry
-```dataview
-TABLE WITHOUT ID file.link AS Problem, difficulty AS Difficulty, result AS "Last result", next_attempt AS Due
-FROM "03-Problems"
-WHERE type = "problem" AND ((next_attempt AND next_attempt <= date(today)) OR ((result = "failed" OR result = "partial") AND !next_attempt))
-SORT next_attempt ASC
-```
+## Progress
 
-## Weak Spots
-```dataview
-TABLE WITHOUT ID file.link AS Topic, subject AS Subject, confidence AS Conf, mistake_count AS Mistakes, gap_count AS Asked
-FROM "02-Topics"
-WHERE type = "topic" AND confidence >= 1 AND confidence <= 2
-SORT choice(priority = "high", 1, choice(priority = "medium", 2, 3)) ASC, confidence ASC
-LIMIT 15
-```
+> [!qw-progress] Progress by Subject
+> ```dataviewjs
+> const topics = dv.pages('"02-Topics"').where(p => p.type === "topic");
+> const mocs = dv.pages('"01-Curriculum"').where(p => p.type === "moc").sort(p => p.phase);
+> const bar = (x, n) => `<progress value="${x}" max="${n || 1}"></progress> ${n ? Math.round(100 * x / n) : 0}%`;
+> const total = {n: 0, started: 0, ready: 0, mastered: 0};
+> const rows = [];
+> for (const m of mocs) {
+>   const ps = topics.where(p => p.subject === m.subject);
+>   const n = ps.length;
+>   const started = ps.where(p => p.status !== "not-started").length;
+>   const ready = ps.where(p => (p.confidence ?? 0) >= 4).length;
+>   const mastered = ps.where(p => p.status === "mastered").length;
+>   const rated = ps.where(p => (p.confidence ?? 0) > 0).array();
+>   const avg = rated.length ? (rated.reduce((s, p) => s + p.confidence, 0) / rated.length).toFixed(1) : "–";
+>   total.n += n; total.started += started; total.ready += ready; total.mastered += mastered;
+>   rows.push([m.phase, m.file.link, n, avg, bar(started, n), bar(ready, n), mastered]);
+> }
+> rows.push(["", "**Total**", total.n, "", bar(total.started, total.n), bar(total.ready, total.n), total.mastered]);
+> dv.table(["Phase", "Subject", "Topics", "Avg conf", "Started", "Interview-ready (≥4)", "Mastered"], rows);
+> ```
 
-## Next Up
-```dataview
-TABLE WITHOUT ID file.link AS Topic, subject AS Subject, priority AS Priority
-FROM "02-Topics"
-WHERE type = "topic" AND status = "not-started"
-SORT phase ASC, choice(priority = "high", 1, choice(priority = "medium", 2, 3)) ASC, order ASC
-LIMIT 10
-```
+## Activity
 
-## Recently Asked
-```dataview
-TABLE WITHOUT ID file.link AS Topic, subject AS Subject, gap_count AS Asked, last_asked AS "Last asked", origin AS Origin
-FROM "02-Topics"
-WHERE type = "topic" AND gap_count > 0
-SORT last_asked DESC
-LIMIT 10
-```
+> [!qw-grid]
+> > [!qw-asked] Recently Asked
+> > ```dataview
+> > TABLE WITHOUT ID file.link AS Topic, subject AS Subject, gap_count AS Asked, last_asked AS "Last asked", origin AS Origin
+> > FROM "02-Topics"
+> > WHERE type = "topic" AND gap_count > 0
+> > SORT last_asked DESC
+> > LIMIT 10
+> > ```
+>
+> > [!qw-reviewed] Recently Reviewed
+> > ```dataview
+> > TABLE WITHOUT ID file.link AS Topic, last_reviewed AS Reviewed, confidence AS Conf, next_review AS "Next review"
+> > FROM "02-Topics"
+> > WHERE type = "topic" AND last_reviewed
+> > SORT last_reviewed DESC
+> > LIMIT 10
+> > ```
 
-## Recently Reviewed
-```dataview
-TABLE WITHOUT ID file.link AS Topic, last_reviewed AS Reviewed, confidence AS Conf, next_review AS "Next review"
-FROM "02-Topics"
-WHERE type = "topic" AND last_reviewed
-SORT last_reviewed DESC
-LIMIT 10
-```
-
-## Commands
-| Command | What it does |
-|---|---|
-| `/today [hours]` | Builds today's plan from what's due, weak and next |
-| `/learn [topic]` | Writes the full study note (the next topic in the plan if empty) |
-| `/quiz [topic, due, weak or subject]` | Quizzes you, then updates confidence and the review schedule |
-| `/ask <question>` | Answers and logs the gap (also happens automatically for any question) |
-| `/problem [topic or retry]` | Interview-style problem, saved with spaced retries |
-| `/process-inbox` | Files captures from other AI chats into the wiki |
-| `/progress [days]` | Progress report and next steps |
+> [!qw-commands]- Commands
+> | Command | What it does |
+> |---|---|
+> | `/today [hours]` | Builds today's plan from what's due, weak and next |
+> | `/learn [topic]` | Writes the full study note (the next topic in the plan if empty) |
+> | `/quiz [topic, due, weak or subject]` | Quizzes you, then updates confidence and the review schedule |
+> | `/ask <question>` | Answers and logs the gap (also happens automatically for any question) |
+> | `/problem [topic or retry]` | Interview-style problem, saved with spaced retries |
+> | `/process-inbox` | Files captures from other AI chats into the wiki |
+> | `/progress [days]` | Progress report and next steps |

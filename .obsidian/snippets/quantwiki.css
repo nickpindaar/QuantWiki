@@ -1,0 +1,588 @@
+/* ==========================================================================
+   QuantWiki: a study layer on top of the Minimal theme
+   --------------------------------------------------------------------------
+   Turn on/off: Settings → Appearance → CSS snippets → quantwiki
+   1. Palette        colours for light and dark mode (edit these first)
+   2. Typography     headings, title, line width
+   3. Notes          callouts, properties, tags, tables, code, math
+   4. Home           the 00-Dashboard/Home dashboard (cssclass: qw-home)
+   ========================================================================== */
+
+
+/* 1. Palette ---------------------------------------------------------------
+   HSL values. Hue: 0 red, 120 green, 180 teal, 240 indigo, 280 violet.
+   The selectors only apply when Minimal's default colour scheme is in use,
+   so a scheme chosen later in Minimal Theme Settings still takes over. */
+
+body.theme-light,
+.theme-light.minimal-default-light {
+  --base-h: 225;          /* cool paper */
+  --base-s: 22%;
+  --base-l: 97%;
+  --accent-h: 238;        /* indigo */
+  --accent-s: 62%;
+  --accent-l: 57%;
+  --qw-shadow: 0 1px 2px hsla(225, 40%, 20%, 0.04), 0 6px 20px hsla(225, 40%, 20%, 0.06);
+}
+
+body.theme-dark,
+.theme-dark.minimal-default-dark {
+  --base-h: 228;          /* ink */
+  --base-s: 16%;
+  --base-l: 13%;
+  --accent-h: 234;        /* periwinkle */
+  --accent-s: 85%;
+  --accent-l: 74%;
+  --qw-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+body {
+  --qw-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --qw-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.12);
+  --qw-accent-line: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.4);
+  --qw-teal: hsl(170, 55%, 45%);
+  --qw-amber: hsl(34, 88%, 54%);
+  --qw-rose: hsl(350, 70%, 60%);
+  --qw-radius: 14px;
+  --qw-font-display: "Iowan Old Style", "Charter", "New York", "Palatino", Georgia, serif;
+}
+
+
+/* 2. Typography ------------------------------------------------------------ */
+
+body {
+  --line-width: 44rem;          /* a little wider than Minimal's 40rem: room for formulas and code */
+  --max-width: 90%;
+  --line-height: 1.6;
+  --heading-spacing: 2.2em;
+
+  --h1-size: 2em;
+  --h2-size: 1.32em;
+  --h3-size: 1.12em;
+  --h4-size: 1em;
+  --h1-weight: 600;
+  --h2-weight: 650;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h1-line-height: 1.2;
+  --bold-weight: 650;
+
+  --link-decoration: none;
+  --link-external-decoration: none;
+}
+
+/* Every note starts with "# Title", so the inline title (the filename) only
+   repeats it. Delete this rule to bring the inline title back. */
+.inline-title {
+  display: none;
+}
+
+/* The note title (h1) in a serif display face */
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .cm-header-1 {
+  font-family: var(--qw-font-display);
+  letter-spacing: -0.01em;
+}
+
+/* A hairline under section headings makes long notes easier to scan */
+.markdown-rendered:not(.qw-home) h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.markdown-source-view.mod-cm6.is-live-preview:not(.qw-home) .HyperMD-header-2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+
+/* 3. Notes ----------------------------------------------------------------- */
+
+/* Callouts: soft tint, hairline border, coloured spine */
+body {
+  --callout-radius: 10px;
+  --callout-padding: 12px 16px;
+  --callout-title-weight: 600;
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.22;
+  --callout-blend-mode: normal;
+}
+.callout {
+  box-shadow: inset 3px 0 0 rgba(var(--callout-color), 0.8);
+}
+.callout[data-callout="summary"] .callout-content,
+.callout[data-callout="tldr"] .callout-content {
+  font-size: 1.02em;
+}
+
+/* Properties: a quiet card instead of a loose list */
+.markdown-source-view .metadata-container,
+.markdown-preview-view .metadata-container {
+  padding: 6px 12px 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  background-color: var(--background-secondary);
+}
+
+/* Tags as pills */
+body:not(.minimal-unstyled-tags) {
+  --tag-background: var(--qw-accent-soft);
+  --tag-background-hover: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.2);
+  --tag-color: var(--text-accent);
+  --tag-color-hover: var(--text-accent);
+  --tag-border-width: 0px;
+  --tag-radius: 999px;
+  --tag-padding-x: 0.6em;
+}
+
+/* Tables */
+body {
+  --table-header-weight: 600;
+  --table-header-color: var(--text-muted);
+}
+
+/* Code, quotes, rules */
+body {
+  --code-radius: 8px;
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: var(--qw-accent-line);
+}
+
+/* Long display equations scroll sideways instead of overflowing the page */
+.markdown-rendered mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+
+/* 4. Home dashboard (cssclasses: qw-home) ----------------------------------- */
+
+.qw-home {
+  --line-width: 66rem;
+  --max-width: 94%;
+  /* Minimal derives these from --line-width on <body>; recompute them for this page */
+  --content-line-width: min(var(--line-width), var(--max-width));
+  --content-margin-start: max(calc(50% - var(--line-width) / 2), calc(50% - var(--max-width) / 2));
+  --container-dataview-table-width: var(--line-width);
+  --container-table-width: var(--line-width);
+
+  --h2-size: 0.78em;
+  --h2-weight: 700;
+  --h2-color: var(--text-faint);
+}
+.qw-home .metadata-container,
+.qw-home .embedded-backlinks {
+  display: none;
+}
+.qw-home h2,
+.qw-home .HyperMD-header-2 {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.qw-home h2 {
+  margin: 1.8em 0 0.6em;
+}
+
+/* Hero ---------------------------------------------------------------------- */
+.qw-home .qw-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 6px 0 14px;
+  padding: 26px 28px 22px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 20px;
+  background:
+    radial-gradient(70% 120% at 0% 0%, hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.2), transparent 60%),
+    radial-gradient(60% 110% at 100% 100%, hsla(170, 60%, 50%, 0.13), transparent 60%),
+    var(--background-secondary);
+  box-shadow: var(--qw-shadow);
+}
+.qw-home .qw-hero > :not(.qw-hero-walk) {
+  position: relative;
+}
+
+/* Today's random walk, drawn behind the hero (seeded by the date) */
+.qw-home .qw-hero-walk {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 72%;
+  color: var(--qw-accent);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 5%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 5%, #000 55%);
+  opacity: 0.55;
+}
+.qw-home .qw-walk-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.qw-home .qw-eyebrow {
+  font-size: 0.74em;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.qw-home .qw-title {
+  margin: 6px 0 4px;
+  font-family: var(--qw-font-display);
+  font-size: 2.3em;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--text-normal);
+}
+.qw-home .qw-subtitle {
+  color: var(--text-muted);
+}
+.qw-home .qw-subtitle strong {
+  color: var(--text-normal);
+  font-weight: 650;
+}
+
+/* Time-vs-coverage bars */
+.qw-home .qw-pace {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) 3.2em;
+  align-items: center;
+  gap: 6px 12px;
+  max-width: 34rem;
+  margin: 16px 0 4px;
+  font-size: 0.78em;
+  color: var(--text-muted);
+}
+.qw-home .qw-pace-pct {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.qw-home .qw-bar {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--background-modifier-border);
+}
+.qw-home .qw-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--qw-accent), var(--qw-teal));
+}
+.qw-home .qw-bar.is-time > span {
+  background: var(--text-faint);
+}
+
+/* "What to do next" line */
+.qw-home .qw-focus {
+  margin-top: 14px;
+  line-height: 1.9;
+}
+.qw-home .qw-focus-label {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: 1px;
+  line-height: 1.5;
+  padding: 1px 9px;
+  border-radius: 99px;
+  background: var(--qw-accent);
+  color: var(--text-on-accent);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.qw-home .qw-focus code,
+.qw-home .callout[data-callout="qw-loop"] code {
+  padding: 0.12em 0.5em;
+  border-radius: 6px;
+  background: var(--qw-accent-soft);
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+/* Quick links */
+.qw-home .qw-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.qw-home .qw-pill a {
+  display: inline-block;
+  padding: 4px 13px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 99px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: 0.85em;
+  font-weight: 550;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+.qw-home .qw-pill a:hover {
+  border-color: var(--qw-accent-line);
+  background: var(--qw-accent-soft);
+  color: var(--text-accent);
+}
+
+/* Stat tiles */
+.qw-home .qw-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+.qw-home .qw-stat {
+  padding: 12px 14px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--background-primary) 80%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.qw-home .qw-stat-value {
+  font-size: 1.7em;
+  font-weight: 650;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-normal);
+}
+.qw-home .qw-stat-label {
+  margin-top: 4px;
+  font-size: 0.7em;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.qw-home .qw-stat-note {
+  margin-top: 1px;
+  font-size: 0.72em;
+  color: var(--text-faint);
+}
+.qw-home .qw-stat.is-hot .qw-stat-value  { color: var(--qw-amber); }
+.qw-home .qw-stat.is-warn .qw-stat-value { color: var(--qw-rose); }
+.qw-home .qw-stat.is-good .qw-stat-value { color: var(--qw-teal); }
+
+/* Roadmap of the six phases */
+.qw-home .qw-roadmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.qw-home .qw-step {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 13px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  background: var(--background-primary);
+}
+.qw-home .qw-step.is-current {
+  border-color: var(--qw-accent-line);
+  background: var(--qw-accent-soft);
+  box-shadow: 0 0 0 3px hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.08);
+}
+.qw-home .qw-step.is-past {
+  opacity: 0.7;
+}
+.qw-home .qw-step-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68em;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.qw-home .qw-step.is-current .qw-step-head {
+  color: var(--text-accent);
+}
+.qw-home .qw-badge {
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--qw-accent);
+  color: var(--text-on-accent);
+  letter-spacing: 0.05em;
+}
+.qw-home .qw-step-title {
+  margin: 5px 0 3px;
+  font-size: 0.93em;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.qw-home .qw-step-subjects {
+  flex: 1;
+  font-size: 0.76em;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.qw-home .qw-step-subjects a {
+  color: inherit;
+  text-decoration: none;
+}
+.qw-home .qw-step-subjects a:hover {
+  color: var(--text-accent);
+}
+.qw-home .qw-step .qw-bar {
+  height: 5px;
+  margin-top: 10px;
+}
+.qw-home .qw-step-pct {
+  margin-top: 5px;
+  font-size: 0.7em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+}
+
+/* Panels: custom callouts [!qw-*] ------------------------------------------ */
+.qw-home .callout[data-callout^="qw-"] {
+  --callout-padding: 14px 16px 12px;
+  box-shadow: var(--qw-shadow);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--qw-radius);
+  background-color: var(--background-primary);
+}
+.qw-home .callout[data-callout^="qw-"] > .callout-title {
+  margin-bottom: 4px;
+  font-size: 0.92em;
+  font-weight: 650;
+}
+.qw-home .callout[data-callout^="qw-"] > .callout-title .callout-title-inner {
+  color: var(--text-normal);
+}
+.qw-home .callout[data-callout^="qw-"] > .callout-content > :first-child {
+  margin-top: 0;
+}
+
+/* [!qw-grid]: an invisible container that lays its panels out in columns */
+.qw-home .callout[data-callout="qw-grid"] {
+  --callout-padding: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.qw-home .callout[data-callout="qw-grid"] > .callout-title {
+  display: none;
+}
+.qw-home .callout[data-callout="qw-grid"] > .callout-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  align-items: start;
+  gap: 14px;
+  padding: 0;
+}
+.qw-home .callout[data-callout="qw-grid"] > .callout-content > .callout {
+  margin: 0;
+}
+
+.callout[data-callout="qw-due"]      { --callout-color: 226, 145, 52;  --callout-icon: lucide-clock; }
+.callout[data-callout="qw-retry"]    { --callout-color: 214, 84, 96;   --callout-icon: lucide-rotate-ccw; }
+.callout[data-callout="qw-weak"]     { --callout-color: 196, 92, 150;  --callout-icon: lucide-target; }
+.callout[data-callout="qw-next"]     { --callout-color: 99, 102, 241;  --callout-icon: lucide-compass; }
+.callout[data-callout="qw-progress"] { --callout-color: 99, 102, 241;  --callout-icon: lucide-trending-up; }
+.callout[data-callout="qw-asked"]    { --callout-color: 38, 166, 150;  --callout-icon: lucide-message-circle; }
+.callout[data-callout="qw-reviewed"] { --callout-color: 86, 140, 200;  --callout-icon: lucide-history; }
+.callout[data-callout="qw-commands"] { --callout-color: 128, 132, 150; --callout-icon: lucide-terminal; }
+.callout[data-callout="qw-loop"]     { --callout-color: 99, 102, 241;  --callout-icon: lucide-repeat; }
+
+/* The daily-loop strip */
+.qw-home .callout[data-callout="qw-loop"] {
+  border-color: var(--qw-accent-line);
+  background:
+    linear-gradient(90deg, var(--qw-accent-soft), transparent 70%),
+    var(--background-primary);
+  box-shadow: none;
+}
+.qw-home .callout[data-callout="qw-loop"] .callout-content p {
+  margin: 0.2em 0;
+}
+
+/* Tables inside panels */
+.qw-home .callout {
+  --table-width: 100%;
+  --table-min-width: 0;
+  --table-max-width: 100%;
+  --table-margin: 0;
+}
+.qw-home table.dataview {
+  --table-min-width: 0;
+  --table-width: 100%;
+  --table-max-width: 100%;
+  --table-margin: 0;
+}
+.qw-home .callout table {
+  width: 100%;
+  margin: 0;
+  font-size: 0.88em;
+}
+.qw-home .callout th {
+  font-size: 0.78em;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.qw-home .callout th,
+.qw-home .callout td {
+  padding: 6px 8px;
+  border-color: var(--background-modifier-border);
+}
+.qw-home .callout tbody tr:hover {
+  background-color: var(--qw-accent-soft);
+}
+.qw-home .callout th .small-text {
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+/* Empty query results look like a calm empty state, not an error */
+.qw-home .dataview-error-box {
+  min-height: 0;
+  margin: 2px 0 4px;
+  padding: 16px 12px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 10px;
+  background: transparent;
+}
+.qw-home .dataview-error-message {
+  margin: 0;
+  font-size: 0.84em;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+/* Progress bars from the Progress by Subject table */
+.qw-home progress {
+  width: 96px !important;
+  height: 7px;
+  vertical-align: middle;
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--background-modifier-border);
+}
+.qw-home progress[value]::-webkit-progress-bar {
+  border-radius: 99px;
+  background: var(--background-modifier-border);
+  box-shadow: none !important;
+}
+.qw-home progress[value]::-webkit-progress-value {
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--qw-accent), var(--qw-teal)) !important;
+}
