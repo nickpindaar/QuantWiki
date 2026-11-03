@@ -15,15 +15,29 @@ const link = (parent, path, text, cls) => {
   return el;
 };
 
-// Plan clock
-let start = asDate(dv.page("01-Curriculum/Study Plan")?.start_date);
-start = (start && start.isValid ? start : today).startOf("day");
+// Plan clock: Essentials Sprint, then a buffer week, then Deepening (all dates from the Study Plan frontmatter)
+const plan = dv.page("01-Curriculum/Study Plan") ?? {};
+const valid = d => !!d && d.isValid;
+let start = asDate(plan.start_date);
+start = (valid(start) ? start : today).startOf("day");
 const end = start.plus({ months: 6 }).startOf("month").minus({ days: 1 });
 const totalDays = Math.round(end.diff(start, "days").days) + 1;
 const dayN = Math.round(today.diff(start, "days").days) + 1;
-const phase = Math.min(6, Math.max(1, (today.year - start.year) * 12 + today.month - start.month + 1));
+const sprintStart = valid(asDate(plan.sprint_start)) ? asDate(plan.sprint_start).startOf("day") : null;
+const sprintWeeks = Number(plan.sprint_weeks) || 0;
+const sprintEnd = sprintStart && sprintWeeks ? sprintStart.plus({ days: 7 * sprintWeeks - 1 }) : null;
+const deepStart = valid(asDate(plan.deepening_start)) ? asDate(plan.deepening_start).startOf("day") : null;
+const phaseDays = Number(plan.phase_days) || 30;
+const THEMES = Array.from(plan.sprint_themes ?? []);
 const PHASES = ["Foundations", "Statistics & Time Series", "ML & Research Methods",
-                "Factors & Portfolios", "Markets & Derivatives", "Interview Prep"];
+                "Factors & Portfolios", "Microstructure & Prediction Markets", "Stochastic Calculus & Interview Prep"];
+const stage = !sprintEnd ? "classic" : today < sprintStart ? "before" : today <= sprintEnd ? "sprint"
+            : deepStart && today < deepStart ? "buffer" : "deep";
+const sprintDay = sprintStart ? Math.round(today.diff(sprintStart, "days").days) : 0;  // 0 on the first day
+const sprintWeek = Math.floor(sprintDay / 7) + 1;
+const phase = stage === "deep" && deepStart
+  ? Math.min(6, Math.max(1, Math.floor(Math.round(today.diff(deepStart, "days").days) / phaseDays) + 1))
+  : Math.min(6, Math.max(1, (today.year - start.year) * 12 + today.month - start.month + 1));
 
 // Numbers
 const topics = dv.pages('"02-Topics"').where(p => p.type === "topic");
@@ -37,9 +51,16 @@ const logged = new Set(dv.pages('"06-Log/Daily"').array().map(p => p.file.name))
 let streak = 0;
 for (let d = logged.has(today.toISODate()) ? today : today.minus({ days: 1 });
      logged.has(d.toISODate()); d = d.minus({ days: 1 })) streak++;
+const ess = topics.where(p => (Number(p.sprint) || 0) > 0);  // Essentials Sprint topics
+const essStarted = ess.where(p => p.status !== "not-started").length;
+const essExpected = stage !== "sprint" ? 0
+  : ess.where(p => p.sprint < sprintWeek).length
+    + Math.round(ess.where(p => p.sprint === sprintWeek).length * (sprintDay % 7 + 1) / 7);
+const essGap = essStarted - essExpected;
 const rank = p => ({ high: 1, medium: 2 })[p.priority] ?? 3;
 const nextUp = topics.where(p => p.status === "not-started").array().sort((a, b) =>
-  (a.phase ?? 99) - (b.phase ?? 99) || rank(a) - rank(b) || (a.order ?? 999) - (b.order ?? 999))[0];
+  (a.sprint_order ?? 9999) - (b.sprint_order ?? 9999) || (a.phase ?? 99) - (b.phase ?? 99) ||
+  rank(a) - rank(b) || (a.order ?? 999) - (b.order ?? 999))[0];
 
 const hero = dv.container.createDiv({ cls: "qw-hero" });
 
@@ -72,6 +93,17 @@ hero.createDiv({ cls: "qw-title", text: "Quant Research Prep" });
 const sub = hero.createDiv({ cls: "qw-subtitle" });
 if (dayN < 1) {
   sub.setText(`The plan starts on ${start.toFormat("cccc d LLLL")}, in ${1 - dayN} day${dayN === 0 ? "" : "s"}.`);
+} else if (stage === "before") {
+  sub.setText(`The Essentials Sprint starts on ${sprintStart.toFormat("cccc d LLLL")}.`);
+} else if (stage === "sprint") {
+  sub.createEl("strong", { text: `Essentials Sprint · week ${sprintWeek} of ${sprintWeeks}` });
+  sub.appendText(`${THEMES[sprintWeek - 1] ? ": " + THEMES[sprintWeek - 1] : ""} · day ${sprintDay + 1} of ${7 * sprintWeeks}`);
+} else if (stage === "buffer") {
+  sub.createEl("strong", { text: "Buffer week" });
+  sub.appendText(`: catch up, weak spots and mock interviews · Deepening starts ${deepStart.toFormat("cccc d LLLL")}`);
+} else if (stage === "deep") {
+  sub.createEl("strong", { text: `Deepening · Phase ${phase}` });
+  sub.appendText(`: ${PHASES[phase - 1]} · day ${dayN} of the plan`);
 } else if (dayN > totalDays) {
   sub.setText(`All ${totalDays} days of the plan are behind you. Keep reviewing and keep solving problems.`);
 } else {
@@ -117,13 +149,53 @@ const stat = (value, label, note, mod) => {
 };
 stat(due, "Reviews due", due ? "/quiz due" : "all clear", due ? "hot" : "");
 stat(retry, "Problems to retry", retry ? "/problem retry" : "none waiting", retry ? "hot" : "");
-stat(`${started}/${topics.length}`, "Topics started", `${ready} interview-ready`, "");
+if (stage === "sprint" || stage === "buffer" || stage === "before") {
+  const pace = stage === "sprint"
+    ? (essGap === 0 ? "on pace" : `${Math.abs(essGap)} ${essGap > 0 ? "ahead" : "behind"}`)
+    : `${ess.length - essStarted} not started`;
+  stat(`${essStarted}/${ess.length}`, "Sprint essentials", pace,
+       stage === "sprint" ? (essGap <= -4 ? "hot" : essGap >= 0 ? "good" : "") : "");
+} else {
+  stat(`${started}/${topics.length}`, "Topics started", `${ready} interview-ready`, "");
+}
 stat(streak, "Day streak", streak ? "sessions in a row" : "log a session today", streak ? "good" : "");
 ```
 
 ## Today
 
 > [!qw-grid]
+> > [!qw-sprint] This Week in the Sprint
+> > ```dataviewjs
+> > // The current sprint week's topics; after the sprint, the essentials not yet started
+> > const DT = dv.luxon.DateTime, today = DT.now().startOf("day");
+> > const asDate = v => !v ? null : (v.isLuxonDateTime ? v : DT.fromISO(String(v)));
+> > const plan = dv.page("01-Curriculum/Study Plan") ?? {};
+> > const s0 = asDate(plan.sprint_start), weeks = Number(plan.sprint_weeks) || 0;
+> > const themes = Array.from(plan.sprint_themes ?? []);
+> > const ess = dv.pages('"02-Topics"').where(p => p.type === "topic" && (Number(p.sprint) || 0) > 0);
+> > const head = ["#", "Topic", "Status", "Conf", "Next review"];
+> > const row = p => [p.sprint_order, p.file.link, p.status, p.confidence, p.next_review];
+> > if (!s0 || !s0.isValid || !weeks || !ess.length) {
+> >   dv.paragraph("No Essentials Sprint is set up in the Study Plan.");
+> > } else {
+> >   const d = Math.round(today.diff(s0.startOf("day"), "days").days);
+> >   if (d > 7 * weeks - 1) {
+> >     const left = ess.where(p => p.status === "not-started").sort(p => p.sprint_order);
+> >     dv.paragraph(left.length
+> >       ? `The sprint is over. **${left.length} essentials** are not started yet; they come first in \`/today\`.`
+> >       : "Sprint complete: every essential topic is started.");
+> >     if (left.length) dv.table(head, left.limit(15).map(row));
+> >   } else {
+> >     const week = Math.max(1, Math.floor(d / 7) + 1);
+> >     const ws = s0.startOf("day").plus({ days: 7 * (week - 1) });
+> >     dv.paragraph(`${d < 0 ? "Starts " + s0.toFormat("d LLL") + " · " : ""}**Week ${week}** ` +
+> >       `(${ws.toFormat("d LLL")}–${ws.plus({ days: 6 }).toFormat("d LLL")})` +
+> >       `${themes[week - 1] ? ": " + themes[week - 1] : ""}`);
+> >     dv.table(head, ess.where(p => p.sprint === week).sort(p => p.sprint_order).map(row));
+> >   }
+> > }
+> > ```
+>
 > > [!qw-due] Due for Review
 > > ```dataview
 > > TABLE WITHOUT ID file.link AS Topic, subject AS Subject, confidence AS Conf, next_review AS Due
@@ -227,6 +299,33 @@ stat(streak, "Day streak", streak ? "sessions in a row" : "log a session today",
 
 ## Progress
 
+> [!qw-progress] Essentials Sprint by Week
+> ```dataviewjs
+> const DT = dv.luxon.DateTime;
+> const asDate = v => !v ? null : (v.isLuxonDateTime ? v : DT.fromISO(String(v)));
+> const plan = dv.page("01-Curriculum/Study Plan") ?? {};
+> const s0 = asDate(plan.sprint_start), weeks = Number(plan.sprint_weeks) || 0;
+> const themes = Array.from(plan.sprint_themes ?? []);
+> const ess = dv.pages('"02-Topics"').where(p => p.type === "topic" && (Number(p.sprint) || 0) > 0);
+> const bar = (x, n) => `<progress value="${x}" max="${n || 1}"></progress> ${n ? Math.round(100 * x / n) : 0}%`;
+> if (!s0 || !s0.isValid || !weeks || !ess.length) {
+>   dv.paragraph("No Essentials Sprint is set up in the Study Plan.");
+> } else {
+>   const rows = [], tot = { n: 0, s: 0, r: 0 };
+>   for (let w = 1; w <= weeks; w++) {
+>     const ps = ess.where(p => p.sprint === w);
+>     const n = ps.length, s = ps.where(p => p.status !== "not-started").length;
+>     const r = ps.where(p => (p.confidence ?? 0) >= 4).length;
+>     tot.n += n; tot.s += s; tot.r += r;
+>     const ws = s0.startOf("day").plus({ days: 7 * (w - 1) });
+>     rows.push([w, `${ws.toFormat("d LLL")}–${ws.plus({ days: 6 }).toFormat("d LLL")}`, themes[w - 1] ?? "", n,
+>                bar(s, n), bar(r, n)]);
+>   }
+>   rows.push(["", "", "**Total**", tot.n, bar(tot.s, tot.n), bar(tot.r, tot.n)]);
+>   dv.table(["Week", "Dates", "Theme", "Topics", "Started", "Interview-ready (≥4)"], rows);
+> }
+> ```
+
 > [!qw-progress] Progress by Subject
 > ```dataviewjs
 > const topics = dv.pages('"02-Topics"').where(p => p.type === "topic");
@@ -250,7 +349,7 @@ stat(streak, "Day streak", streak ? "sessions in a row" : "log a session today",
 > ```
 
 > [!qw-commands]- Commands
-> Daily loop: open Claude Code in this vault, then `/today` → `/quiz due` → `/learn` the next topic → `/problem`. Ask questions any time; the agent logs every gap automatically.
+> Daily loop: open Claude Code in this vault, then `/today` → `/quiz due` → `/learn` the next topic (two a day during the Essentials Sprint) → `/problem`. Ask questions any time; the agent logs every gap automatically.
 >
 > | Command | What it does |
 > |---|---|

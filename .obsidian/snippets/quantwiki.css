@@ -537,6 +537,7 @@ body.theme-dark {
 .callout[data-callout="qw-progress"] { --callout-color: var(--qw-accent-rgb);    --callout-icon: lucide-trending-up; }
 .callout[data-callout="qw-commands"] { --callout-color: 128, 132, 150;           --callout-icon: lucide-terminal; }
 .callout[data-callout="qw-log"]      { --callout-color: var(--qw-accent-rgb);    --callout-icon: lucide-calendar; }
+.callout[data-callout="qw-sprint"]   { --callout-color: var(--color-green-rgb);  --callout-icon: lucide-flag; }
 
 /* Study Log feed */
 .qw-home .qw-feed {

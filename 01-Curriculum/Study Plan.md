@@ -3,6 +3,7 @@ type: plan
 start_date: 2026-11-02
 sprint_start: 2026-11-02
 sprint_weeks: 8
+sprint_themes: ["Probability core & prediction-market basics", "Probability II, Kelly & linear algebra", "Inference, calibration & pandas", "Regression & time series", "Optimisation & machine learning", "Research methods & backtest biases", "Factors & signal evaluation", "Portfolios, costs & market making"]
 deepening_start: 2027-01-04
 phase_days: 20
 ---
