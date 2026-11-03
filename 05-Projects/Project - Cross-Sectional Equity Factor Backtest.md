@@ -1,7 +1,7 @@
 ---
 type: project
 status: idea
-phase: 3
+phase: 1
 started:
 repo:
 topics: ["[[Momentum]]", "[[Value]]", "[[Short-Term Reversal]]", "[[Beta and Sector Neutralization]]", "[[Information Ratio and Information Coefficient]]", "[[Survivorship Bias]]", "[[Backtest Engine Design]]"]

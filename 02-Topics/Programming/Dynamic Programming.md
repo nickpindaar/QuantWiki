@@ -3,6 +3,8 @@ type: topic
 subject: programming
 phase: 1
 order: 17
+sprint: 6
+sprint_order: 78
 status: not-started
 confidence: 0
 priority: high

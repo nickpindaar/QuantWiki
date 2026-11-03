@@ -3,6 +3,8 @@ type: topic
 subject: probability
 phase: 1
 order: 8
+sprint: 1
+sprint_order: 5
 status: not-started
 confidence: 0
 priority: high

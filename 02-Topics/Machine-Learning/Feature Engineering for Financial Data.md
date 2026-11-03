@@ -3,6 +3,8 @@ type: topic
 subject: machine-learning
 phase: 3
 order: 24
+sprint: 6
+sprint_order: 74
 status: not-started
 confidence: 0
 priority: high

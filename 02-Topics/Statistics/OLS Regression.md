@@ -3,6 +3,8 @@ type: topic
 subject: statistics
 phase: 2
 order: 13
+sprint: 4
+sprint_order: 40
 status: learning
 confidence: 0
 priority: high

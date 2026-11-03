@@ -1,7 +1,7 @@
 ---
 type: project
 status: idea
-phase: 5
+phase: 4
 started:
 repo:
 topics: ["[[Statistical Arbitrage and Pairs Trading]]", "[[Ornstein-Uhlenbeck Process]]", "[[Gradient Boosting]]", "[[Data Snooping and Backtest Overfitting]]", "[[Walk-Forward Testing]]"]

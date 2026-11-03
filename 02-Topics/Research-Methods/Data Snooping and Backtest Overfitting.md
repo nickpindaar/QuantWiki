@@ -3,6 +3,8 @@ type: topic
 subject: research-methods
 phase: 3
 order: 10
+sprint: 6
+sprint_order: 69
 status: not-started
 confidence: 0
 priority: high

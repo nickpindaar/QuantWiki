@@ -1,7 +1,7 @@
 ---
 type: project
 status: idea
-phase: 3
+phase: 1
 started:
 repo:
 topics: ["[[Proper Scoring Rules and Calibration]]", "[[Favorite-Longshot Bias]]", "[[Interpreting Prediction Market Prices]]", "[[Prediction Market Data]]", "[[Backtesting Prediction Market Strategies]]", "[[Logistic Regression]]", "[[Clustered Standard Errors]]"]

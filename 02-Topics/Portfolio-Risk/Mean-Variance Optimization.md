@@ -3,6 +3,8 @@ type: topic
 subject: portfolio-risk
 phase: 4
 order: 7
+sprint: 8
+sprint_order: 92
 status: not-started
 confidence: 0
 priority: high

@@ -1,7 +1,7 @@
 ---
 type: project
 status: idea
-phase: 5
+phase: 4
 started:
 repo:
 topics: ["[[Sports Rating Models]]", "[[Pricing Event Contracts from Options]]", "[[Macro Event Forecasting]]", "[[Closing Line Value]]", "[[Kelly Criterion and Bet Sizing]]", "[[Backtesting Prediction Market Strategies]]", "[[Proper Scoring Rules and Calibration]]"]

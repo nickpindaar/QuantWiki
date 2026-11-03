@@ -3,6 +3,8 @@ type: topic
 subject: linear-algebra
 phase: 1
 order: 13
+sprint: 2
+sprint_order: 25
 status: not-started
 confidence: 0
 priority: high

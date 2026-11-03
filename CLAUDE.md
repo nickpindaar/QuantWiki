@@ -25,8 +25,11 @@ This folder is an Obsidian vault the user studies from to prepare for **buy-side
   1. **Equity mid-frequency alpha research:** predicting cross-sectional stock returns over horizons of roughly a day to a few weeks, at systematic funds and multi-manager pods.
   2. **Prediction-market research (Polymarket, Kalshi):** the user wants a deep understanding of how to do research there. That covers contract mechanics and resolution, reading prices as probabilities, calibration and scoring rules, efficiency and biases, event forecasting models, arbitrage across linked contracts, and market making. The subject is `prediction-markets` (MOC [[Prediction Markets and Forecasting]]).
 - When writing notes in shared subjects (probability, statistics, ML, research methods, portfolio, microstructure), give an equity example and, where natural, a prediction-market example. In prediction-market notes, stress research methodology: few and correlated events, resolution rules, fees and capital lockup, and data quality.
-- Time available: about 15–20 hours a week (assumed)
-- Plan start: 2026-11-02 (see `01-Curriculum/Study Plan.md`)
+- Time available: the user wants to study more every day. Assumed about 3–3.5 hours a day (about 25 h a week) during the sprint; update this when the user gives a figure.
+- Plan (see `01-Curriculum/Study Plan.md`), with two stages:
+  - **Essentials Sprint, 2026-11-02 to 2026-12-27:** the ~105 topics most needed to interview well for both target roles, about 2 a day, so the user can interview from January.
+  - **Deepening, from 2027-01-04:** the remaining topics in subject-phase order, about 20 days per phase, plus the research projects.
+  - When writing a sprint topic, keep it complete but focused on what interviews test. Point to the deepening topics for detail.
 
 Adapt depth, examples and pacing to this profile. When the user tells you about their background, goals or preferences, update this section.
 
@@ -59,7 +62,7 @@ Adapt depth, examples and pacing to this profile. When the user tells you about 
 | prediction-markets | Prediction-Markets | Prediction Markets and Forecasting | 5 |
 | stochastic-calculus | Stochastic-Calculus | Stochastic Calculus and Derivatives | 6 |
 
-Phase 6 is interview preparation (problems, mocks, weak spots) plus the basics of stochastic calculus.
+Phase 6 is interview preparation (problems, mocks, weak spots) plus the basics of stochastic calculus. Subject phases set the order of the **Deepening** stage. The **Essentials Sprint** cuts across all subjects, using the `sprint` and `sprint_order` topic fields (see Frontmatter). `wiki.py today` lists sprint topics first in `NEXT UP`, and `today` and `progress` print the sprint week and pace. The Study Plan frontmatter (`sprint_start`, `sprint_weeks`, `deepening_start`, `phase_days`) drives this.
 
 ## The Helper Script: use it for every tracking change
 `python3 .claude/scripts/wiki.py <command>`, run from the vault root. It edits frontmatter, schedules reviews and writes logs deterministically. **Never hand-edit tracking fields** (`status`, `confidence`, `last_reviewed`, `next_review`, `review_count`, `gap_count`, `last_asked`, `mistake_count`, problem `result`/`attempts`/`next_attempt`) or the Review History, Mistakes, Questions I've Asked and log entries. Use the script.
@@ -116,7 +119,7 @@ mistake_count: 0
 prerequisites: ["[[Conditional Expectation]]"]
 aliases: ["OLS"]
 ```
-Real notes have no comments in their frontmatter. Besides the script's fields, you may edit `prerequisites`, `aliases` and `priority`; leave `verified` to the user.
+Essential topics also carry two optional fields, placed right after `order`: `sprint: 1` (sprint week, 1–8) and `sprint_order: 1` (position in the sprint sequence, 1–105). Real notes have no comments in their frontmatter. Besides the script's fields, you may edit `prerequisites`, `aliases`, `priority`, `sprint` and `sprint_order`; leave `verified` to the user.
 
 ### Confidence scale
 | Level | Meaning |
@@ -184,7 +187,7 @@ Each subject MOC lists its topics under section headings, followed by a `## Prog
 
 ## Problems, Sources, Logs
 - **Problem** (`03-Problems/<Descriptive Title>.md`): follow `Templates/Problem.md`. Frontmatter `type: problem`, `topics` (wikilinks), `difficulty` (easy/medium/hard), `source`, `result` (unattempted/solved/partial/failed), `attempts`, `last_attempt`, `next_attempt`, `created`. Sections: Problem, Hints (folded), Solution (folded), Takeaway, My Attempts.
-- **Source** (`04-Sources/`): follow `Templates/Source.md`. `kind` (book/paper/course/article/video), `authors`, `year`, `venue`, `status` (to-read/reading/done), `subjects`, `topics`, `created` (the date you add it; the Home dashboard lists recent additions by it). Projects also get `created`. Link topic notes to sources in their `## Sources` section.
+- **Source** (`04-Sources/`): follow `Templates/Source.md`. `kind` (book/paper/course/article/video), `authors`, `year`, `venue`, `status` (to-read/reading/done), `subjects`, `topics`. Link topic notes to sources in their `## Sources` section.
 - **Logs** are written by the script: daily log `06-Log/Daily/YYYY-MM-DD.md` (Plan / Sessions / Reflections), question log `06-Log/Questions/YYYY-MM-DD Questions.md`, global mistakes table at the end of `00-Dashboard/Mistakes.md`.
 
 ## Slash Commands

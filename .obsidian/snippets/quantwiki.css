@@ -395,37 +395,6 @@ body.theme-dark {
   font-weight: 650;
 }
 
-/* Time-vs-coverage bars */
-.qw-home .qw-pace {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) 3.2em;
-  align-items: center;
-  gap: 6px 12px;
-  max-width: 34rem;
-  margin: 16px 0 4px;
-  font-size: 0.78em;
-  color: var(--text-muted);
-}
-.qw-home .qw-pace-pct {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.qw-home .qw-bar {
-  height: 7px;
-  overflow: hidden;
-  border-radius: 99px;
-  background: var(--background-modifier-border);
-}
-.qw-home .qw-bar > span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--qw-accent), var(--qw-teal));
-}
-.qw-home .qw-bar.is-time > span {
-  background: var(--text-faint);
-}
-
 /* "What to do next" line */
 .qw-home .qw-focus {
   margin-top: 14px;
@@ -445,8 +414,7 @@ body.theme-dark {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.qw-home .qw-focus code,
-.qw-home .callout[data-callout="qw-loop"] code {
+.qw-home .qw-focus code {
   padding: 0.12em 0.5em;
   border-radius: 6px;
   background: var(--qw-accent-soft);
@@ -515,82 +483,7 @@ body.theme-dark {
   color: var(--text-faint);
 }
 .qw-home .qw-stat.is-hot .qw-stat-value  { color: var(--qw-amber); }
-.qw-home .qw-stat.is-warn .qw-stat-value { color: var(--qw-rose); }
 .qw-home .qw-stat.is-good .qw-stat-value { color: var(--qw-teal); }
-
-/* Roadmap of the six phases */
-.qw-home .qw-roadmap {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
-  margin: 0 0 16px;
-}
-.qw-home .qw-step {
-  display: flex;
-  flex-direction: column;
-  padding: 12px 13px 10px;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 12px;
-  background: var(--background-primary);
-}
-.qw-home .qw-step.is-current {
-  border-color: var(--qw-accent-line);
-  background: var(--qw-accent-soft);
-  box-shadow: 0 0 0 3px hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.08);
-}
-.qw-home .qw-step.is-past {
-  opacity: 0.7;
-}
-.qw-home .qw-step-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.68em;
-  font-weight: 650;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
-.qw-home .qw-step.is-current .qw-step-head {
-  color: var(--text-accent);
-}
-.qw-home .qw-badge {
-  padding: 1px 7px;
-  border-radius: 99px;
-  background: var(--qw-accent);
-  color: var(--text-on-accent);
-  letter-spacing: 0.05em;
-}
-.qw-home .qw-step-title {
-  margin: 5px 0 3px;
-  font-size: 0.93em;
-  font-weight: 650;
-  line-height: 1.25;
-}
-.qw-home .qw-step-subjects {
-  flex: 1;
-  font-size: 0.76em;
-  line-height: 1.45;
-  color: var(--text-muted);
-}
-.qw-home .qw-step-subjects a {
-  color: inherit;
-  text-decoration: none;
-}
-.qw-home .qw-step-subjects a:hover {
-  color: var(--link-color);
-}
-.qw-home .qw-step .qw-bar {
-  height: 5px;
-  margin-top: 10px;
-}
-.qw-home .qw-step-pct {
-  margin-top: 5px;
-  font-size: 0.7em;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-faint);
-}
 
 /* Panels: custom callouts [!qw-*] ------------------------------------------ */
 .qw-home .callout[data-callout^="qw-"] {
@@ -634,20 +527,18 @@ body.theme-dark {
 .qw-home .callout[data-callout="qw-grid"] > .callout-content > .callout {
   margin: 0;
 }
+.qw-home .callout[data-callout="qw-grid"] > .callout-content > .callout:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 
 .callout[data-callout="qw-due"]      { --callout-color: var(--color-orange-rgb); --callout-icon: lucide-clock; }
 .callout[data-callout="qw-retry"]    { --callout-color: var(--color-red-rgb);    --callout-icon: lucide-rotate-ccw; }
 .callout[data-callout="qw-weak"]     { --callout-color: var(--color-pink-rgb);   --callout-icon: lucide-target; }
-.callout[data-callout="qw-next"]     { --callout-color: var(--qw-accent-rgb);    --callout-icon: lucide-compass; }
 .callout[data-callout="qw-progress"] { --callout-color: var(--qw-accent-rgb);    --callout-icon: lucide-trending-up; }
-.callout[data-callout="qw-asked"]    { --callout-color: var(--color-cyan-rgb);   --callout-icon: lucide-message-circle; }
-.callout[data-callout="qw-reviewed"] { --callout-color: var(--color-purple-rgb); --callout-icon: lucide-history; }
 .callout[data-callout="qw-commands"] { --callout-color: 128, 132, 150;           --callout-icon: lucide-terminal; }
-.callout[data-callout="qw-loop"]     { --callout-color: var(--qw-accent-rgb);    --callout-icon: lucide-repeat; }
 .callout[data-callout="qw-log"]      { --callout-color: var(--qw-accent-rgb);    --callout-icon: lucide-calendar; }
-.callout[data-callout="qw-added"]    { --callout-color: var(--color-green-rgb);  --callout-icon: lucide-sparkles; }
 
-/* Study Log and Recently Added feeds */
+/* Study Log feed */
 .qw-home .qw-feed {
   font-size: 0.9em;
 }
@@ -683,9 +574,6 @@ body.theme-dark {
   padding: 3px 6px;
   border-radius: 6px;
 }
-.qw-home .qw-row.is-added {
-  grid-template-columns: 4.9em 8.4em minmax(0, 1fr);
-}
 .qw-home .qw-row:hover {
   background-color: var(--background-modifier-hover);
 }
@@ -707,15 +595,10 @@ body.theme-dark {
   line-height: 1.7;
   white-space: nowrap;
 }
-.qw-home .k-learned,
-.qw-home .k-written  { --qw-kind: var(--qw-accent-rgb); }
-.qw-home .k-review   { --qw-kind: var(--color-purple-rgb); }
-.qw-home .k-problem  { --qw-kind: var(--color-orange-rgb); }
-.qw-home .k-asked,
-.qw-home .k-question { --qw-kind: var(--color-cyan-rgb); }
-.qw-home .k-topic    { --qw-kind: var(--color-green-rgb); }
-.qw-home .k-source   { --qw-kind: var(--color-pink-rgb); }
-.qw-home .k-project  { --qw-kind: var(--color-yellow-rgb); }
+.qw-home .k-learned { --qw-kind: var(--qw-accent-rgb); }
+.qw-home .k-review  { --qw-kind: var(--color-purple-rgb); }
+.qw-home .k-problem { --qw-kind: var(--color-orange-rgb); }
+.qw-home .k-asked   { --qw-kind: var(--color-cyan-rgb); }
 .qw-home .qw-body {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -743,18 +626,6 @@ body.theme-dark {
   font-size: 0.84em;
   text-align: center;
   color: var(--text-faint);
-}
-
-/* The daily-loop strip */
-.qw-home .callout[data-callout="qw-loop"] {
-  border-color: var(--qw-accent-line);
-  background:
-    linear-gradient(90deg, var(--qw-accent-soft), transparent 70%),
-    var(--background-primary);
-  box-shadow: none;
-}
-.qw-home .callout[data-callout="qw-loop"] .callout-content p {
-  margin: 0.2em 0;
 }
 
 /* Tables inside panels */

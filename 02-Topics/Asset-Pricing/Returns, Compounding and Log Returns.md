@@ -3,6 +3,8 @@ type: topic
 subject: asset-pricing
 phase: 4
 order: 1
+sprint: 7
+sprint_order: 79
 status: not-started
 confidence: 0
 priority: high

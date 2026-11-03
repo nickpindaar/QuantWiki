@@ -5,7 +5,6 @@ phase:
 started:
 repo:
 topics: []
-created: <% tp.date.now("YYYY-MM-DD") %>
 ---
 # <% tp.file.title %>
 

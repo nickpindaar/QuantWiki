@@ -3,6 +3,8 @@ type: topic
 subject: prediction-markets
 phase: 5
 order: 15
+sprint: 8
+sprint_order: 102
 status: not-started
 confidence: 0
 priority: high

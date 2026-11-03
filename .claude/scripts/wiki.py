@@ -597,11 +597,42 @@ def cmd_log(a):
 def plan_position():
     if not STUDY_PLAN.exists():
         return None
-    start = Note(STUDY_PLAN).date("start_date")
+    plan = Note(STUDY_PLAN)
+    start = plan.date("start_date")
     if not start:
         return None
     days = (TODAY - start).days
+    deep = plan.date("deepening_start")  # after the essentials sprint, phases run from here
+    if deep:
+        phase_days = plan.num("phase_days", 30) or 30
+        return start, days, min(6, max(1, (TODAY - deep).days // phase_days + 1))
     return start, days, min(6, max(1, days // 30 + 1))
+
+
+def sprint_status(topics):
+    """Essentials sprint: topics carry `sprint` (week) and `sprint_order`; the plan has sprint_start/sprint_weeks."""
+    if not STUDY_PLAN.exists():
+        return None
+    plan = Note(STUDY_PLAN)
+    s0, weeks = plan.date("sprint_start"), plan.num("sprint_weeks")
+    if not s0 or not weeks:
+        return None
+    ess = [n for n in topics if n.num("sprint") > 0]
+    started = sum(n.get("status") != "not-started" for n in ess)
+    end = s0 + dt.timedelta(days=7 * weeks - 1)
+    if TODAY < s0:
+        return f"Essentials sprint starts {s0}: {started}/{len(ess)} essentials started"
+    if TODAY > end:
+        return (f"Essentials sprint ended {end}: {started}/{len(ess)} essentials started"
+                f"{'' if started == len(ess) else ' (finish the rest first: they lead NEXT UP)'}")
+    d = (TODAY - s0).days
+    week, day = d // 7 + 1, d % 7 + 1
+    expected = (sum(n.num("sprint") < week for n in ess)
+                + round(sum(n.num("sprint") == week for n in ess) * day / 7))
+    gap = started - expected
+    pace = "on pace" if gap == 0 else f"{abs(gap)} {'ahead' if gap > 0 else 'behind'}"
+    return (f"Essentials sprint: week {week} of {weeks} (day {day} of the week, ends {end}). "
+            f"Essentials started {started}/{len(ess)}; expected by today {expected} ({pace}).")
 
 
 def cmd_today(a):
@@ -611,6 +642,9 @@ def cmd_today(a):
     if pos:
         start, days, phase = pos
         print(f"Study plan: day {days + 1} (week {days // 7 + 1}), planned phase {phase}")
+    sprint = sprint_status(topics)
+    if sprint:
+        print(sprint)
 
     due = sorted((n for n in topics if n.date("next_review") and n.date("next_review") <= TODAY),
                  key=lambda n: (n.date("next_review"), n.num("confidence"), priority_key(n)))
@@ -642,10 +676,12 @@ def cmd_today(a):
         print(f"  - {n.title} [{n.get('subject')}] asked {n.num('gap_count')}×")
 
     next_up = sorted((n for n in topics if n.get("status") == "not-started"),
-                     key=lambda n: (n.num("phase", 9), priority_key(n), n.num("order", 999)))
+                     key=lambda n: (n.num("sprint_order", 9999), n.num("phase", 9), priority_key(n),
+                                    n.num("order", 999)))
     print(f"\nNEXT UP — not started, in plan order (showing {min(a.limit, len(next_up))} of {len(next_up)})")
     for n in next_up[:a.limit]:
-        print(f"  - {n.title} [{n.get('subject')}, phase {n.num('phase')}, {n.get('priority')}]")
+        wk = f", sprint week {n.num('sprint')}" if n.num("sprint") else ""
+        print(f"  - {n.title} [{n.get('subject')}, phase {n.num('phase')}, {n.get('priority')}{wk}]")
 
     started = sum(n.get("status") != "not-started" for n in topics)
     ready = sum(n.num("confidence") >= 4 for n in topics)
@@ -665,6 +701,9 @@ def cmd_progress(a):
                         if n.get("status") == "not-started" and n.get("priority") == "high"), default=None)
         print(f"Plan: started {start}, day {days + 1}, planned phase {phase}; "
               f"earliest phase with unstarted high-priority topics: {frontier}")
+    sprint = sprint_status(topics)
+    if sprint:
+        print(sprint)
 
     print("\nBY SUBJECT (phase | topics | started | learning/reviewing/mastered | avg conf | ready ≥4)")
     for slug, info in subs:
