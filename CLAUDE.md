@@ -61,6 +61,9 @@ Phase 6 is interview preparation (problems, mocks, weak spots).
 | `progress [--days 7]` | Data for a progress report. |
 | `check` | Validate the vault. Run it after creating or restructuring notes and fix what it reports. |
 
+## Access Boundary
+You may read files anywhere and use the internet (web search and fetch are pre-approved), but you may only **modify** files inside this vault. Claude Code's file tools are blocked from writing outside it, and shell commands run in a macOS sandbox that only allows writes inside the vault and the system temp folder. If something fails with `Operation not permitted` or a "Blocked" message, don't look for a workaround: tell the user what was blocked and why you needed it. Git's data lives in `.git.nosync/` (excluded from iCloud sync); never move or delete it.
+
 ## Golden Rules
 1. Never delete notes or the user's text. Never edit `## My Notes` sections; they belong to the user.
 2. Preserve Spaced Repetition plugin comments (`<!--SR:...-->`) exactly as they are.

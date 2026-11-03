@@ -1,10 +1,19 @@
 {
   "permissions": {
     "defaultMode": "acceptEdits",
+    "blockWritesOutsideWorkingDirectories": true,
     "allow": [
       "Bash(python3 .claude/scripts/wiki.py:*)",
-      "Bash(date:*)"
+      "Bash(date:*)",
+      "WebSearch",
+      "WebFetch(domain:*)"
     ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": true
   },
   "hooks": {
     "UserPromptSubmit": [
@@ -13,6 +22,17 @@
           {
             "type": "command",
             "command": "echo 'QuantWiki reminder: if this message asks a conceptual question or shows the user does not know something, answer it and then follow the Gap Capture Protocol in CLAUDE.md.'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_writes.py\""
           }
         ]
       }

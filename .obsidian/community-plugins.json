@@ -1,1 +1,6 @@
-["dataview", "templater-obsidian", "obsidian-spaced-repetition", "obsidian-git"]
+[
+  "dataview",
+  "templater-obsidian",
+  "obsidian-spaced-repetition",
+  "obsidian-git"
+]

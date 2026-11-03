@@ -14,7 +14,7 @@ Requested topic: $ARGUMENTS
 3. **Write the note** following "Body structure" in CLAUDE.md:
    - Put the content sections between the H1 title and `## My Notes`. Keep anything already there (for example from gap capture or `## Captured Material`), merging it in and improving it. Never touch the tracking sections.
    - Level: rigorous graduate level, aimed at what interviewers at systematic funds probe. Derivations step by step, with every non-obvious step justified.
-   - Python: self-contained (numpy, pandas, scipy, statsmodels, scikit-learn only), synthetic data with a fixed seed, and it prints or asserts something that demonstrates the idea. Save it to a temporary file outside the vault, run it with `python3`, and fix it until it works. State the expected output in the note.
+   - Python: self-contained (numpy, pandas, scipy, statsmodels, scikit-learn only), synthetic data with a fixed seed, and it prints or asserts something that demonstrates the idea. Run it with `python3 - <<'EOF'` (a heredoc, so no file is written) and fix it until it works. State the expected output in the note.
    - Interview Questions: 4–8 folded callouts from easy to hard, including at least one "what breaks if…" question.
    - Flashcards: 5–10 atomic cards under `#flashcards/<subject>`.
    - Related: links to existing notes only (check with `wiki.py find`). Set `prerequisites` in the frontmatter (1–4 links) and add useful `aliases`.
