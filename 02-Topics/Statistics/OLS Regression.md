@@ -21,108 +21,200 @@ aliases: ["OLS", "Ordinary Least Squares", "Linear Regression", "Least Squares R
 # OLS Regression
 
 > [!summary] TL;DR
-> OLS chooses the coefficients that minimise the sum of squared residuals, giving $\hat\beta = (X^\top X)^{-1}X^\top y$ whenever $X$ has full column rank. Geometrically, $\hat y$ is the orthogonal projection of $y$ onto the column space of $X$, so the residuals are orthogonal to every regressor. That much is pure algebra and always true. Unbiasedness needs exogeneity ($E[\varepsilon \mid X] = 0$), the textbook standard errors also need homoskedastic, uncorrelated errors, and exact $t$ and $F$ tests need Gaussian errors. In practice, most of the interesting questions are about which of these assumptions fails.
+> Linear regression draws the straight line (or, with several inputs, the flat surface) that best fits a cloud of points. "Best" means the squared vertical misses add up to the smallest possible total. The slope answers one question: when $x$ moves by 1, how much does $y$ tend to move? A stock's beta is exactly this number. You can always compute the line. Whether you can *trust* the slope and its error bars depends on a few assumptions about the noise, and most practical and interview questions are about what happens when one of them fails.
+
+## Building Blocks
+
+You only need four simple ideas. We use the same five numbers throughout: the market's returns $x = (-2, -1, 0, 1, 2)$ and the stock's returns $y = (-2, 0, 1, 0, 1)$, in %.
+
+**1. Average (mean).** Add up the numbers and divide by how many there are. It's the "balance point" of the data. Here $\bar x = 0$ and $\bar y = 0$.
+
+**2. Variance: how spread out one thing is.** Take each value's distance from the average, square it (so distances above and below both count as positive), and average the squares.
+- For $x$: the squared distances are $4, 1, 0, 1, 4$, which average to $\mathrm{Var}(x) = 10/5 = 2$.
+- The square root, $\sqrt2 \approx 1.41$, is the **standard deviation**: a "typical distance from the average", in the original units.
+- Software often divides by $n-1$ instead of $n$. The reason is the same as the $n-k$ story further down.
+
+See [[Expectation and Variance]].
+
+**3. Covariance: do two things move together?** For each pair, multiply ($x$'s distance from its average) by ($y$'s distance from its average), then average.
+- The product is positive when both are on the same side of their averages (both up or both down) and negative when they are on opposite sides.
+- Here the products are $4, 0, 0, 0, 2$, so $\mathrm{Cov}(x,y) = 6/5 = 1.2 > 0$: the stock tends to rise when the market rises.
+
+**4. Correlation: covariance without units.** Divide the covariance by both standard deviations. The result always lies between $-1$ and $+1$ and says how tightly the dots hug a straight line.
+- Here $\mathrm{Var}(y) = 6/5 = 1.2$, so the standard deviation of $y$ is about $1.10$.
+- The correlation is $1.2/(1.41 \times 1.10) \approx 0.77$.
+
+See [[Covariance and Correlation]].
+
+**Bonus: noise.** "Noise" means everything that moves $y$ that we aren't modelling, such as company news and random trades. We can't predict it, but we can estimate how big it typically is.
+
+With these, the main result of this note is one line: **slope = covariance ÷ variance $= 1.2/2 = 0.6$**. The rest explains why that is the best line, and when you can trust it.
 
 ## Intuition
 
-- **Fit by squared error.** Draw the hyperplane through the data cloud that minimises the sum of squared vertical distances. Squaring gives a smooth, convex objective with a closed-form minimiser. It is also the reason a few extreme points (fat-tailed returns) can drag the fit around.
-- **Projection.** Think of $y$ as a vector in $\mathbb{R}^n$ and the $k$ regressors as spanning a subspace. OLS finds the point $\hat y = X\hat\beta$ in that subspace closest to $y$. The closest point is the orthogonal projection, so the residual $e = y - \hat y$ is perpendicular to every column of $X$: $X^\top e = 0$. Most OLS identities follow from this one fact: with an intercept the residuals sum to zero, the fit passes through the means, and $\mathrm{SST} = \mathrm{SSE} + \mathrm{SSR}$ (total = explained + residual). See [[Geometry of OLS]].
-- **One regressor: slope = covariance / variance.** $\hat\beta_1 = \widehat{\mathrm{Cov}}(x,y)/\widehat{\mathrm{Var}}(x) = \hat\rho\, s_y/s_x$. Market beta, the minimum-variance hedge ratio and the "regression to the mean" coefficient are all this number.
-- **Several regressors: "holding the others fixed".** $\hat\beta_j$ uses only the part of $x_j$ that the other regressors cannot explain. Regress $x_j$ on the other columns, keep the residual $\tilde x_j$, and regress $y$ on $\tilde x_j$: you get exactly $\hat\beta_j$ ([[Frisch-Waugh-Lovell Theorem]]). That is why correlated regressors give noisy coefficients: little unique variation is left.
-- **What OLS estimates when the model is wrong.** With finite second moments, the population coefficient $\beta^* = E[xx^\top]^{-1}E[xy]$ is the *best linear predictor* of $y$ given $x$. It is also the best linear approximation, in mean squared error, to the conditional mean $E[y \mid x]$ ([[Conditional Expectation]]). OLS consistently estimates $\beta^*$ whether or not the world is linear. Reading $\beta$ as a causal or structural effect is an extra assumption about the error.
+### The problem
+You have pairs of numbers, say each month's market return $x$ and a stock's return $y$. Plotted, they form a cloud of dots. You want one simple rule, $\hat y = a + b\,x$, that summarises how $y$ tends to move with $x$. Every candidate line misses each dot by some vertical distance, called the **residual**. OLS ("ordinary least squares") picks the line whose **squared misses add up to the smallest total**.
+
+Why squares?
+- **Sign:** a miss above the line and a miss below should both count as bad, so we need something that's always positive.
+- **Big misses:** squaring punishes them much more than small ones. One miss of 4 costs as much as sixteen misses of 1, so the line works hard to avoid big errors.
+- **A clean answer:** squares give an exact formula for the best line, with no trial-and-error search.
+- **The price:** a single extreme dot can pull the whole line toward it. That matters for stock returns, which have occasional huge days.
+
+### The slope is co-movement divided by own movement
+With one input, the best slope is
+$$\hat b = \frac{\mathrm{Cov}(x,y)}{\mathrm{Var}(x)}.$$
+Read the top as *how much $x$ and $y$ move together* and the bottom as *how much $x$ moves on its own*. The ratio is "units of $y$ per unit of $x$".
+- If $y$ tends to be above its average when $x$ is above its average, the covariance is positive and so is the slope.
+- Dividing by $\mathrm{Var}(x)$ turns co-movement into a rate per unit of $x$. Measure $x$ in basis points instead of percent and the slope shrinks 100-fold, as it should.
+- The same slope can be written as $\hat b = \rho\,\dfrac{s_y}{s_x}$: the correlation, rescaled by how spread out $y$ is relative to $x$. A stock with correlation 0.5 to the market and twice the market's volatility has a beta of 1.
+- The intercept just makes the line pass through the point of averages $(\bar x, \bar y)$.
+
+### The leftovers tell you nothing more about $x$
+Once the best line is drawn, the residuals average to zero and have **no straight-line relationship left with $x$**. Why: if the leftovers still tended to rise with $x$, you could tilt the line a little steeper and shrink the misses, so it wasn't the best line after all. "Best fit" and "nothing linear left over" are the same statement. The formula $X^\top e = 0$ says exactly this, and almost every OLS identity follows from it. For the geometric picture, see [[Geometry of OLS]].
+
+### Several inputs: "holding the others fixed"
+With several inputs, for example a stock's return regressed on the market *and* its sector, each coefficient answers: *how much does $y$ move when this input moves and the others don't?* OLS gets there by using only the part of each input that the other inputs can't explain. So the sector coefficient is estimated from the part of sector moves that isn't just the market moving ([[Frisch-Waugh-Lovell Theorem]]). The consequence: if two inputs almost always move together, there is little independent movement left to learn from, and their separate coefficients become very uncertain ([[Multicollinearity]]).
+
+### How sure can we be about the slope?
+The slope we compute is one draw from a noisy process: a different set of months would give a slightly different number. Its typical error, the **standard error**, behaves like
+$$\mathrm{SE}(\hat b) \approx \frac{\text{size of the noise around the line}}{\sqrt{n}\times\text{spread of } x}.$$
+- **More noise** around the line means less certainty.
+- **More data** means more certainty, but only like $\sqrt n$: four times the data halves the error.
+- **More spread in $x$** means more certainty. Think of finding the tilt of a plank. Measuring its height at two points 1 cm apart tells you almost nothing; measuring 1 m apart pins the tilt down. For a beta, the months with big market moves are what really identify it.
+
+### Why we divide by $n-k$ when estimating the noise
+To estimate how big the noise is, we look at the residuals. But the line was chosen to sit as close as possible to these very dots, so the residuals come out a bit *smaller* than the true noise. Each fitted parameter (intercept, slope, …) lets the line bend toward the data a little more. The extreme case is a line through 2 points, which has residuals of exactly zero. Dividing the squared residuals by $n-k$ (data points minus fitted parameters) instead of $n$ exactly undoes this shrinkage on average. That correction is what "degrees of freedom" means.
+
+### When can you trust it? Three assumptions in plain words
+1. **The noise is unrelated to the inputs.** If something left out of the regression drives both $x$ and $y$, the line gives $x$ credit for that thing's work. The slope is then wrong no matter how much data you have ([[Omitted Variable Bias]]). Classic example: ice-cream sales "predict" drownings because hot weather drives both.
+2. **The noise is the same size everywhere and independent across observations.** If it isn't (bigger in volatile months, say, or overlapping return windows), the slope is still right on average, but the *error bars* are wrong. Usually they are too small, which makes results look more significant than they are ([[Heteroskedasticity and Robust Standard Errors]]).
+3. **The noise is bell-shaped (normal).** This is only needed for exact tests in small samples. With plenty of data, the bell shape appears anyway ([[Central Limit Theorem]]).
+
+### What the line means when the world isn't straight
+Even if the true relationship is curved, OLS still gives the *best straight-line approximation* to it ([[Conditional Expectation]]). That is always a meaningful summary. Reading the slope as cause and effect ("if I push $x$ up by 1, $y$ goes up by $b$") is an extra claim, and it needs assumption 1.
+
+> [!tip] Explain it back (about 30 seconds)
+> "I have pairs of numbers, like market and stock returns, and I want the line that best describes how one moves with the other. For any candidate line I measure the vertical miss at every point. I square the misses, so that signs don't cancel and big misses count more, and add them up. OLS picks the line with the smallest total. The slope comes out as covariance divided by variance: how much the two move together, per unit of the input's own movement. At the best line the leftovers have no straight-line pattern left, because otherwise I could tilt the line and do better. The slope is more trustworthy with less noise, more data and more spread in the input. It's right on average only if nothing left out of the regression drives both variables. Its error bars are right only if the noise is the same size everywhere and independent."
 
 ## Definition and Key Results
 
-**Model.** $y = X\beta + \varepsilon$, with $y \in \mathbb{R}^n$, $X \in \mathbb{R}^{n\times k}$ (first column usually all ones) and $\beta \in \mathbb{R}^k$. "Linear" means linear in the parameters: $x^2$, $\log x$, interactions and dummies are all allowed.
+**The model.**
+$$y = X\beta + \varepsilon$$
+In words: each observation's outcome equals a weighted sum of its inputs plus noise.
+- $X$ is a table with one row per observation and one column per input. The first column is all 1s, which produces the intercept.
+- $\beta$ holds the weights we want to learn, and $\varepsilon$ is the noise.
+- "Linear" means linear in the weights, so inputs like $x^2$ or $\log x$ are allowed.
 
-**Estimator.**
-$$\hat\beta = \arg\min_b \lVert y - Xb\rVert^2 = (X^\top X)^{-1}X^\top y,$$
-which is unique if and only if $\operatorname{rank}(X) = k$.
+**The OLS formula.**
+$$\hat\beta = (X^\top X)^{-1}X^\top y$$
+This is the matrix version of "co-movement divided by own movement":
+- $X^\top y$ measures how each input moves with $y$.
+- $X^\top X$ measures how the inputs move on their own and with each other.
+- Multiplying by the inverse of $X^\top X$ converts co-movement into per-unit effects and splits credit between overlapping inputs.
 
-**Fitted values and residuals.**
-$$\hat y = Hy,\quad H = X(X^\top X)^{-1}X^\top,\qquad e = My,\quad M = I_n - H.$$
-$H$ (the hat matrix) and $M$ (the annihilator) are symmetric and idempotent. They satisfy $MX = 0$, $X^\top e = 0$, $\operatorname{tr}(H) = k$ and $\operatorname{tr}(M) = n-k$. With an intercept, $\sum_i e_i = 0$ and $\bar y = \bar x^\top\hat\beta$.
+It only works if no input is an exact combination of the others. If one were, there would be no way to split the credit, and the formula breaks because the inverse doesn't exist.
 
-**Simple regression** ($y_i = \beta_0 + \beta_1 x_i + \varepsilon_i$):
-$$\hat\beta_1 = \frac{\sum_i (x_i-\bar x)(y_i-\bar y)}{\sum_i (x_i-\bar x)^2} = \frac{S_{xy}}{S_{xx}},\qquad \hat\beta_0 = \bar y - \hat\beta_1\bar x,\qquad \operatorname{Var}(\hat\beta_1 \mid X) = \frac{\sigma^2}{S_{xx}},\qquad R^2 = \hat\rho_{xy}^2.$$
+**With one input.**
+$$\hat\beta_1 = \frac{\sum_i (x_i-\bar x)(y_i-\bar y)}{\sum_i (x_i-\bar x)^2},\qquad \hat\beta_0 = \bar y - \hat\beta_1\bar x,\qquad R^2 = \hat\rho_{xy}^2.$$
+- **Top:** for each dot, multiply how far $x$ is from its average by how far $y$ is from its average. The product is positive when both are on the same side. Add these up.
+- **Bottom:** the same calculation for $x$ with itself.
+- **$R^2$:** the share of $y$'s ups and downs that the line explains. With one input it is simply the squared correlation ([[R-squared and Adjusted R-squared]]).
 
-**Classical assumptions** (finite-sample, conditional on $X$; see [[Gauss-Markov Assumptions]]):
+**Residuals.** $e = y - X\hat\beta$ and $X^\top e = 0$. The leftovers are uncorrelated with every input, and with an intercept they sum to zero.
 
-| | Assumption | Statement |
-|---|---|---|
-| A1 | Linearity | $y = X\beta + \varepsilon$ |
-| A2 | Full rank | $\operatorname{rank}(X) = k$ (no perfect multicollinearity) |
-| A3 | Strict exogeneity | $E[\varepsilon \mid X] = 0$ |
-| A4 | Spherical errors | $\operatorname{Var}(\varepsilon \mid X) = \sigma^2 I_n$ (homoskedastic, uncorrelated) |
-| A5 | Normality | $\varepsilon \mid X \sim N(0, \sigma^2 I_n)$ |
+**Uncertainty of the coefficients.**
+$$\operatorname{Var}(\hat\beta) = \sigma^2(X^\top X)^{-1},\qquad s^2 = \frac{\sum_i e_i^2}{n-k}.$$
+In words, the variance is the noise level ($\sigma^2$, estimated by $s^2$) times "how little the inputs move on their own". For one coefficient among several:
+$$\operatorname{Var}(\hat\beta_j) = \frac{\sigma^2}{\mathrm{SST}_j\,(1-R_j^2)}$$
+- $\mathrm{SST}_j = \sum_i (x_{ij}-\bar x_j)^2$ is input $j$'s total spread. It grows with more data and with more variation in $x_j$.
+- $1-R_j^2$ is the share of input $j$'s movement that the *other* inputs can't explain: its independent movement.
+- If 90% of $x_j$ is explained by the others, the variance is 10 times larger. That factor $1/(1-R_j^2)$ is the variance inflation factor.
 
-**What each layer buys:**
+**Testing.**
+- **$t$-statistic:** $t = \hat\beta_j/\mathrm{SE}(\hat\beta_j)$ counts how many standard errors the estimate is away from zero. With plenty of data, $|t| > 2$ is roughly "significant at 5%" ([[Hypothesis Testing and p-values]]).
+- **$F$-test:** tests several coefficients at once by asking how much worse the fit gets when you force them all to zero:
+$$F = \frac{(\mathrm{SSR}_{\text{restricted}} - \mathrm{SSR}_{\text{full}})/q}{\mathrm{SSR}_{\text{full}}/(n-k)}$$
+  The top is the extra misfit per coefficient you removed ($q$ of them). The bottom is the noise level. A big ratio means those coefficients were doing real work.
 
-| Assumptions | Result |
+**Which assumption buys what:**
+
+| If you assume… | …you get |
 |---|---|
-| A2 only | $\hat\beta$ exists and all projection identities hold (pure algebra) |
-| A1–A3 | Unbiased: $E[\hat\beta \mid X] = \beta$ |
-| A1–A4 | $\operatorname{Var}(\hat\beta \mid X) = \sigma^2(X^\top X)^{-1}$; $s^2 = e^\top e/(n-k)$ is unbiased for $\sigma^2$; OLS is BLUE (Gauss–Markov) |
-| A1–A5 | $\hat\beta \mid X \sim N(\beta, \sigma^2(X^\top X)^{-1})$; exact $t$ and $F$ tests; OLS is the MLE of $\beta$ |
+| No input is an exact combination of the others | A unique best-fit line and the "nothing linear left over" property. Pure algebra, always true. |
+| + the noise is unrelated to the inputs | The coefficients are right on average (**unbiased**) |
+| + the noise is the same size everywhere and independent | The textbook error bars are right, and OLS is the most precise linear unbiased method (**Gauss–Markov**, see [[Gauss-Markov Assumptions]]) |
+| + the noise is normal | Exact $t$ and $F$ tests, even in small samples |
 
-**Exact inference under A1–A5.** With $\widehat{\mathrm{SE}}(\hat\beta_j) = \sqrt{s^2\,[(X^\top X)^{-1}]_{jj}}$,
-$$t_j = \frac{\hat\beta_j - \beta_j}{\widehat{\mathrm{SE}}(\hat\beta_j)} \sim t_{n-k}.$$
-For $q$ linear restrictions $H_0: R\beta = r$, with $\mathrm{SSR}_u$ and $\mathrm{SSR}_r$ the sums of squared residuals of the unrestricted and restricted fits:
-$$F = \frac{(R\hat\beta - r)^\top [R(X^\top X)^{-1}R^\top]^{-1}(R\hat\beta - r)}{q\,s^2} = \frac{(\mathrm{SSR}_r - \mathrm{SSR}_u)/q}{\mathrm{SSR}_u/(n-k)} \sim F_{q,\,n-k}.$$
-
-**Variance of a single slope coefficient.**
-$$\operatorname{Var}(\hat\beta_j \mid X) = \frac{\sigma^2}{\mathrm{SST}_j\,(1-R_j^2)},$$
-where $\mathrm{SST}_j = \sum_i (x_{ij}-\bar x_j)^2$ and $R_j^2$ is the $R^2$ from regressing $x_j$ on the other regressors (with intercept). $1/(1-R_j^2)$ is the variance inflation factor ([[Multicollinearity]]). Precision improves with less noise, more observations, more spread in $x_j$, and less overlap with the other regressors.
-
-**Large-sample theory (no normality, no strict exogeneity).** Assume $(x_i, y_i)$ i.i.d., $E[x_i\varepsilon_i] = 0$ (contemporaneous orthogonality, weaker than A3), $Q = E[x_ix_i^\top]$ invertible, and finite fourth moments. Then
-$$\hat\beta \xrightarrow{p} \beta,\qquad \sqrt n(\hat\beta - \beta) \xrightarrow{d} N\!\left(0,\ Q^{-1}\Omega Q^{-1}\right),\qquad \Omega = E[\varepsilon_i^2 x_ix_i^\top].$$
-Under homoskedasticity $\Omega = \sigma^2 Q$, and the variance collapses to the classical $\sigma^2 Q^{-1}$. Otherwise, estimate the sandwich with White/HC standard errors ([[Heteroskedasticity and Robust Standard Errors]]). Serial correlation calls for [[Newey-West Standard Errors]] and grouped data for [[Clustered Standard Errors]]. The i.i.d. assumption can be relaxed to stationary, ergodic data, which is what time-series regressions rely on.
-
-**MLE link.** Under A5 the log-likelihood in $\beta$ is $-\lVert y - X\beta\rVert^2/(2\sigma^2)$ plus a constant, so OLS is the MLE of $\beta$. The MLE of $\sigma^2$ is $e^\top e/n$, which is biased downward ([[Maximum Likelihood Estimation]]).
+> [!note]- Advanced: formal assumptions, large samples and the sandwich
+> **Formal classical assumptions** (conditional on $X$):
+>
+> | | Assumption | Statement |
+> |---|---|---|
+> | A1 | Linearity | $y = X\beta + \varepsilon$ |
+> | A2 | Full rank | $\operatorname{rank}(X) = k$ (no perfect multicollinearity) |
+> | A3 | Strict exogeneity | $E[\varepsilon \mid X] = 0$ |
+> | A4 | Spherical errors | $\operatorname{Var}(\varepsilon \mid X) = \sigma^2 I_n$ |
+> | A5 | Normality | $\varepsilon \mid X \sim N(0, \sigma^2 I_n)$ |
+>
+> **Exact tests** (A1–A5): $t_j = (\hat\beta_j - \beta_j)/\widehat{\mathrm{SE}}(\hat\beta_j) \sim t_{n-k}$, and for $q$ restrictions $R\beta = r$ the statistic $F = (R\hat\beta - r)^\top [R(X^\top X)^{-1}R^\top]^{-1}(R\hat\beta - r)/(q\,s^2) \sim F_{q,\,n-k}$.
+>
+> **Large samples** (no normality needed, and only $E[x_i\varepsilon_i] = 0$ rather than A3). Assume i.i.d. data, $Q = E[x_ix_i^\top]$ invertible and finite fourth moments. Then
+> $$\hat\beta \xrightarrow{p} \beta,\qquad \sqrt n(\hat\beta - \beta) \xrightarrow{d} N\!\left(0,\ Q^{-1}\Omega Q^{-1}\right),\qquad \Omega = E[\varepsilon_i^2 x_ix_i^\top].$$
+> The "sandwich" $Q^{-1}\Omega Q^{-1}$ collapses to $\sigma^2 Q^{-1}$ under equal-size noise. Otherwise use White/HC standard errors ([[Heteroskedasticity and Robust Standard Errors]]); with serial correlation use [[Newey-West Standard Errors]], and with grouped data [[Clustered Standard Errors]]. Stationary, ergodic time series work too.
+>
+> **Link to maximum likelihood:** with normal noise, OLS is the MLE of $\beta$. The MLE of $\sigma^2$ divides by $n$, so it is biased downward ([[Maximum Likelihood Estimation]]).
+>
+> **Projection matrices:** $\hat y = Hy$ with $H = X(X^\top X)^{-1}X^\top$, and $e = My$ with $M = I - H$. Both are symmetric and idempotent, $\operatorname{tr}(H) = k$ and $\operatorname{tr}(M) = n-k$.
 
 ## Derivation
 
-### 1. The normal equations
-Expand the objective:
-$$S(b) = (y - Xb)^\top(y - Xb) = y^\top y - 2b^\top X^\top y + b^\top X^\top X b.$$
-Using $\partial(b^\top a)/\partial b = a$ and $\partial(b^\top A b)/\partial b = 2Ab$ for symmetric $A$ ([[Matrix Calculus]]):
-$$\nabla S(b) = -2X^\top y + 2X^\top X b = 0 \quad\Longrightarrow\quad X^\top X\,\hat\beta = X^\top y.$$
-The Hessian $2X^\top X$ is positive semidefinite because $v^\top X^\top X v = \lVert Xv\rVert^2 \ge 0$, so $S$ is convex and any solution of the normal equations is a global minimum. The Hessian is positive definite exactly when $Xv \ne 0$ for every $v \ne 0$, that is, when $X$ has full column rank. In that case $X^\top X$ is invertible and $\hat\beta = (X^\top X)^{-1}X^\top y$ is the unique minimiser.
+**Why the formula is what it is, in words.** At the best line, nudging any coefficient slightly can't reduce the total squared miss. Nudging coefficient $j$ moves every fitted value in proportion to input $j$, so the total changes in proportion to $\sum_i x_{ij}e_i$. For no nudge to help, that sum must be zero for every input: $X^\top e = 0$, i.e. $X^\top(y - X\hat\beta) = 0$. Solving this for $\hat\beta$ gives the formula. These are the "normal equations" ("normal" as in perpendicular).
 
-### 2. Global minimum without calculus
-Write $y - Xb = (y - X\hat\beta) + X(\hat\beta - b) = e + X(\hat\beta - b)$. The cross term $2(\hat\beta - b)^\top X^\top e$ is zero by the normal equations, so
-$$S(b) = S(\hat\beta) + (b - \hat\beta)^\top X^\top X (b - \hat\beta) \;\ge\; S(\hat\beta),$$
-with equality iff $X(b - \hat\beta) = 0$. Under full rank this forces $b = \hat\beta$, so the minimiser is unique.
+**Why it's right on average, in words.** Substituting the model into the formula shows that the estimate equals the true $\beta$ plus a weighted sum of the noise terms. If the noise is unrelated to the inputs, that weighted noise averages out to zero, so the estimate is right on average. If the noise is related to the inputs (assumption 1 fails), it doesn't average out, and that leftover is the bias.
 
-### 3. Unbiasedness
-Substitute $y = X\beta + \varepsilon$:
-$$\hat\beta = (X^\top X)^{-1}X^\top(X\beta + \varepsilon) = \beta + (X^\top X)^{-1}X^\top\varepsilon.$$
-Conditional on $X$, the matrix $(X^\top X)^{-1}X^\top$ is a constant, so
-$$E[\hat\beta \mid X] = \beta + (X^\top X)^{-1}X^\top E[\varepsilon \mid X] = \beta \qquad \text{(by A3)},$$
-and $E[\hat\beta] = \beta$ by the law of iterated expectations. The weaker condition $E[x_i\varepsilon_i] = 0$ is not enough. Each $\hat\beta_j$ is a combination of all the $\varepsilon_i$ with weights that depend on all rows of $X$, so we need $E[\varepsilon_i \mid x_1,\dots,x_n] = 0$ for **every** $i$. A lagged dependent variable as regressor violates this: $\varepsilon_t$ moves $y_t$, which is next period's regressor. OLS is then biased in finite samples but still consistent.
-
-### 4. Variance
-From step 3, $\hat\beta - \beta = A\varepsilon$ with $A = (X^\top X)^{-1}X^\top$. Writing $\Sigma = \operatorname{Var}(\varepsilon \mid X)$,
-$$\operatorname{Var}(\hat\beta \mid X) = A\,\Sigma\,A^\top = (X^\top X)^{-1}X^\top\Sigma X(X^\top X)^{-1}.$$
-This is the general "sandwich". Under A4, $\Sigma = \sigma^2 I$ and it collapses to $\sigma^2(X^\top X)^{-1}X^\top X(X^\top X)^{-1} = \sigma^2(X^\top X)^{-1}$.
-
-### 5. Why $s^2$ divides by $n-k$
-Since $MX = 0$, $e = My = M(X\beta + \varepsilon) = M\varepsilon$. Because $M$ is symmetric and idempotent, $e^\top e = \varepsilon^\top M^\top M\varepsilon = \varepsilon^\top M\varepsilon$. A scalar equals its own trace, and the trace is invariant under cyclic permutation, so
-$$E[e^\top e \mid X] = E[\operatorname{tr}(M\varepsilon\varepsilon^\top) \mid X] = \operatorname{tr}(M\,\sigma^2 I_n) = \sigma^2\operatorname{tr}(M).$$
-Finally, $\operatorname{tr}(H) = \operatorname{tr}((X^\top X)^{-1}X^\top X) = \operatorname{tr}(I_k) = k$, so $\operatorname{tr}(M) = n - k$. Hence $E[e^\top e] = \sigma^2(n-k)$ and $s^2 = e^\top e/(n-k)$ is unbiased. Intuitively, the fit uses up $k$ dimensions of $\mathbb{R}^n$. The residuals live in the remaining $(n-k)$-dimensional subspace, so they are systematically smaller than the true errors.
-
-### 6. Simple regression
-With $X = [\mathbf 1, x]$, the first normal equation $\sum_i(y_i - \hat\beta_0 - \hat\beta_1x_i) = 0$ gives $\hat\beta_0 = \bar y - \hat\beta_1\bar x$. Substitute this into the second, $\sum_i x_i(y_i - \hat\beta_0 - \hat\beta_1x_i) = 0$:
-$$\sum_i x_i\big[(y_i - \bar y) - \hat\beta_1(x_i - \bar x)\big] = 0 \;\Longrightarrow\; \hat\beta_1 = \frac{\sum_i x_i(y_i-\bar y)}{\sum_i x_i(x_i-\bar x)} = \frac{S_{xy}}{S_{xx}}.$$
-The last step uses $\sum_i \bar x(y_i - \bar y) = \sum_i \bar x(x_i - \bar x) = 0$, which lets you replace $x_i$ by $x_i - \bar x$ in both sums.
-
-### 7. Variance of one coefficient, via FWL
-By the [[Frisch-Waugh-Lovell Theorem]], $\hat\beta_j = \tilde x_j^\top y/(\tilde x_j^\top\tilde x_j)$, where $\tilde x_j$ is the residual from regressing $x_j$ on the other columns. This is linear in $y$ with weight vector $w = \tilde x_j/(\tilde x_j^\top\tilde x_j)$, so under A4 $\operatorname{Var}(\hat\beta_j \mid X) = \sigma^2 w^\top w = \sigma^2/(\tilde x_j^\top\tilde x_j)$. The denominator is the residual sum of squares of that auxiliary regression, which equals $\mathrm{SST}_j(1-R_j^2)$.
-
-### 8. Asymptotic distribution
-Write
-$$\sqrt n(\hat\beta - \beta) = \Big(\tfrac1n X^\top X\Big)^{-1}\Big(\tfrac{1}{\sqrt n}\textstyle\sum_i x_i\varepsilon_i\Big).$$
-By the law of large numbers, $\tfrac1n X^\top X = \tfrac1n\sum_i x_ix_i^\top \xrightarrow{p} Q$. The terms $x_i\varepsilon_i$ are i.i.d. with mean $0$ (by orthogonality) and variance $\Omega$, so by the CLT the second factor converges in distribution to $N(0, \Omega)$. Combining the two with Slutsky's theorem gives $N(0, Q^{-1}\Omega Q^{-1})$. Consistency follows the same way, since $\hat\beta - \beta = (\tfrac1n X^\top X)^{-1}\,\tfrac1n X^\top\varepsilon \xrightarrow{p} Q^{-1}\cdot 0 = 0$.
+> [!note]- Full derivations (reference; interviewers do ask for 1 and 5)
+> ### 1. The normal equations
+> Expand the objective:
+> $$S(b) = (y - Xb)^\top(y - Xb) = y^\top y - 2b^\top X^\top y + b^\top X^\top X b.$$
+> Using $\partial(b^\top a)/\partial b = a$ and $\partial(b^\top A b)/\partial b = 2Ab$ for symmetric $A$ ([[Matrix Calculus]]):
+> $$\nabla S(b) = -2X^\top y + 2X^\top X b = 0 \quad\Longrightarrow\quad X^\top X\,\hat\beta = X^\top y.$$
+> The Hessian $2X^\top X$ is positive semidefinite because $v^\top X^\top X v = \lVert Xv\rVert^2 \ge 0$, so $S$ is convex and any solution of the normal equations is a global minimum. The Hessian is positive definite exactly when $Xv \ne 0$ for every $v \ne 0$, that is, when $X$ has full column rank. In that case $X^\top X$ is invertible and $\hat\beta = (X^\top X)^{-1}X^\top y$ is the unique minimiser.
+>
+> ### 2. Global minimum without calculus
+> Write $y - Xb = (y - X\hat\beta) + X(\hat\beta - b) = e + X(\hat\beta - b)$. The cross term $2(\hat\beta - b)^\top X^\top e$ is zero by the normal equations, so
+> $$S(b) = S(\hat\beta) + (b - \hat\beta)^\top X^\top X (b - \hat\beta) \;\ge\; S(\hat\beta),$$
+> with equality iff $X(b - \hat\beta) = 0$. Under full rank this forces $b = \hat\beta$, so the minimiser is unique.
+>
+> ### 3. Unbiasedness
+> Substitute $y = X\beta + \varepsilon$:
+> $$\hat\beta = (X^\top X)^{-1}X^\top(X\beta + \varepsilon) = \beta + (X^\top X)^{-1}X^\top\varepsilon.$$
+> Conditional on $X$, the matrix $(X^\top X)^{-1}X^\top$ is a constant, so
+> $$E[\hat\beta \mid X] = \beta + (X^\top X)^{-1}X^\top E[\varepsilon \mid X] = \beta \qquad \text{(by A3)},$$
+> and $E[\hat\beta] = \beta$ by the law of iterated expectations. The weaker condition $E[x_i\varepsilon_i] = 0$ is not enough. Each $\hat\beta_j$ is a combination of all the $\varepsilon_i$ with weights that depend on all rows of $X$, so we need $E[\varepsilon_i \mid x_1,\dots,x_n] = 0$ for **every** $i$. A lagged dependent variable as regressor violates this: $\varepsilon_t$ moves $y_t$, which is next period's regressor. OLS is then biased in finite samples but still consistent.
+>
+> ### 4. Variance
+> From step 3, $\hat\beta - \beta = A\varepsilon$ with $A = (X^\top X)^{-1}X^\top$. Writing $\Sigma = \operatorname{Var}(\varepsilon \mid X)$,
+> $$\operatorname{Var}(\hat\beta \mid X) = A\,\Sigma\,A^\top = (X^\top X)^{-1}X^\top\Sigma X(X^\top X)^{-1}.$$
+> This is the general "sandwich". Under A4, $\Sigma = \sigma^2 I$ and it collapses to $\sigma^2(X^\top X)^{-1}X^\top X(X^\top X)^{-1} = \sigma^2(X^\top X)^{-1}$.
+>
+> ### 5. Why $s^2$ divides by $n-k$
+> Since $MX = 0$, $e = My = M(X\beta + \varepsilon) = M\varepsilon$. Because $M$ is symmetric and idempotent, $e^\top e = \varepsilon^\top M^\top M\varepsilon = \varepsilon^\top M\varepsilon$. A scalar equals its own trace, and the trace is invariant under cyclic permutation, so
+> $$E[e^\top e \mid X] = E[\operatorname{tr}(M\varepsilon\varepsilon^\top) \mid X] = \operatorname{tr}(M\,\sigma^2 I_n) = \sigma^2\operatorname{tr}(M).$$
+> Finally, $\operatorname{tr}(H) = \operatorname{tr}((X^\top X)^{-1}X^\top X) = \operatorname{tr}(I_k) = k$, so $\operatorname{tr}(M) = n - k$. Hence $E[e^\top e] = \sigma^2(n-k)$ and $s^2 = e^\top e/(n-k)$ is unbiased. Intuitively, the fit uses up $k$ dimensions of $\mathbb{R}^n$. The residuals live in the remaining $(n-k)$-dimensional subspace, so they are systematically smaller than the true errors.
+>
+> ### 6. Simple regression
+> With $X = [\mathbf 1, x]$, the first normal equation $\sum_i(y_i - \hat\beta_0 - \hat\beta_1x_i) = 0$ gives $\hat\beta_0 = \bar y - \hat\beta_1\bar x$. Substitute this into the second, $\sum_i x_i(y_i - \hat\beta_0 - \hat\beta_1x_i) = 0$:
+> $$\sum_i x_i\big[(y_i - \bar y) - \hat\beta_1(x_i - \bar x)\big] = 0 \;\Longrightarrow\; \hat\beta_1 = \frac{\sum_i x_i(y_i-\bar y)}{\sum_i x_i(x_i-\bar x)} = \frac{S_{xy}}{S_{xx}}.$$
+> The last step uses $\sum_i \bar x(y_i - \bar y) = \sum_i \bar x(x_i - \bar x) = 0$, which lets you replace $x_i$ by $x_i - \bar x$ in both sums.
+>
+> ### 7. Variance of one coefficient, via FWL
+> By the [[Frisch-Waugh-Lovell Theorem]], $\hat\beta_j = \tilde x_j^\top y/(\tilde x_j^\top\tilde x_j)$, where $\tilde x_j$ is the residual from regressing $x_j$ on the other columns. This is linear in $y$ with weight vector $w = \tilde x_j/(\tilde x_j^\top\tilde x_j)$, so under A4 $\operatorname{Var}(\hat\beta_j \mid X) = \sigma^2 w^\top w = \sigma^2/(\tilde x_j^\top\tilde x_j)$. The denominator is the residual sum of squares of that auxiliary regression, which equals $\mathrm{SST}_j(1-R_j^2)$.
+>
+> ### 8. Asymptotic distribution
+> Write
+> $$\sqrt n(\hat\beta - \beta) = \Big(\tfrac1n X^\top X\Big)^{-1}\Big(\tfrac{1}{\sqrt n}\textstyle\sum_i x_i\varepsilon_i\Big).$$
+> By the law of large numbers, $\tfrac1n X^\top X = \tfrac1n\sum_i x_ix_i^\top \xrightarrow{p} Q$. The terms $x_i\varepsilon_i$ are i.i.d. with mean $0$ (by orthogonality) and variance $\Omega$, so by the CLT the second factor converges in distribution to $N(0, \Omega)$. Combining the two with Slutsky's theorem gives $N(0, Q^{-1}\Omega Q^{-1})$. Consistency follows the same way, since $\hat\beta - \beta = (\tfrac1n X^\top X)^{-1}\,\tfrac1n X^\top\varepsilon \xrightarrow{p} Q^{-1}\cdot 0 = 0$.
 
 ## Worked Example
 
@@ -268,13 +360,13 @@ What it shows:
 
 OLS estimator in matrix form::$\hat\beta = (X^\top X)^{-1}X^\top y$
 
-When is the OLS estimator unique?::When $X$ has full column rank, so that $X^\top X$ is invertible
+Why does more spread in $x$ make the slope more precise?::Like measuring a plank's tilt from points far apart rather than close together: wide spread makes the slope easy to see through the noise ($\mathrm{SE} \approx \sigma/(\sqrt n\, s_x)$)
 
 Which assumptions make OLS unbiased?::Linearity, full rank and strict exogeneity $E[\varepsilon \mid X] = 0$
 
 Classical variance of $\hat\beta$, and the assumption it needs::$\sigma^2(X^\top X)^{-1}$; requires homoskedastic, uncorrelated errors
 
-Why does $s^2$ divide by $n-k$?::$E[e^\top e] = \sigma^2\operatorname{tr}(M) = \sigma^2(n-k)$: the residuals live in an $(n-k)$-dimensional subspace
+Why does $s^2$ divide by $n-k$?::The fitted line bends toward the data, so residuals are smaller than the true noise; each of the $k$ fitted parameters uses up one degree of freedom
 
 Simple-regression slope in terms of moments::$\hat\beta_1 = \widehat{\mathrm{Cov}}(x,y)/\widehat{\mathrm{Var}}(x) = \hat\rho\,s_y/s_x$
 
@@ -282,7 +374,7 @@ Does heteroskedasticity bias OLS coefficients?::No. They stay unbiased and consi
 
 Variance of a slope $\hat\beta_j$ in multiple regression::$\sigma^2/[\mathrm{SST}_j(1-R_j^2)]$, with $R_j^2$ from regressing $x_j$ on the other regressors
 
-Asymptotic variance of $\sqrt n(\hat\beta-\beta)$ without homoskedasticity::$Q^{-1}\Omega Q^{-1}$, with $Q = E[xx^\top]$ and $\Omega = E[\varepsilon^2xx^\top]$
+Why are OLS residuals uncorrelated with every input?::If they still moved with an input, tilting the fit toward that input would shrink the squared misses, so it wasn't the best fit
 
 Product of the slopes from regressing $y$ on $x$ and $x$ on $y$::$\hat\rho^2 = R^2$
 

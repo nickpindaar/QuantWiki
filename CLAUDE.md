@@ -11,7 +11,16 @@ This folder is an Obsidian vault the user studies from to prepare for **buy-side
   - The control theory degree was more than 10 years ago and the user wants to review everything again. Treat linear algebra, optimisation, state-space/Kalman filtering and the other math foundations as prior exposure that needs a full refresher, not as current knowledge. Write full notes for every topic; don't skip or shortcut on the basis of the degrees.
   - Day-to-day strength: building and backtesting systematic strategies (QIS), production code.
   - Likely to need the most new work: econometric inference with financial data, alpha research methodology (overfitting, out-of-sample design), cross-sectional/ML prediction, buy-side portfolio construction and risk, equity microstructure and costs.
-  - Use rigorous, graduate-level depth. Lean on control-theory and QIS analogies where they help.
+- **Teaching style.** This overrides the "rigorous graduate level, derivations step by step" line in `/learn` and the derivation questions in `/quiz`. The user wants the intuition behind formulas, not derivations. Explain every topic as you would to a smart first-year student who has never seen it:
+  - Start with the problem the idea solves. Then give a concrete picture, analogy or small numerical example, and only then the formula.
+  - Explain every symbol and every term of a formula in words ("this term is big when…"). Say why the formula has that shape and what happens at the extremes.
+  - Use plain language and short sentences, and define each piece of jargon the first time it appears.
+  - Keep derivations out of the main text. In `## Derivation`, give a short "why it's true" sketch in words, and put the full algebra in a folded callout (`> [!note]- Full derivation`). Interviews do sometimes ask for derivations (OLS, for example), so keep the algebra there for reference.
+  - Move heavy formal material (asymptotics, formal assumption lists) into folded "Advanced" callouts rather than leaving it out.
+  - In `/quiz`, ask the user to explain the intuition, apply it to a case, and handle "what happens if…". Ask for a derivation only when interviewers commonly do.
+  - Control-theory and QIS analogies are welcome, but don't assume the user remembers control theory.
+  - **Always build from the very basics** (standing preference). Never assume a prerequisite is fresh. Every note opens with `## Building Blocks`: the 2–5 simpler ideas the topic rests on, each in a few plain sentences with a tiny numerical example and a link to its own note. The user should be able to follow the note without opening any other note. Apply the same rule in chat answers (`/ask`, gap capture).
+  - **The goal is that the user can explain it themselves.** End `## Intuition` with a `> [!tip] Explain it back` callout: a plain-language explanation of about 30 seconds spoken, building up from the basics, that the user could give an interviewer. In `/quiz`, open with "explain X from the basics as if to someone new", and grade on whether the explanation builds up without gaps or undefined jargon.
 - Targets, weighted equally:
   1. **Equity mid-frequency alpha research:** predicting cross-sectional stock returns over horizons of roughly a day to a few weeks, at systematic funds and multi-manager pods.
   2. **Prediction-market research (Polymarket, Kalshi):** the user wants a deep understanding of how to do research there. That covers contract mechanics and resolution, reading prices as probabilities, calibration and scoring rules, efficiency and biases, event forecasting models, arbitrage across linked contracts, and market making. The subject is `prediction-markets` (MOC [[Prediction Markets and Forecasting]]).
@@ -127,9 +136,11 @@ A stub has the title, a `> [!todo] Stub …` callout and the tracking sections. 
 ```
 # Title
 > [!summary] TL;DR            2–4 sentences
-## Intuition                  plain-language picture, analogy, why it's true
-## Definition and Key Results precise statements, formulas, assumptions
-## Derivation                 step by step (omit only if the topic has none)
+## Building Blocks            the simpler ideas it rests on, each in plain words + tiny example + link
+## Intuition                  the heart of the note: the problem, a picture/analogy, why it's true, in plain words;
+                              ends with a `> [!tip] Explain it back` callout (about 30 seconds, from the basics)
+## Definition and Key Results each formula followed by what it says in words; formal detail in folded callouts
+## Derivation                 "why it's true" in words, then full algebra in a folded callout (omit if none)
 ## Worked Example             numbers, by hand
 ## Python                     runnable, self-contained snippet + what it shows
 ## Why a Quant Cares          where it appears in research, trading, risk
