@@ -33,11 +33,6 @@ folder: Microstructure
 - [[Tick Data and Bar Construction]]
 - [[Intraday Patterns]]
 
-## Prediction Markets
-- [[Prediction Markets]]
-- [[Market Scoring Rules and LMSR]]
-- [[Favorite-Longshot Bias]]
-
 ## Progress
 ```dataview
 TABLE WITHOUT ID file.link AS Topic, status AS Status, confidence AS Conf, priority AS Priority, next_review AS "Next review"

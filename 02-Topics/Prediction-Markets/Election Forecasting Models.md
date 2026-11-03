@@ -1,8 +1,8 @@
 ---
 type: topic
-subject: microstructure
+subject: prediction-markets
 phase: 5
-order: 17
+order: 13
 status: not-started
 confidence: 0
 priority: medium
@@ -16,11 +16,11 @@ gap_count: 0
 last_asked:
 mistake_count: 0
 prerequisites: []
-aliases: ["Event Contracts", "Polymarket", "Kalshi"]
+aliases: ["Poll Aggregation"]
 ---
-# Prediction Markets
+# Election Forecasting Models
 
-> [!todo] Stub — not written yet. Run `/learn Prediction Markets` to generate the study note.
+> [!todo] Stub — not written yet. Run `/learn Election Forecasting Models` to generate the study note.
 
 ## My Notes
 

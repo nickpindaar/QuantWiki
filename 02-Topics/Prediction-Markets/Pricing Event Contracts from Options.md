@@ -1,11 +1,11 @@
 ---
 type: topic
-subject: microstructure
+subject: prediction-markets
 phase: 5
-order: 18
+order: 15
 status: not-started
 confidence: 0
-priority: medium
+priority: high
 origin: curriculum
 verified: false
 created: 2026-11-03
@@ -16,11 +16,11 @@ gap_count: 0
 last_asked:
 mistake_count: 0
 prerequisites: []
-aliases: ["LMSR", "Logarithmic Market Scoring Rule"]
+aliases: ["Breeden-Litzenberger", "Digital Options"]
 ---
-# Market Scoring Rules and LMSR
+# Pricing Event Contracts from Options
 
-> [!todo] Stub — not written yet. Run `/learn Market Scoring Rules and LMSR` to generate the study note.
+> [!todo] Stub — not written yet. Run `/learn Pricing Event Contracts from Options` to generate the study note.
 
 ## My Notes
 

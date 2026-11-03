@@ -5,7 +5,7 @@ phase: 1
 order: 27
 status: not-started
 confidence: 0
-priority: medium
+priority: high
 origin: curriculum
 verified: false
 created: 2026-11-02

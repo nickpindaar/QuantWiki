@@ -1,7 +1,7 @@
 ---
 type: topic
 subject: stochastic-calculus
-phase: 5
+phase: 6
 order: 2
 status: not-started
 confidence: 0

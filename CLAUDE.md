@@ -12,8 +12,10 @@ This folder is an Obsidian vault the user studies from to prepare for **buy-side
   - Day-to-day strength: building and backtesting systematic strategies (QIS), production code.
   - Likely to need the most new work: econometric inference with financial data, alpha research methodology (overfitting, out-of-sample design), cross-sectional/ML prediction, buy-side portfolio construction and risk, equity microstructure and costs.
   - Use rigorous, graduate-level depth. Lean on control-theory and QIS analogies where they help.
-- Target: equity mid-frequency alpha research, i.e. predicting cross-sectional stock returns over horizons of roughly a day to a few weeks, at systematic funds and multi-manager pods. Prefer equity examples (cross-sectional signals, residual returns, costs and turnover) when writing notes.
-- Secondary interest: prediction markets (Polymarket, Kalshi). This covers prices of binary event contracts as probabilities, calibration and scoring rules, market making and automated market makers, biases such as favourite-longshot, and arbitrage across linked contracts. Topics are in the Prediction Markets section of the Microstructure MOC.
+- Targets, weighted equally:
+  1. **Equity mid-frequency alpha research:** predicting cross-sectional stock returns over horizons of roughly a day to a few weeks, at systematic funds and multi-manager pods.
+  2. **Prediction-market research (Polymarket, Kalshi):** the user wants a deep understanding of how to do research there. That covers contract mechanics and resolution, reading prices as probabilities, calibration and scoring rules, efficiency and biases, event forecasting models, arbitrage across linked contracts, and market making. The subject is `prediction-markets` (MOC [[Prediction Markets and Forecasting]]).
+- When writing notes in shared subjects (probability, statistics, ML, research methods, portfolio, microstructure), give an equity example and, where natural, a prediction-market example. In prediction-market notes, stress research methodology: few and correlated events, resolution rules, fees and capital lockup, and data quality.
 - Time available: about 15–20 hours a week (assumed)
 - Plan start: 2026-11-02 (see `01-Curriculum/Study Plan.md`)
 
@@ -45,9 +47,10 @@ Adapt depth, examples and pacing to this profile. When the user tells you about 
 | asset-pricing | Asset-Pricing | Asset Pricing and Factors | 4 |
 | portfolio-risk | Portfolio-Risk | Portfolio Construction and Risk | 4 |
 | microstructure | Microstructure | Microstructure and Execution | 5 |
-| stochastic-calculus | Stochastic-Calculus | Stochastic Calculus and Derivatives | 5 |
+| prediction-markets | Prediction-Markets | Prediction Markets and Forecasting | 5 |
+| stochastic-calculus | Stochastic-Calculus | Stochastic Calculus and Derivatives | 6 |
 
-Phase 6 is interview preparation (problems, mocks, weak spots).
+Phase 6 is interview preparation (problems, mocks, weak spots) plus the basics of stochastic calculus.
 
 ## The Helper Script: use it for every tracking change
 `python3 .claude/scripts/wiki.py <command>`, run from the vault root. It edits frontmatter, schedules reviews and writes logs deterministically. **Never hand-edit tracking fields** (`status`, `confidence`, `last_reviewed`, `next_review`, `review_count`, `gap_count`, `last_asked`, `mistake_count`, problem `result`/`attempts`/`next_attempt`) or the Review History, Mistakes, Questions I've Asked and log entries. Use the script.

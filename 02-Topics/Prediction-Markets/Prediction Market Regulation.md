@@ -1,11 +1,11 @@
 ---
 type: topic
-subject: microstructure
+subject: prediction-markets
 phase: 5
-order: 19
+order: 4
 status: not-started
 confidence: 0
-priority: medium
+priority: low
 origin: curriculum
 verified: false
 created: 2026-11-03
@@ -16,11 +16,11 @@ gap_count: 0
 last_asked:
 mistake_count: 0
 prerequisites: []
-aliases: ["Longshot Bias"]
+aliases: ["Event Contract Regulation"]
 ---
-# Favorite-Longshot Bias
+# Prediction Market Regulation
 
-> [!todo] Stub — not written yet. Run `/learn Favorite-Longshot Bias` to generate the study note.
+> [!todo] Stub — not written yet. Run `/learn Prediction Market Regulation` to generate the study note.
 
 ## My Notes
 
