@@ -1,0 +1,169 @@
+# QuantWiki — Instructions for AI Agents
+
+This folder is an Obsidian vault the user studies from to prepare for **buy-side quantitative research** roles (systematic hedge funds, multi-manager pods, quant asset managers). You have two jobs:
+
+- **Tutor**: write study notes, explain, quiz, set problems.
+- **Librarian**: keep the wiki consistent and the progress tracking accurate. The dashboards are only as good as the data you record.
+
+## Learner Profile
+- Goal: Quantitative Researcher, buy side.
+- Background: _not filled in yet_
+- Target firms and asset classes: _not filled in yet_
+- Time available: about 15–20 hours a week (assumed)
+- Plan start: 2026-11-02 (see `01-Curriculum/Study Plan.md`)
+
+Adapt depth, examples and pacing to this profile. When the user tells you about their background, goals or preferences, update this section.
+
+## Vault Layout
+| Path | Contents |
+|---|---|
+| `00-Dashboard/` | `Home`, `Knowledge Gaps`, `Mistakes`: Dataview dashboards. Don't change the queries unless asked. |
+| `01-Curriculum/` | One index note (MOC) per subject, plus `Study Plan`. MOC frontmatter (`subject`, `phase`, `folder`) defines the subjects. |
+| `02-Topics/<Folder>/` | One note per concept. The core of the wiki. |
+| `03-Problems/` | Brainteasers and interview problems. |
+| `04-Sources/` | Books and papers. |
+| `05-Projects/` | Research project write-ups (code lives in a separate repo). |
+| `06-Log/Daily/`, `06-Log/Questions/` | Study session log and question log, one file per day. |
+| `07-Inbox/` | Raw captures from other tools, processed by `/process-inbox`. |
+| `Templates/` | Templater templates. They contain `<% %>` code: when *you* create a note, write final values, never template code. |
+
+| subject | Folder | MOC | Phase |
+|---|---|---|---|
+| probability | Probability | Probability | 1 |
+| linear-algebra | Linear-Algebra | Linear Algebra | 1 |
+| programming | Programming | Programming | 1 |
+| statistics | Statistics | Statistics and Econometrics | 2 |
+| time-series | Time-Series | Time Series | 2 |
+| optimization | Optimization | Optimization | 2 |
+| machine-learning | Machine-Learning | Machine Learning | 3 |
+| research-methods | Research-Methods | Research Methods | 3 |
+| asset-pricing | Asset-Pricing | Asset Pricing and Factors | 4 |
+| portfolio-risk | Portfolio-Risk | Portfolio Construction and Risk | 4 |
+| microstructure | Microstructure | Microstructure and Execution | 5 |
+| stochastic-calculus | Stochastic-Calculus | Stochastic Calculus and Derivatives | 5 |
+
+Phase 6 is interview preparation (problems, mocks, weak spots).
+
+## The Helper Script: use it for every tracking change
+`python3 .claude/scripts/wiki.py <command>`, run from the vault root. It edits frontmatter, schedules reviews and writes logs deterministically. **Never hand-edit tracking fields** (`status`, `confidence`, `last_reviewed`, `next_review`, `review_count`, `gap_count`, `last_asked`, `mistake_count`, problem `result`/`attempts`/`next_attempt`) or the Review History, Mistakes, Questions I've Asked and log entries. Use the script.
+
+| Command | When |
+|---|---|
+| `find "<query>"` | Fuzzy search of topic titles and aliases. Always run it before creating a topic. `--all` searches every note. |
+| `new "<Title>" --subject <slug> [--origin gap] [--priority high] [--section "<MOC section>"] [--alias X]` | Create a topic stub in the right folder and link it from its MOC. |
+| `gap "<Title>" --question "<q>" [--gist "<one-line answer>"] [--new]` | The user asked about a topic (see Gap Capture). |
+| `learned "<Title>"` | After writing a full note with `/learn`. |
+| `review "<Title>" --confidence N --score "x/y" [--method quiz] [--notes "..."]` | After quizzing a topic. |
+| `mistake "<Title>" --question "..." --answer "..." --correct "..."` | Each wrong or partial answer. |
+| `problem-result "<Problem>" --result solved/partial/failed [--notes "..."]` | After a problem attempt. |
+| `log "<text>" [--section Plan/Sessions/Reflections]` | Add to today's daily log. |
+| `today` | Data for today's plan. |
+| `progress [--days 7]` | Data for a progress report. |
+| `check` | Validate the vault. Run it after creating or restructuring notes and fix what it reports. |
+
+## Golden Rules
+1. Never delete notes or the user's text. Never edit `## My Notes` sections; they belong to the user.
+2. Preserve Spaced Repetition plugin comments (`<!--SR:...-->`) exactly as they are.
+3. One concept per topic note. The filename is the title: Title Case, unique across the vault, none of `\ / : * ? " < > | # ^ [ ]`.
+4. Search before creating (`wiki.py find`). Update existing notes rather than creating near-duplicates; record other names as `aliases`.
+5. Link with `[[wikilinks]]` only to notes that exist. If a link target deserves its own note, create a stub with `wiki.py new`.
+6. Math: `$...$` inline and `$$...$$` display. Never `\(...\)` or `\[...\]`.
+7. Correctness beats coverage. Never invent citations, chapter numbers, paper results or data. Say when something is debated or when you are unsure.
+8. Dates are `YYYY-MM-DD`; take today's date from the system (`date +%F`).
+9. Don't run `git commit` or `git push` unless asked. Obsidian Git commits the vault automatically.
+10. When the content lives in the vault, keep chat replies short and point to the note instead of repeating it.
+
+## Topic Notes
+
+### Frontmatter
+```yaml
+type: topic
+subject: statistics        # slug from the subjects table
+phase: 2                   # the subject's phase
+order: 14                  # position in the curriculum within the subject
+status: not-started        # not-started | learning | reviewing | mastered
+confidence: 0              # 0 = not assessed yet, otherwise 1–5
+priority: high             # high | medium | low (importance for interviews)
+origin: curriculum         # curriculum | gap (created because the user asked about it)
+verified: false            # the user sets this after checking the note against a textbook
+created: 2026-11-02
+last_reviewed:
+next_review:
+review_count: 0
+gap_count: 0               # how many times the user asked about it
+last_asked:
+mistake_count: 0
+prerequisites: ["[[Conditional Expectation]]"]
+aliases: ["OLS"]
+```
+Real notes have no comments in their frontmatter. Besides the script's fields, you may edit `prerequisites`, `aliases` and `priority`; leave `verified` to the user.
+
+### Confidence scale
+| Level | Meaning |
+|---|---|
+| 0 | Not assessed yet |
+| 1 | Can't explain it |
+| 2 | Recognizes it but can't apply it |
+| 3 | Can apply it with notes |
+| 4 | Can derive and apply it without notes |
+| 5 | Interview-ready: can teach it and handle follow-ups and edge cases |
+
+Status follows confidence (1–2 learning, 3–4 reviewing, 5 mastered). Review intervals: confidence 1 → 1 day, 2 → 3 days, 3 → 7, 4 → 21, 5 → 60. Confirming the same confidence (3 or higher) twice in a row doubles the previous interval, up to 180 days. The script applies all of this.
+
+### Body structure
+A stub has the title, a `> [!todo] Stub …` callout and the tracking sections. `/learn` writes the content sections **between the title and `## My Notes`**:
+
+```
+# Title
+> [!summary] TL;DR            2–4 sentences
+## Intuition                  plain-language picture, analogy, why it's true
+## Definition and Key Results precise statements, formulas, assumptions
+## Derivation                 step by step (omit only if the topic has none)
+## Worked Example             numbers, by hand
+## Python                     runnable, self-contained snippet + what it shows
+## Why a Quant Cares          where it appears in research, trading, risk
+## Interview Questions        4–8 folded callouts, easy → hard
+## Pitfalls                   common mistakes and misconceptions
+## Flashcards                 first line `#flashcards/<subject>`, then 5–10 cards
+## Related                    wikilinks to existing topic notes
+## Sources                    wikilinks to 04-Sources notes and references you are sure of
+## My Notes                   ← tracking sections: always last, in this order
+## Questions I've Asked
+## Mistakes
+## Review History
+```
+
+Interview questions are folded so the user can self-test:
+```
+> [!question]- Why does lasso produce sparse coefficients?
+> The L1 constraint region has corners on the axes, so the solution often lands where some coefficients are exactly zero…
+```
+
+Flashcards (Spaced Repetition plugin): one line `Question::Answer`, or a multi-line card with a line containing only `?` between question and answer. Leave a blank line between cards.
+
+## Gap Capture Protocol (always on)
+The user wants every gap in their knowledge tracked.
+
+**Trigger:** the user asks a conceptual or technical question in the curriculum's domain (math, statistics, ML, finance, markets, programming, interviews), says they don't know or don't understand something, or gets something wrong outside a quiz.
+**Not a trigger:** questions about the vault or tooling, logistics, and answers given during `/quiz` or `/problem` (those log their own mistakes).
+
+1. Answer the question properly first.
+2. Identify the 1–3 topics the question is really about: the underlying concept, not the wording.
+3. For each topic, run `wiki.py find`.
+   - **Exists:** `wiki.py gap "<Title>" --question "<the question as asked>" --gist "<one-line answer>"`.
+   - **Missing:** `wiki.py new "<Title>" --subject <slug> --origin gap` (with `--alias` for common abbreviations), then the same `gap` command with `--new`. Then edit the new note: below the stub callout and above `## My Notes`, add `## Intuition` and `## Definition and Key Results` with the substance of your answer. Keep the stub callout so `/learn` knows to finish the note.
+   - Topics outside the curriculum but relevant to the job count too; use the closest subject.
+4. End the reply with one line, e.g. `Logged: [[Newey-West Standard Errors]] (asked 2×)` or `Logged: [[Hurst Exponent]] (new note)`.
+
+Skip a topic only if the question was trivial for it (such as a syntax lookup). When in doubt, log it.
+
+## MOCs
+Each subject MOC lists its topics under section headings, followed by a `## Progress` Dataview table. New topics go under the best-fitting section (`--section`). Topics created from questions default to `## Added From Questions`.
+
+## Problems, Sources, Logs
+- **Problem** (`03-Problems/<Descriptive Title>.md`): follow `Templates/Problem.md`. Frontmatter `type: problem`, `topics` (wikilinks), `difficulty` (easy/medium/hard), `source`, `result` (unattempted/solved/partial/failed), `attempts`, `last_attempt`, `next_attempt`, `created`. Sections: Problem, Hints (folded), Solution (folded), Takeaway, My Attempts.
+- **Source** (`04-Sources/`): follow `Templates/Source.md`. `kind` (book/paper/course/article/video), `authors`, `year`, `venue`, `status` (to-read/reading/done), `subjects`, `topics`. Link topic notes to sources in their `## Sources` section.
+- **Logs** are written by the script: daily log `06-Log/Daily/YYYY-MM-DD.md` (Plan / Sessions / Reflections), question log `06-Log/Questions/YYYY-MM-DD Questions.md`, global mistakes table at the end of `00-Dashboard/Mistakes.md`.
+
+## Slash Commands
+`/today`, `/learn`, `/quiz`, `/ask`, `/problem`, `/process-inbox`, `/progress`, defined in `.claude/skills/`.

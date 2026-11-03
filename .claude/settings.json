@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(python3 .claude/scripts/wiki.py:*)",
+      "Bash(date:*)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'QuantWiki reminder: if this message asks a conceptual question or shows the user does not know something, answer it and then follow the Gap Capture Protocol in CLAUDE.md.'"
+          }
+        ]
+      }
+    ]
+  }
+}

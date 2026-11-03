@@ -1,0 +1,28 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "tags": "tags",
+    "phase": "number",
+    "order": "number",
+    "confidence": "number",
+    "review_count": "number",
+    "gap_count": "number",
+    "mistake_count": "number",
+    "attempts": "number",
+    "year": "number",
+    "verified": "checkbox",
+    "created": "date",
+    "last_reviewed": "date",
+    "next_review": "date",
+    "last_asked": "date",
+    "last_attempt": "date",
+    "next_attempt": "date",
+    "start_date": "date",
+    "started": "date",
+    "finished": "date",
+    "prerequisites": "multitext",
+    "topics": "multitext",
+    "subjects": "multitext",
+    "authors": "multitext"
+  }
+}
