@@ -644,6 +644,106 @@ body.theme-dark {
 .callout[data-callout="qw-reviewed"] { --callout-color: var(--color-purple-rgb); --callout-icon: lucide-history; }
 .callout[data-callout="qw-commands"] { --callout-color: 128, 132, 150;           --callout-icon: lucide-terminal; }
 .callout[data-callout="qw-loop"]     { --callout-color: var(--qw-accent-rgb);    --callout-icon: lucide-repeat; }
+.callout[data-callout="qw-log"]      { --callout-color: var(--qw-accent-rgb);    --callout-icon: lucide-calendar; }
+.callout[data-callout="qw-added"]    { --callout-color: var(--color-green-rgb);  --callout-icon: lucide-sparkles; }
+
+/* Study Log and Recently Added feeds */
+.qw-home .qw-feed {
+  font-size: 0.9em;
+}
+.qw-home .qw-day {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin: 12px 0 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.qw-home .qw-day:first-child {
+  margin-top: 0;
+}
+.qw-home .qw-day-label {
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.qw-home .qw-day-sum {
+  font-size: 0.76em;
+  color: var(--text-faint);
+  text-align: right;
+}
+.qw-home .qw-row {
+  display: grid;
+  grid-template-columns: 3.1em 6.8em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+.qw-home .qw-row.is-added {
+  grid-template-columns: 4.9em 8.4em minmax(0, 1fr);
+}
+.qw-home .qw-row:hover {
+  background-color: var(--background-modifier-hover);
+}
+.qw-home .qw-time {
+  font-size: 0.82em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+.qw-home .qw-kind {
+  --qw-kind: 128, 132, 150;
+  justify-self: start;
+  padding: 0 8px;
+  border-radius: 99px;
+  background: rgba(var(--qw-kind), 0.13);
+  color: rgb(var(--qw-kind));
+  font-size: 0.74em;
+  font-weight: 650;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.qw-home .k-learned,
+.qw-home .k-written  { --qw-kind: var(--qw-accent-rgb); }
+.qw-home .k-review   { --qw-kind: var(--color-purple-rgb); }
+.qw-home .k-problem  { --qw-kind: var(--color-orange-rgb); }
+.qw-home .k-asked,
+.qw-home .k-question { --qw-kind: var(--color-cyan-rgb); }
+.qw-home .k-topic    { --qw-kind: var(--color-green-rgb); }
+.qw-home .k-source   { --qw-kind: var(--color-pink-rgb); }
+.qw-home .k-project  { --qw-kind: var(--color-yellow-rgb); }
+.qw-home .qw-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.qw-home .qw-q {
+  color: var(--text-normal);
+}
+.qw-home .qw-detail {
+  font-size: 0.92em;
+  color: var(--text-muted);
+}
+.qw-home .qw-detail.r-solved  { color: var(--color-green); }
+.qw-home .qw-detail.r-partial { color: var(--color-orange); }
+.qw-home .qw-detail.r-failed  { color: var(--color-red); }
+.qw-home .qw-more {
+  margin-top: 6px;
+  padding-left: 6px;
+  font-size: 0.78em;
+  color: var(--text-faint);
+}
+.qw-home .qw-empty {
+  padding: 16px 12px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 10px;
+  font-size: 0.84em;
+  text-align: center;
+  color: var(--text-faint);
+}
 
 /* The daily-loop strip */
 .qw-home .callout[data-callout="qw-loop"] {

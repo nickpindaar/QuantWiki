@@ -223,7 +223,7 @@ What it shows:
 - **Betas and factor exposures.** Regress an asset's excess returns on factor returns over time: the slopes are the loadings and the intercept is alpha ([[CAPM]], [[Fama-French Factor Models]]). The minimum-variance hedge ratio of $y$ against $x$ is the OLS slope $\mathrm{Cov}(x,y)/\mathrm{Var}(x)$.
 - **Cross-sectional regressions are portfolios.** Regress date-$t$ returns on stock characteristics: $\hat f = (X^\top X)^{-1}X^\top r = W^\top r$, with $W = X(X^\top X)^{-1}$. Since $W^\top X = I$, column $j$ of $W$ is a long-short portfolio with unit exposure to characteristic $j$ and zero exposure to all the others. Among all such portfolios it has the smallest $\lVert w\rVert_2$. This is the engine behind [[Fama-MacBeth Regressions]] and factor-return estimation in [[Fundamental Factor Models]], where the regression is usually weighted ([[Weighted and Generalized Least Squares]]).
 - **Neutralising signals.** Regress a raw alpha signal on industry dummies, beta and size, then trade the residual. By FWL, the residual is orthogonal to those exposures in-sample ([[Beta and Sector Neutralization]]).
-- **Predictive regressions.** In $r_{t+1} = a + b z_t + \varepsilon_{t+1}$, a monthly $R^2$ of about 1% can be economically large. Overlapping horizons need [[Newey-West Standard Errors]]. A persistent predictor whose shocks are correlated with returns violates strict exogeneity and biases $\hat b$ in finite samples (Stambaugh bias). Two trending series can produce a "significant" slope from nothing ([[Spurious Regression]]).
+- **Predictive regressions.** In $r_{t+1} = a + b z_t + \varepsilon_{t+1}$, a monthly $R^2$ of about 1% can be economically large. Overlapping horizons need [[Newey-West Standard Errors]] ([[Overlapping Observations]]). A persistent predictor whose shocks are correlated with returns violates strict exogeneity and biases $\hat b$ in finite samples ([[Predictive Regressions and Stambaugh Bias]]). Two trending series can produce a "significant" slope from nothing ([[Spurious Regression]]).
 - **Interviews.** Expect to derive $\hat\beta$ on a whiteboard, explain $n-k$, say which assumption buys which result, and handle "what happens if…" variants ([[Regression Interview Puzzles]]).
 
 ## Interview Questions
@@ -294,6 +294,7 @@ Product of the slopes from regressing $y$ on $x$ and $x$ on $y$::$\hat\rho^2 = R
 - [[R-squared and Adjusted R-squared]]
 - [[Regression Interview Puzzles]]
 - When the assumptions fail: [[Multicollinearity]], [[Omitted Variable Bias]], [[Heteroskedasticity and Robust Standard Errors]], [[Newey-West Standard Errors]], [[Clustered Standard Errors]], [[Weighted and Generalized Least Squares]], [[Regression Diagnostics]]
+- Time-series regressions: [[Predictive Regressions and Stambaugh Bias]], [[Overlapping Observations]], [[Spurious Regression]]
 - [[Maximum Likelihood Estimation]]: OLS is the Gaussian MLE
 - [[Ridge Regression]], [[Lasso and Elastic Net]]: penalised least squares
 - [[Projections and Orthogonality]], [[Conditional Expectation]]

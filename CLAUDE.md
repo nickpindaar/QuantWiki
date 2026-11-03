@@ -8,10 +8,12 @@ This folder is an Obsidian vault the user studies from to prepare for **buy-side
 ## Learner Profile
 - Goal: Quantitative Researcher, buy side.
 - Background: MSc in Control Theory, MSc in Financial Mathematics, PhD in Engineering. Currently a strat in the QIS (Quantitative Investment Strategies) team at Morgan Stanley (sell side), moving to buy-side QR.
-  - Likely strong already: linear algebra, optimisation, state-space/Kalman filtering, stochastic calculus and derivatives, systematic-strategy backtesting.
-  - Likely to need the most work: econometric inference with financial data, alpha research methodology (overfitting, out-of-sample design), cross-sectional/ML prediction, buy-side portfolio construction and risk.
-  - For topics in the strong areas, assess with `/quiz` before teaching from scratch. Use rigorous, graduate-level depth, and lean on control-theory and QIS analogies where they help.
-- Target firms and asset classes: _not filled in yet_
+  - The control theory degree was more than 10 years ago and the user wants to review everything again. Treat linear algebra, optimisation, state-space/Kalman filtering and the other math foundations as prior exposure that needs a full refresher, not as current knowledge. Write full notes for every topic; don't skip or shortcut on the basis of the degrees.
+  - Day-to-day strength: building and backtesting systematic strategies (QIS), production code.
+  - Likely to need the most new work: econometric inference with financial data, alpha research methodology (overfitting, out-of-sample design), cross-sectional/ML prediction, buy-side portfolio construction and risk, equity microstructure and costs.
+  - Use rigorous, graduate-level depth. Lean on control-theory and QIS analogies where they help.
+- Target: equity mid-frequency alpha research, i.e. predicting cross-sectional stock returns over horizons of roughly a day to a few weeks, at systematic funds and multi-manager pods. Prefer equity examples (cross-sectional signals, residual returns, costs and turnover) when writing notes.
+- Secondary interest: prediction markets (Polymarket, Kalshi). This covers prices of binary event contracts as probabilities, calibration and scoring rules, market making and automated market makers, biases such as favourite-longshot, and arbitrage across linked contracts. Topics are in the Prediction Markets section of the Microstructure MOC.
 - Time available: about 15–20 hours a week (assumed)
 - Plan start: 2026-11-02 (see `01-Curriculum/Study Plan.md`)
 
@@ -168,7 +170,7 @@ Each subject MOC lists its topics under section headings, followed by a `## Prog
 
 ## Problems, Sources, Logs
 - **Problem** (`03-Problems/<Descriptive Title>.md`): follow `Templates/Problem.md`. Frontmatter `type: problem`, `topics` (wikilinks), `difficulty` (easy/medium/hard), `source`, `result` (unattempted/solved/partial/failed), `attempts`, `last_attempt`, `next_attempt`, `created`. Sections: Problem, Hints (folded), Solution (folded), Takeaway, My Attempts.
-- **Source** (`04-Sources/`): follow `Templates/Source.md`. `kind` (book/paper/course/article/video), `authors`, `year`, `venue`, `status` (to-read/reading/done), `subjects`, `topics`. Link topic notes to sources in their `## Sources` section.
+- **Source** (`04-Sources/`): follow `Templates/Source.md`. `kind` (book/paper/course/article/video), `authors`, `year`, `venue`, `status` (to-read/reading/done), `subjects`, `topics`, `created` (the date you add it; the Home dashboard lists recent additions by it). Projects also get `created`. Link topic notes to sources in their `## Sources` section.
 - **Logs** are written by the script: daily log `06-Log/Daily/YYYY-MM-DD.md` (Plan / Sessions / Reflections), question log `06-Log/Questions/YYYY-MM-DD Questions.md`, global mistakes table at the end of `00-Dashboard/Mistakes.md`.
 
 ## Slash Commands

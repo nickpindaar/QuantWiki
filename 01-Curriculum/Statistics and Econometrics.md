@@ -49,6 +49,9 @@ folder: Statistics
 ## Panel Data
 - [[Panel Regressions and Fixed Effects]]
 
+## Forecast Evaluation
+- [[Proper Scoring Rules and Calibration]]
+
 ## Progress
 ```dataview
 TABLE WITHOUT ID file.link AS Topic, status AS Status, confidence AS Conf, priority AS Priority, next_review AS "Next review"

@@ -230,6 +230,175 @@ PHASES.forEach((name, i) => {
 > > LIMIT 10
 > > ```
 
+## Activity
+
+> [!qw-grid]
+> > [!qw-log] Study Log
+> > ```dataviewjs
+> > // Study log: what you did each day, from the daily and question logs (last 14 days)
+> > const DT = dv.luxon.DateTime;
+> > const today = DT.now().startOf("day");
+> > const DAYS = 14, MAX = 40;
+> > const dayLabel = d => {
+> >   const n = Math.round(today.diff(d, "days").days);
+> >   return n === 0 ? "Today" : n === 1 ? "Yesterday" : d.toFormat("cccc d LLL");
+> > };
+> > const minutes = t => { const [h, m] = (t || "0:0").split(":").map(Number); return h * 60 + m; };
+> > const ORDER = [["learned", "learned", "learned"], ["review", "review", "reviews"], ["problem", "problem", "problems"],
+> >                ["asked", "question", "questions"], ["note", "note", "notes"]];
+> > const days = [];
+> > for (let i = 0; i < DAYS; i++) {
+> >   const d = today.minus({ days: i }), iso = d.toISODate(), entries = [];
+> >   const log = dv.page(`06-Log/Daily/${iso}`);
+> >   for (const item of Array.from(log?.file?.lists ?? [])) {
+> >     if (item.section?.subpath && item.section.subpath !== "Sessions") continue;
+> >     const text = String(item.text ?? "").trim();
+> >     const m = /^(\d{1,2}:\d{2})\s*—\s*([\s\S]*)$/.exec(text);
+> >     const time = m ? m[1] : "", rest = m ? m[2] : text;
+> >     let r;
+> >     if ((r = /^learned\s+([\s\S]*)$/.exec(rest)))
+> >       entries.push({ time, kind: "learned", label: "Learned", body: r[1] });
+> >     else if ((r = /^problem\s+(\[\[[^\]]+\]\])\s*—\s*(\w+)([\s\S]*)$/.exec(rest)))
+> >       entries.push({ time, kind: "problem", label: "Problem", body: r[1], detail: r[2] + r[3], result: r[2] });
+> >     else if ((r = /^(\S+)\s+(\[\[[^\]]+\]\])\s*—\s*(score[\s\S]*?)(?:,\s*next review[\s\S]*)?$/.exec(rest)))
+> >       entries.push({ time, kind: "review", label: r[1][0].toUpperCase() + r[1].slice(1), body: r[2], detail: r[3] });
+> >     else if (rest)
+> >       entries.push({ time, kind: "note", label: "Note", body: rest });
+> >   }
+> >   const qpath = `06-Log/Questions/${iso} Questions.md`;
+> >   if (dv.page(qpath)) {
+> >     for (const line of String(await dv.io.load(qpath) ?? "").split("\n")) {
+> >       if (!/^\|\s*\d{1,2}:\d{2}\s*\|/.test(line)) continue;
+> >       const [time, q = "", topic = ""] = line.split(/(?<!\\)\|/).slice(1, -1).map(c => c.trim().replace(/\\\|/g, "|"));
+> >       entries.push({ time, kind: "asked", label: "Asked", body: topic, question: q });
+> >     }
+> >   }
+> >   if (entries.length) days.push({ d, entries: entries.sort((a, b) => minutes(b.time) - minutes(a.time)) });
+> > }
+> >
+> > const root = dv.container.createDiv({ cls: "qw-feed" });
+> > if (!days.length) {
+> >   root.createDiv({ cls: "qw-empty", text: "Nothing logged in the last two weeks. Every /learn, /quiz and /problem session shows up here, along with each question you ask." });
+> > }
+> > let shown = 0, hidden = 0;
+> > for (const { d, entries } of days) {
+> >   if (shown >= MAX) { hidden += entries.length; continue; }
+> >   const head = root.createDiv({ cls: "qw-day" });
+> >   head.createSpan({ cls: "qw-day-label", text: dayLabel(d) });
+> >   head.createSpan({ cls: "qw-day-sum", text: ORDER
+> >     .map(([k, one, many]) => [entries.filter(e => e.kind === k).length, one, many])
+> >     .filter(([n]) => n).map(([n, one, many]) => `${n} ${n === 1 ? one : many}`).join(" · ") });
+> >   for (const e of entries) {
+> >     if (shown >= MAX) { hidden++; continue; }
+> >     shown++;
+> >     const row = root.createDiv({ cls: "qw-row" });
+> >     row.createSpan({ cls: "qw-time", text: e.time });
+> >     row.createSpan({ cls: `qw-kind k-${e.kind}`, text: e.label });
+> >     const body = row.createDiv({ cls: "qw-body" });
+> >     if (e.kind === "asked") {
+> >       const q = body.createSpan({ cls: "qw-q", text: e.question.length > 140 ? e.question.slice(0, 137) + "…" : e.question });
+> >       q.setAttribute("title", e.question);
+> >       body.appendText(" → ");
+> >     }
+> >     body.appendChild(dv.el("span", e.body));
+> >     if (e.detail) body.createSpan({ cls: "qw-detail" + (e.result ? ` r-${e.result}` : ""), text: ` — ${e.detail}` });
+> >   }
+> > }
+> > if (hidden) root.createDiv({ cls: "qw-more", text: `+ ${hidden} older entries in 06-Log/Daily` });
+> > ```
+>
+> > [!qw-added] Recently Added
+> > ```dataviewjs
+> > // Recently added: notes written with /learn, topics created from questions,
+> > // and new problems, sources and projects (last 30 days)
+> > const DT = dv.luxon.DateTime;
+> > const today = DT.now().startOf("day");
+> > const WINDOW = 30, MAX = 15;
+> > const since = today.minus({ days: WINDOW - 1 });
+> > const asDate = v => !v ? null : (v.isLuxonDateTime ? v : DT.fromISO(String(v)));
+> > const inWindow = d => !!d && d.isValid && d.startOf("day") >= since;
+> > const dayLabel = d => {
+> >   const n = Math.round(today.diff(d.startOf("day"), "days").days);
+> >   return n === 0 ? "Today" : n === 1 ? "Yesterday" : d.toFormat("d LLL");
+> > };
+> > const SHORT = {
+> >   probability: "Probability", "linear-algebra": "Linear Algebra", programming: "Programming",
+> >   statistics: "Statistics", "time-series": "Time Series", optimization: "Optimization",
+> >   "machine-learning": "Machine Learning", "research-methods": "Research Methods",
+> >   "asset-pricing": "Asset Pricing", "portfolio-risk": "Portfolio & Risk",
+> >   microstructure: "Microstructure", "stochastic-calculus": "Stochastic Calculus",
+> > };
+> > const topics = dv.pages('"02-Topics"').where(p => p.type === "topic").array();
+> > // The curriculum stubs all share the vault's first day; anything created later is new
+> > const firstDays = topics.map(p => asDate(p.created)).filter(d => d && d.isValid);
+> > const setupDay = firstDays.length ? DT.min(...firstDays).startOf("day") : today;
+> >
+> > const items = new Map();
+> > const add = (path, date, kind, label, meta) => {
+> >   const prev = items.get(path);
+> >   if (!prev || date > prev.date || (+date === +prev.date && kind === "written"))
+> >     items.set(path, { path, date: date.startOf("day"), kind, label, meta });
+> > };
+> > for (const log of dv.pages('"06-Log/Daily"').array()) {
+> >   const d = asDate(log.file.name);
+> >   if (!inWindow(d)) continue;
+> >   for (const item of Array.from(log.file.lists ?? [])) {
+> >     if (!/^\d{1,2}:\d{2}\s*—\s*learned\b/.test(String(item.text ?? "").trim())) continue;
+> >     const page = item.outlinks?.[0]?.path && dv.page(item.outlinks[0].path);
+> >     if (page) add(page.file.path, d, "written", "Written", SHORT[page.subject] ?? page.subject ?? "");
+> >   }
+> > }
+> > for (const p of topics) {
+> >   const d = asDate(p.created);
+> >   if (!inWindow(d) || d.startOf("day") <= setupDay) continue;
+> >   const gap = p.origin === "gap";
+> >   add(p.file.path, d, gap ? "question" : "topic", gap ? "From a question" : "New topic", SHORT[p.subject] ?? p.subject ?? "");
+> > }
+> > for (const [folder, type, label, meta] of [
+> >   ['"03-Problems"', "problem", "Problem", p => p.difficulty ?? ""],
+> >   ['"04-Sources"', "source", "Source", p => [p.kind, p.year].filter(Boolean).join(" · ")],
+> >   ['"05-Projects"', "project", "Project", p => p.status ?? ""],
+> > ]) {
+> >   for (const p of dv.pages(folder).where(p => p.type === type).array()) {
+> >     const d = asDate(p.created);
+> >     if (inWindow(d)) add(p.file.path, d, type, label, meta(p));
+> >   }
+> > }
+> >
+> > const list = [...items.values()].sort((a, b) => b.date - a.date || a.path.localeCompare(b.path));
+> > const root = dv.container.createDiv({ cls: "qw-feed" });
+> > if (!list.length) {
+> >   root.createDiv({ cls: "qw-empty", text: "Nothing new in the last 30 days. Notes you write with /learn, topics created from your questions, and new problems, sources and projects appear here." });
+> > }
+> > for (const it of list.slice(0, MAX)) {
+> >   const row = root.createDiv({ cls: "qw-row is-added" });
+> >   row.createSpan({ cls: "qw-time", text: dayLabel(it.date) });
+> >   row.createSpan({ cls: `qw-kind k-${it.kind}`, text: it.label });
+> >   const body = row.createDiv({ cls: "qw-body" });
+> >   body.appendChild(dv.el("span", dv.fileLink(it.path)));
+> >   if (it.meta) body.createSpan({ cls: "qw-detail", text: ` · ${it.meta}` });
+> > }
+> > if (list.length > MAX) root.createDiv({ cls: "qw-more", text: `+ ${list.length - MAX} more in the last ${WINDOW} days` });
+> > ```
+>
+> > [!qw-asked] Recently Asked
+> > ```dataview
+> > TABLE WITHOUT ID file.link AS Topic, subject AS Subject, gap_count AS Asked, last_asked AS "Last asked", origin AS Origin
+> > FROM "02-Topics"
+> > WHERE type = "topic" AND gap_count > 0
+> > SORT last_asked DESC
+> > LIMIT 10
+> > ```
+>
+> > [!qw-reviewed] Recently Reviewed
+> > ```dataview
+> > TABLE WITHOUT ID file.link AS Topic, last_reviewed AS Reviewed, confidence AS Conf, next_review AS "Next review"
+> > FROM "02-Topics"
+> > WHERE type = "topic" AND last_reviewed
+> > SORT last_reviewed DESC
+> > LIMIT 10
+> > ```
+
 ## Progress
 
 > [!qw-progress] Progress by Subject
@@ -253,27 +422,6 @@ PHASES.forEach((name, i) => {
 > rows.push(["", "**Total**", total.n, "", bar(total.started, total.n), bar(total.ready, total.n), total.mastered]);
 > dv.table(["Phase", "Subject", "Topics", "Avg conf", "Started", "Interview-ready (≥4)", "Mastered"], rows);
 > ```
-
-## Activity
-
-> [!qw-grid]
-> > [!qw-asked] Recently Asked
-> > ```dataview
-> > TABLE WITHOUT ID file.link AS Topic, subject AS Subject, gap_count AS Asked, last_asked AS "Last asked", origin AS Origin
-> > FROM "02-Topics"
-> > WHERE type = "topic" AND gap_count > 0
-> > SORT last_asked DESC
-> > LIMIT 10
-> > ```
->
-> > [!qw-reviewed] Recently Reviewed
-> > ```dataview
-> > TABLE WITHOUT ID file.link AS Topic, last_reviewed AS Reviewed, confidence AS Conf, next_review AS "Next review"
-> > FROM "02-Topics"
-> > WHERE type = "topic" AND last_reviewed
-> > SORT last_reviewed DESC
-> > LIMIT 10
-> > ```
 
 > [!qw-commands]- Commands
 > | Command | What it does |

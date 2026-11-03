@@ -21,6 +21,7 @@ folder: Microstructure
 - [[Square-Root Impact Law]]
 - [[Transaction Cost Analysis]]
 - [[Short Selling and Borrow Costs]]
+- [[Liquidity Measures]]
 
 ## Execution
 - [[Execution Algorithms]]
@@ -31,6 +32,11 @@ folder: Microstructure
 - [[Order Flow Imbalance]]
 - [[Tick Data and Bar Construction]]
 - [[Intraday Patterns]]
+
+## Prediction Markets
+- [[Prediction Markets]]
+- [[Market Scoring Rules and LMSR]]
+- [[Favorite-Longshot Bias]]
 
 ## Progress
 ```dataview

@@ -33,6 +33,7 @@ folder: Portfolio-Risk
 - [[Fundamental Factor Models]]
 - [[Statistical Factor Models]]
 - [[Risk Decomposition and Marginal Contribution]]
+- [[Residual Returns]]
 
 ## From Signals to Portfolios
 - [[Signal Combination and Alpha Blending]]
@@ -43,6 +44,7 @@ folder: Portfolio-Risk
 - [[Volatility Targeting]]
 - [[Leverage and Gross vs Net Exposure]]
 - [[Capacity Estimation]]
+- [[Signal Normalization and Ranking]]
 
 ## Progress
 ```dataview

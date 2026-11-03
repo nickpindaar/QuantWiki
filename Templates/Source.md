@@ -10,6 +10,7 @@ topics: []
 rating:
 started:
 finished:
+created: <% tp.date.now("YYYY-MM-DD") %>
 ---
 # <% tp.file.title %>
 
