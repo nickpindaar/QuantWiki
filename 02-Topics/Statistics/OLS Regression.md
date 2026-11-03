@@ -15,8 +15,8 @@ review_count: 0
 gap_count: 0
 last_asked:
 mistake_count: 0
-prerequisites: []
-aliases: ["OLS", "Ordinary Least Squares", "Linear Regression"]
+prerequisites: ["[[Projections and Orthogonality]]", "[[Matrix Calculus]]", "[[Conditional Expectation]]", "[[Covariance and Correlation]]"]
+aliases: ["OLS", "Ordinary Least Squares", "Linear Regression", "Least Squares Regression", "Multiple Regression"]
 ---
 # OLS Regression
 

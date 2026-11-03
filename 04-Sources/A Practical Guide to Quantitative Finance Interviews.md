@@ -12,7 +12,6 @@ started:
 finished:
 ---
 # A Practical Guide to Quantitative Finance Interviews
-
 Xinfeng Zhou · 2008
 
 ## Why Read It
