@@ -73,7 +73,7 @@ You may read files anywhere and use the internet (web search and fetch are pre-a
 6. Math: `$...$` inline and `$$...$$` display. Never `\(...\)` or `\[...\]`.
 7. Correctness beats coverage. Never invent citations, chapter numbers, paper results or data. Say when something is debated or when you are unsure.
 8. Dates are `YYYY-MM-DD`; take today's date from the system (`date +%F`).
-9. Don't run `git commit` or `git push` unless asked. Obsidian Git commits the vault automatically.
+9. Don't run `git commit` or `git push` unless asked. Obsidian Git commits and pushes the vault to the private GitHub repo (`origin`) every 10 minutes.
 10. When the content lives in the vault, keep chat replies short and point to the note instead of repeating it.
 
 ## Topic Notes

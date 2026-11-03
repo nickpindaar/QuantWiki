@@ -1,9 +1,10 @@
 {
-  "differentIntervalCommitAndPush": true,
+  "differentIntervalCommitAndPush": false,
   "autoSaveInterval": 10,
   "autoPushInterval": 0,
   "autoPullOnBoot": false,
-  "disablePush": true,
+  "disablePush": false,
+  "pullBeforePush": true,
   "autoCommitMessage": "vault backup: {{date}}",
   "commitMessage": "vault backup: {{date}}"
 }
