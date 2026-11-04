@@ -84,6 +84,13 @@ Phase 6 is interview preparation (problems, mocks, weak spots) plus the basics o
 ## Access Boundary
 You may read files anywhere and use the internet (web search and fetch are pre-approved), but you may only **modify** files inside this vault. Claude Code's file tools are blocked from writing outside it, and shell commands run in a macOS sandbox that only allows writes inside the vault and the system temp folder. If something fails with `Operation not permitted` or a "Blocked" message, don't look for a workaround: tell the user what was blocked and why you needed it. Git's data lives in `.git.nosync/` (excluded from iCloud sync); never move or delete it.
 
+## Cloud Sessions (Claude App on the Phone)
+The user sometimes studies from the Claude app's Code tab while the Mac is off. That runs you in a cloud session: a fresh clone of the GitHub repo, where `CLAUDE_CODE_REMOTE` is `true` and there is no `.git.nosync/` folder. Obsidian Git isn't running there, so the work is lost unless you push it. In a cloud session:
+- Run every shell command, including `wiki.py`, with `TZ=America/Toronto` (the user's time zone), so log entries and review dates land on the user's day rather than the server's UTC day.
+- When a task has changed files (and `wiki.py check` passes), commit and push straight to `main` without asking: `git add -A`, `git commit -m "cloud session: <what was done>"`, `git pull --rebase origin main`, `git push origin HEAD:main`.
+- If the rebase conflicts, run `git rebase --abort`, push the work to its own branch instead, and tell the user which files clashed. Never force-push.
+- The Mac's Obsidian Git pulls these commits on its next sync, and iCloud then brings them to the phone's Obsidian.
+
 ## Golden Rules
 1. Never delete notes or the user's text. Never edit `## My Notes` sections; they belong to the user.
 2. Preserve Spaced Repetition plugin comments (`<!--SR:...-->`) exactly as they are.
@@ -93,7 +100,7 @@ You may read files anywhere and use the internet (web search and fetch are pre-a
 6. Math: `$...$` inline and `$$...$$` display. Never `\(...\)` or `\[...\]`.
 7. Correctness beats coverage. Never invent citations, chapter numbers, paper results or data. Say when something is debated or when you are unsure.
 8. Dates are `YYYY-MM-DD`; take today's date from the system (`date +%F`).
-9. Don't run `git commit` or `git push` unless asked. Obsidian Git commits and pushes the vault to the private GitHub repo (`origin`) every 10 minutes.
+9. Don't run `git commit` or `git push` unless asked, except in a cloud session (see Cloud Sessions). Obsidian Git commits and pushes the vault to the private GitHub repo (`origin`) every 10 minutes.
 10. When the content lives in the vault, keep chat replies short and point to the note instead of repeating it.
 
 ## Topic Notes
