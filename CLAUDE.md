@@ -21,6 +21,7 @@ This folder is an Obsidian vault the user studies from to prepare for **buy-side
   - Control-theory and QIS analogies are welcome, but don't assume the user remembers control theory.
   - **Always build from the very basics** (standing preference). Never assume a prerequisite is fresh. Every note opens with `## Building Blocks`: the 2–5 simpler ideas the topic rests on, each in a few plain sentences with a tiny numerical example and a link to its own note. The user should be able to follow the note without opening any other note. Apply the same rule in chat answers (`/ask`, gap capture).
   - **The goal is that the user can explain it themselves.** End `## Intuition` with a `> [!tip] Explain it back` callout: a plain-language explanation of about 30 seconds spoken, building up from the basics, that the user could give an interviewer. In `/quiz`, open with "explain X from the basics as if to someone new", and grade on whether the explanation builds up without gaps or undefined jargon.
+  - **Show, don't only tell** (standing preference). Use graphs, diagrams and interactive graphs wherever they make an idea clearer. Follow "Visuals" under Topic Notes.
 - Targets, weighted equally:
   1. **Equity mid-frequency alpha research:** predicting cross-sectional stock returns over horizons of roughly a day to a few weeks, at systematic funds and multi-manager pods.
   2. **Prediction-market research (Polymarket, Kalshi):** the user wants a deep understanding of how to do research there. That covers contract mechanics and resolution, reading prices as probabilities, calibration and scoring rules, efficiency and biases, event forecasting models, arbitrage across linked contracts, and market making. The subject is `prediction-markets` (MOC [[Prediction Markets and Forecasting]]).
@@ -172,6 +173,35 @@ Interview questions are folded so the user can self-test:
 ```
 
 Flashcards (Spaced Repetition plugin): one line `Question::Answer`, or a multi-line card with a line containing only `?` between question and answer. Leave a blank line between cards.
+
+### Visuals
+The user wants every new note to use visuals wherever they make the idea clearer. Put them where the idea is explained, mostly in `## Intuition`, not in a separate section. Aim for at least one per note; most notes deserve two or three. Use the right tool for each job. [[OLS Regression]] is the reference example of all three.
+
+| Job | Tool | How |
+|---|---|---|
+| The key picture of an idea (a fit, a distribution, a fan of estimates, before vs after) | **Static figure**, matplotlib → SVG | Script starts `import sys; sys.path.insert(0, ".claude/scripts")` then `from figstyle import *`. Draw, then `save(fig, "<Topic Title>", "<short-name>")`, which writes `Attachments/<Topic Title>/<short-name>.svg`. Run it from the vault root with `python3 - <<'EOF'`. Embed with `![[Attachments/<Topic Title>/<short-name>.svg]]`. |
+| "What happens if I change this?" (a parameter, a sample size, a threshold) | **Interactive widget**, a `dataviewjs` block | Self-contained JS that draws SVG with sliders or buttons and a live readout. No external libraries or network. |
+| Processes, decision rules, how concepts connect | **Diagram**, a `mermaid` code block | Obsidian renders Mermaid natively: flowcharts for "which method when", the research pipeline, cause and effect. |
+
+Rules for every visual:
+- **Caption it.** Under each figure, add one italic line saying *what to notice*, not just what is plotted. Introduce each widget with one line: what to move and what to watch.
+- **Static figures must be reproducible.** Put the generating script under the figure in a folded `> [!example]- How this figure was made (run from the vault root)` callout. Use a fixed random seed.
+- **Before embedding, look at it.** Render a PNG preview into `$TMPDIR` and view it to catch label collisions and clutter.
+- **Style** (in `figstyle.py`, from the dataviz reference palette):
+  - Colours: at most three per figure, `BLUE` / `ORANGE` / `AQUA` in that order. Ink colours for text, never a series colour.
+  - Lines 2 px; markers 8 px or larger with a surface ring (`dots()`).
+  - Hairline solid grids. No dashed gridlines, no dual y-axes.
+  - A legend whenever there are two or more series, plus selective direct labels.
+  - Aqua always gets a direct label (low contrast).
+  - Figures sit on a light "paper" surface so they read the same in light and dark themes.
+- **Widgets:**
+  - Pick colours by theme (`document.body.classList.contains("theme-dark")`), using the light or dark values from the same palette.
+  - Include a legend, a hover tooltip on data marks with a hit target larger than the mark, and a text readout of the key number, so nothing depends on colour alone.
+  - Give `clipPath` ids a random suffix.
+  - Keep each widget under about 150 lines, and test its logic with a mock DOM in `node` before inserting it.
+  - Make sure no code line looks like a flashcard (`::`, or a line that is only `?`).
+- **Don't use images from the web** unless the user supplies them (licensing). Draw your own.
+- `wiki.py check` reports embeds that point to a missing attachment.
 
 ## Gap Capture Protocol (always on)
 The user wants every gap in their knowledge tracked.

@@ -44,6 +44,7 @@ PRIORITY_RANK = {"high": 1, "medium": 2, "low": 3}
 ORIGINS = ("curriculum", "gap")
 PROBLEM_RESULTS = ("unattempted", "solved", "partial", "failed")
 STUB_MARKER = "[!todo] Stub"
+MEDIA_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".pdf", ".mp4", ".webm", ".mp3"}
 TOPIC_FIELDS = (
     "type", "subject", "phase", "order", "status", "confidence", "priority", "origin",
     "verified", "created", "last_reviewed", "next_review", "review_count", "gap_count",
@@ -821,14 +822,23 @@ def cmd_check(_a):
             if section_text(n.body, heading) is None:
                 warnings.append(f"{where}: missing section '{heading}'")
 
+    media = {q.relative_to(VAULT).as_posix().lower() for q in VAULT.rglob("*")
+             if q.is_file() and q.suffix.lower() in MEDIA_EXT
+             and not SKIP_DIRS.intersection(q.relative_to(VAULT).parts)}
+    media_names = {m.split("/")[-1] for m in media}
     for p in all_paths:
         text = _strip_code(p.read_text(encoding="utf-8"))
         for target in re.findall(r"\[\[([^\]|#^]+)", text):
-            name = target.strip().split("/")[-1]
+            target = target.strip()
+            if Path(target).suffix.lower() in MEDIA_EXT:  # embedded figure or file: must exist
+                if target.lower() not in media and target.lower() not in media_names:
+                    warnings.append(f"{rel(p)}: missing attachment [[{target}]]")
+                continue
+            name = target.split("/")[-1]
             if name.lower().endswith(".md"):
                 name = name[:-3]
             if name and name.lower() not in existing:
-                warnings.append(f"{rel(p)}: broken link [[{target.strip()}]]")
+                warnings.append(f"{rel(p)}: broken link [[{target}]]")
 
     for e in errors:
         print(f"ERROR   {e}")

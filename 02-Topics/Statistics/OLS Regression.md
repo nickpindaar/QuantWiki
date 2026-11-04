@@ -63,6 +63,172 @@ Why squares?
 - **A clean answer:** squares give an exact formula for the best line, with no trial-and-error search.
 - **The price:** a single extreme dot can pull the whole line toward it. That matters for stock returns, which have occasional huge days.
 
+![[Attachments/OLS Regression/squared-misses.svg]]
+*Each orange square is one month's miss, squared: its side is the vertical gap between the dot and the line, so its area is the squared miss. OLS picks the line with the least total orange area. Tilting from slope 0.2 to 0.6 shrinks the total from 4.0 to 2.4, and no other line does better.*
+
+> [!example]- How this figure was made (run from the vault root)
+> ```python
+> import sys; sys.path.insert(0, ".claude/scripts")
+> from figstyle import *
+> import numpy as np
+> from matplotlib.patches import Rectangle
+>
+> x = np.array([-2, -1, 0, 1, 2.0])    # market excess return, %
+> y = np.array([-2, 0, 1, 0, 1.0])     # stock excess return, %
+> xs = np.array([-2.8, 3.2])
+>
+> fig, axes = plt.subplots(1, 2, figsize=(9.5, 4.6), sharey=True)
+> for ax, b, title in [(axes[0], 0.2, "A worse line (slope 0.2)"), (axes[1], 0.6, "The OLS line (slope 0.6)")]:
+>     fit = b * x
+>     e = y - fit
+>     for xi, yi, fi, ei in zip(x, y, fit, e):
+>         # each miss drawn as a real square: side = |miss|, so its area is the squared miss
+>         ax.add_patch(Rectangle((xi, min(yi, fi)), abs(ei), abs(ei), facecolor=ORANGE, alpha=0.22,
+>                                edgecolor=ORANGE, linewidth=1.2, zorder=1))
+>         ax.plot([xi, xi], [yi, fi], color=ORANGE, linewidth=2, zorder=2)
+>     ax.plot(xs, b * xs, color=BLUE, zorder=3)
+>     dots(ax, x, y, zorder=4)
+>     ax.set_title(title)
+>     ax.text(0.03, 0.96, f"Total squared miss = {np.sum(e**2):.1f}", transform=ax.transAxes,
+>             va="top", fontsize=11, color=INK, fontweight="bold")
+>     ax.set_aspect("equal")
+>     ax.set_xlim(-2.8, 3.2); ax.set_ylim(-2.8, 2.6)
+>     ax.set_xlabel("Market return $x$ (%)")
+> axes[0].set_ylabel("Stock return $y$ (%)")
+> axes[0].annotate("one month's miss,\nsquared", xy=(-1.2, -1.2), xytext=(0.6, -2.3), fontsize=10, color=INK2,
+>                  arrowprops=dict(arrowstyle="-", color=MUTED, linewidth=1))
+> save(fig, "OLS Regression", "squared-misses")
+> ```
+
+### Try it: find the best line yourself
+Move the sliders to tilt and shift the line. Watch the orange squares and the total underneath, and hover over a dot to see that month's numbers. Can you get the total down to 2.40 before pressing the button?
+
+```dataviewjs
+// Try it: move the line and watch the squared misses. The OLS line makes their total area as small as possible.
+const X = [-2, -1, 0, 1, 2], Y = [-2, 0, 1, 0, 1];          // the worked example (%, five months)
+const dark = document.body.classList.contains("theme-dark");
+const C = dark
+  ? { line: "#3987e5", miss: "#d95926", ink: "#f0efec", ink2: "#c3c2b7", muted: "#898781",
+      grid: "#2c2c2a", surface: "#1a1a19", ring: "rgba(255,255,255,0.10)" }
+  : { line: "#2a78d6", miss: "#eb6834", ink: "#0b0b0b", ink2: "#52514e", muted: "#898781",
+      grid: "#e1e0d9", surface: "#fcfcfb", ring: "rgba(11,11,11,0.10)" };
+const root = dv.container.createDiv();
+root.style.cssText = `position:relative;max-width:560px;padding:12px 14px;border-radius:8px;background:${C.surface};` +
+  `border:1px solid ${C.ring};color:${C.ink};font:13px system-ui,-apple-system,"Segoe UI",sans-serif`;
+
+// Controls
+const controls = root.createDiv();
+controls.style.cssText = "display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center";
+const slider = (label, min, max, step, value) => {
+  const wrap = controls.createEl("label");
+  wrap.style.cssText = `display:flex;gap:6px;align-items:center;color:${C.ink2}`;
+  wrap.createSpan({ text: label });
+  const input = wrap.createEl("input", { type: "range" });
+  Object.assign(input, { min, max, step, value });
+  const out = wrap.createSpan();
+  out.style.cssText = `min-width:3.2em;color:${C.ink};font-variant-numeric:tabular-nums`;
+  return { input, out };
+};
+const sb = slider("Slope b", -0.5, 1.5, 0.05, 0.2);
+const sa = slider("Intercept a", -1, 1, 0.05, 0);
+const btn = controls.createEl("button", { text: "Show the OLS line" });
+
+// Legend (identity never by colour alone: each entry has a shape and a name)
+const legend = root.createDiv();
+legend.style.cssText = `display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;color:${C.ink2};font-size:12px`;
+const key = (html, text) => { const s = legend.createSpan(); s.innerHTML = html + " "; s.appendText(text); };
+key(`<svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="${C.line}"/></svg>`, "months");
+key(`<svg width="18" height="12"><line x1="0" y1="6" x2="18" y2="6" stroke="${C.line}" stroke-width="2"/></svg>`, "your line");
+key(`<svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="${C.miss}" fill-opacity="0.25" stroke="${C.miss}"/></svg>`, "squared misses");
+key(`<svg width="18" height="12"><line x1="0" y1="6" x2="18" y2="6" stroke="${C.muted}" stroke-width="2"/></svg>`, "OLS line");
+
+// Plot: equal units on both axes, so the misses really are squares
+const NS = "http://www.w3.org/2000/svg", u = 64, xr = [-2.8, 3.2], yr = [-3, 2.5];
+const pad = { l: 34, r: 8, t: 8, b: 40 };
+const W = pad.l + pad.r + u * (xr[1] - xr[0]), H = pad.t + pad.b + u * (yr[1] - yr[0]);
+const sx = x => pad.l + (x - xr[0]) * u, sy = y => pad.t + (yr[1] - y) * u;
+const svg = document.createElementNS(NS, "svg");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.style.cssText = "width:100%;height:auto;display:block";
+root.appendChild(svg);
+const mk = (tag, attrs, parent = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parent.appendChild(e);
+  return e;
+};
+const clipId = "qw-ols-clip-" + Math.random().toString(36).slice(2, 8);
+mk("rect", { x: sx(xr[0]), y: sy(yr[1]), width: u * (xr[1] - xr[0]), height: u * (yr[1] - yr[0]) },
+   mk("clipPath", { id: clipId }, mk("defs", {})));
+for (let g = -2; g <= 3; g++) {
+  mk("line", { x1: sx(g), x2: sx(g), y1: sy(yr[0]), y2: sy(yr[1]), stroke: C.grid, "stroke-width": 1 });
+  mk("text", { x: sx(g), y: sy(yr[0]) + 16, "text-anchor": "middle", fill: C.ink2, "font-size": 11 }).textContent = g;
+}
+for (let g = -3; g <= 2; g++) {
+  mk("line", { x1: sx(xr[0]), x2: sx(xr[1]), y1: sy(g), y2: sy(g), stroke: C.grid, "stroke-width": 1 });
+  mk("text", { x: sx(xr[0]) - 6, y: sy(g) + 4, "text-anchor": "end", fill: C.ink2, "font-size": 11 }).textContent = g;
+}
+mk("text", { x: sx(0.2), y: H - 6, "text-anchor": "middle", fill: C.ink2, "font-size": 12 }).textContent =
+  "Market return x (%)  ·  vertical: stock return y (%)";
+const squares = mk("g", { "clip-path": `url(#${clipId})` });
+const lines = mk("g", { "clip-path": `url(#${clipId})` });
+const ols = mk("line", { x1: sx(xr[0]), y1: sy(0.6 * xr[0]), x2: sx(xr[1]), y2: sy(0.6 * xr[1]),
+                         stroke: C.muted, "stroke-width": 2, opacity: 0 }, lines);
+const cand = mk("line", { stroke: C.line, "stroke-width": 2, "stroke-linecap": "round" }, lines);
+X.forEach((x, i) => mk("circle", { cx: sx(x), cy: sy(Y[i]), r: 5, fill: C.line, stroke: C.surface, "stroke-width": 2 }));
+
+// Hover: a tooltip per month, with a hit target larger than the dot
+const tip = root.createDiv();
+tip.style.cssText = `position:absolute;pointer-events:none;display:none;padding:6px 8px;border-radius:6px;` +
+  `background:${C.surface};border:1px solid ${C.ring};box-shadow:0 2px 8px rgba(0,0,0,.15);color:${C.ink};` +
+  `font-size:12px;line-height:1.4;white-space:nowrap`;
+let a = 0, b = 0.2, show = false;
+X.forEach((x, i) => {
+  const hit = mk("circle", { cx: sx(x), cy: sy(Y[i]), r: 14, fill: "transparent", style: "cursor:default" });
+  hit.addEventListener("mouseenter", () => {
+    const f = a + b * x, e = Y[i] - f;
+    tip.innerHTML = `<b>Month ${i + 1}</b><br>x = ${x}, y = ${Y[i]}<br>line says ${f.toFixed(2)}` +
+                    `<br>miss ${e.toFixed(2)} → squared ${(e * e).toFixed(2)}`;
+    const box = svg.getBoundingClientRect(), rbox = root.getBoundingClientRect(), k = box.width / W;
+    tip.style.left = `${box.left - rbox.left + sx(x) * k + 12}px`;
+    tip.style.top = `${box.top - rbox.top + sy(Y[i]) * k - 10}px`;
+    tip.style.display = "block";
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+});
+
+const readout = root.createDiv();
+readout.style.cssText = `margin-top:6px;color:${C.ink2}`;
+
+function draw() {
+  b = Number(sb.input.value); a = Number(sa.input.value);
+  sb.out.textContent = b.toFixed(2); sa.out.textContent = a.toFixed(2);
+  cand.setAttribute("x1", sx(xr[0])); cand.setAttribute("y1", sy(a + b * xr[0]));
+  cand.setAttribute("x2", sx(xr[1])); cand.setAttribute("y2", sy(a + b * xr[1]));
+  squares.replaceChildren();
+  let total = 0;
+  X.forEach((x, i) => {
+    const f = a + b * x, e = Y[i] - f;
+    total += e * e;
+    mk("rect", { x: sx(x), y: sy(Math.max(f, Y[i])), width: Math.abs(e) * u, height: Math.abs(e) * u,
+                 fill: C.miss, "fill-opacity": 0.22, stroke: C.miss, "stroke-width": 1.2 }, squares);
+    mk("line", { x1: sx(x), x2: sx(x), y1: sy(f), y2: sy(Y[i]), stroke: C.miss, "stroke-width": 2 }, squares);
+  });
+  readout.replaceChildren();
+  readout.createEl("strong", { text: `Total squared miss: ${total.toFixed(2)}` }).style.color = C.ink;
+  readout.appendText(total < 2.405 ? "  ·  That's the minimum: you found the OLS line (a = 0, b = 0.6)."
+                                   : `  ·  The best possible is 2.40. You're ${(total - 2.4).toFixed(2)} above it.`);
+}
+sb.input.addEventListener("input", draw);
+sa.input.addEventListener("input", draw);
+btn.addEventListener("click", () => {
+  show = !show;
+  ols.setAttribute("opacity", show ? 1 : 0);
+  btn.textContent = show ? "Hide the OLS line" : "Show the OLS line";
+});
+draw();
+```
+
 ### The slope is co-movement divided by own movement
 With one input, the best slope is
 $$\hat b = \frac{\mathrm{Cov}(x,y)}{\mathrm{Var}(x)}.$$
@@ -85,6 +251,44 @@ $$\mathrm{SE}(\hat b) \approx \frac{\text{size of the noise around the line}}{\s
 - **More data** means more certainty, but only like $\sqrt n$: four times the data halves the error.
 - **More spread in $x$** means more certainty. Think of finding the tilt of a plank. Measuring its height at two points 1 cm apart tells you almost nothing; measuring 1 m apart pins the tilt down. For a beta, the months with big market moves are what really identify it.
 
+![[Attachments/OLS Regression/spread-pins-down-slope.svg]]
+*Same true line (black), same noise, same 20 points per sample. Only the spread of $x$ differs (grey band). Each blue line is the OLS fit from a different sample. With bunched-up inputs the fitted slopes swing wildly; with spread-out inputs they hug the truth. That is the "spread of $x$" term in the standard error.*
+
+> [!example]- How this figure was made (run from the vault root)
+> ```python
+> import sys; sys.path.insert(0, ".claude/scripts")
+> from figstyle import *
+> import numpy as np
+>
+> rng = np.random.default_rng(7)
+> n, true_b, noise = 20, 0.6, 1.0
+> xs = np.array([-2.5, 2.5])
+>
+> fig, axes = plt.subplots(1, 2, figsize=(9.5, 4.4), sharey=True)
+> for ax, half, title in [(axes[0], 0.5, "Inputs bunched together"), (axes[1], 2.0, "Inputs spread out")]:
+>     slopes = []
+>     for k in range(30):  # 30 different samples of 20 months each
+>         xx = rng.uniform(-half, half, n)
+>         yy = true_b * xx + rng.normal(0, noise, n)
+>         b, a = np.polyfit(xx, yy, 1)
+>         slopes.append(b)
+>         ax.plot(xs, a + b * xs, color=BLUE, alpha=0.28, linewidth=1.2,
+>                 label="fitted line, one per sample" if k == 0 else None)
+>     ax.plot(xs, true_b * xs, color=INK, linewidth=2, label="true line (slope 0.6)")
+>     dots(ax, xx, yy, color=ORANGE, size=7, label="one sample's data")
+>     ax.axvspan(-half, half, color=GRID, alpha=0.5, zorder=0)
+>     ax.text(0, 3.55, "range of x", ha="center", fontsize=9, color=INK2,
+>             bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.5))
+>     ax.set_title(title)
+>     ax.text(0.03, 0.04, f"fitted slopes typically off by ±{np.std(slopes):.2f}", transform=ax.transAxes,
+>             fontsize=11, color=INK, fontweight="bold")
+>     ax.set_xlim(*xs); ax.set_ylim(-4, 4)
+>     ax.set_xlabel("Input $x$")
+> axes[0].set_ylabel("Outcome $y$")
+> fig.legend(*axes[1].get_legend_handles_labels(), loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.06))
+> save(fig, "OLS Regression", "spread-pins-down-slope")
+> ```
+
 ### Why we divide by $n-k$ when estimating the noise
 To estimate how big the noise is, we look at the residuals. But the line was chosen to sit as close as possible to these very dots, so the residuals come out a bit *smaller* than the true noise. Each fitted parameter (intercept, slope, …) lets the line bend toward the data a little more. The extreme case is a line through 2 points, which has residuals of exactly zero. Dividing the squared residuals by $n-k$ (data points minus fitted parameters) instead of $n$ exactly undoes this shrinkage on average. That correction is what "degrees of freedom" means.
 
@@ -92,6 +296,17 @@ To estimate how big the noise is, we look at the residuals. But the line was cho
 1. **The noise is unrelated to the inputs.** If something left out of the regression drives both $x$ and $y$, the line gives $x$ credit for that thing's work. The slope is then wrong no matter how much data you have ([[Omitted Variable Bias]]). Classic example: ice-cream sales "predict" drownings because hot weather drives both.
 2. **The noise is the same size everywhere and independent across observations.** If it isn't (bigger in volatile months, say, or overlapping return windows), the slope is still right on average, but the *error bars* are wrong. Usually they are too small, which makes results look more significant than they are ([[Heteroskedasticity and Robust Standard Errors]]).
 3. **The noise is bell-shaped (normal).** This is only needed for exact tests in small samples. With plenty of data, the bell shape appears anyway ([[Central Limit Theorem]]).
+
+```mermaid
+flowchart TD
+    A["Fit OLS"] --> B{"Is anything left out that<br/>drives both x and y?"}
+    B -- "Yes" --> B1["The slope is biased, even with lots of data<br/>Fix: include it, or use an instrument"]
+    B -- "No" --> C{"Is the noise the same size everywhere<br/>and independent across rows?"}
+    C -- "No" --> C1["The slope is fine but the error bars are wrong<br/>Fix: robust, Newey-West or clustered SEs"]
+    C -- "Yes" --> D{"Small sample?"}
+    D -- "Yes" --> D1["Exact t-tests also need normal noise"]
+    D -- "No" --> E["Trust the slope and its error bars"]
+```
 
 ### What the line means when the world isn't straight
 Even if the true relationship is curved, OLS still gives the *best straight-line approximation* to it ([[Conditional Expectation]]). That is always a meaningful summary. Reading the slope as cause and effect ("if I push $x$ up by 1, $y$ goes up by $b$") is an extra claim, and it needs assumption 1.
