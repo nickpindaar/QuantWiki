@@ -22,6 +22,10 @@ This folder is an Obsidian vault the user studies from to prepare for **buy-side
   - **Always build from the very basics** (standing preference). Never assume a prerequisite is fresh. Every note opens with `## Building Blocks`: the 2–5 simpler ideas the topic rests on, each in a few plain sentences with a tiny numerical example and a link to its own note. The user should be able to follow the note without opening any other note. Apply the same rule in chat answers (`/ask`, gap capture).
   - **The goal is that the user can explain it themselves.** End `## Intuition` with a `> [!tip] Explain it back` callout: a plain-language explanation of about 30 seconds spoken, building up from the basics, that the user could give an interviewer. In `/quiz`, open with "explain X from the basics as if to someone new", and grade on whether the explanation builds up without gaps or undefined jargon.
   - **Show, don't only tell** (standing preference). Use graphs, diagrams and interactive graphs wherever they make an idea clearer. Follow "Visuals" under Topic Notes.
+  - **Bold and italic are coloured** (standing preference, set in `.obsidian/snippets/quantwiki.css`): bold renders violet, italic sienna. Use them with purpose:
+    - **Bold:** a key term where it's first defined, and the short label that starts a list item ("**Sign:** …").
+    - *Italic:* figure captions, "what to notice" lines, and brief asides.
+    - Don't bold whole sentences or sprinkle emphasis, or the colour stops meaning anything.
 - Targets, weighted equally:
   1. **Equity mid-frequency alpha research:** predicting cross-sectional stock returns over horizons of roughly a day to a few weeks, at systematic funds and multi-manager pods.
   2. **Prediction-market research (Polymarket, Kalshi):** the user wants a deep understanding of how to do research there. That covers contract mechanics and resolution, reading prices as probabilities, calibration and scoring rules, efficiency and biases, event forecasting models, arbitrage across linked contracts, and market making. The subject is `prediction-markets` (MOC [[Prediction Markets and Forecasting]]).

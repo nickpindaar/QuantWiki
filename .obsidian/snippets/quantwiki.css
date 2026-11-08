@@ -36,6 +36,11 @@ body.theme-light,
   --link-color: hsl(206, 80%, 40%);        /* #1471b8 */
   --link-color-hover: hsl(208, 85%, 31%);  /* #0c5492 */
 
+  /* Emphasis: bold in violet, italic in sienna. No link, formula or common
+     heading (h1–h3) uses these hues. Contrast: 7.6:1 and 6.7:1 on the page. */
+  --bold-color: hsl(282, 60%, 38%);        /* #78279b */
+  --italic-color: hsl(18, 70%, 34%);       /* #933e1a */
+
   /* Base colours behind callouts, code syntax, task states and tags.
      Minimal's defaults are pastels made for dark pages; these are the same
      hues, deepened so text stays readable on the light paper (≥ 4.5:1). */
@@ -77,6 +82,10 @@ body.theme-dark,
   /* Links: sky blue, a different hue from every heading (7.8:1) */
   --link-color: hsl(200, 80%, 64%);        /* #5abced */
   --link-color-hover: hsl(198, 85%, 76%);  /* #8ed7f6 */
+
+  /* Emphasis: bold in lilac, italic in apricot (both ≥ 7.6:1 on the ink page) */
+  --bold-color: hsl(282, 70%, 80%);        /* #daa8f0 */
+  --italic-color: hsl(22, 85%, 72%);       /* #f4a77b */
 
   /* Base colours, tuned to the ink background (all ≥ 6:1) */
   --color-red: #ee777f;     --color-red-rgb: 238, 119, 127;
@@ -154,6 +163,24 @@ body {
 
 
 /* 3. Notes ----------------------------------------------------------------- */
+
+/* Bold and italic in their own colours (set in the Palette above), in Reading
+   view and Live Preview. Headings keep their heading colour; links, formulas
+   and the Home dashboard's own styles keep theirs. ***Bold italic*** uses the
+   italic colour. Delete these rules to go back to plain ink. */
+.markdown-rendered strong,
+.markdown-source-view.mod-cm6 .cm-strong:not(.cm-header) {
+  color: var(--bold-color);
+}
+.markdown-rendered em,
+.markdown-rendered strong em,
+.markdown-rendered em strong,
+.markdown-source-view.mod-cm6 .cm-em:not(.cm-header) {
+  color: var(--italic-color);
+}
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) :is(strong, em) {
+  color: inherit;
+}
 
 /* Links: one colour for everything clickable (internal, external, unresolved),
    with a faint underline so links never rely on colour alone.
