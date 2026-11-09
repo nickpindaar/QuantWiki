@@ -14,8 +14,8 @@ created: 2026-11-02
 last_reviewed:
 next_review: 2026-11-09
 review_count: 0
-gap_count: 0
-last_asked:
+gap_count: 1
+last_asked: 2026-11-09
 mistake_count: 0
 prerequisites: []
 aliases: ["Combinatorics", "Counting", "Permutations and Combinations", "Binomial Coefficient", "Stars and Bars", "Inclusion-Exclusion", "Birthday Problem"]
@@ -592,7 +592,7 @@ What it shows:
 
 ## Why a Quant Cares
 
-- **First-round brainteasers.** Cards, dice, committees, grid paths and birthdays are standard interview openers. Most fall quickly once you ask the two questions (order? repeats?) and reach for the complement.
+- **First-round brainteasers.** Cards, dice, committees, grid paths and birthdays are standard interview openers. Most fall quickly once you ask the two questions (order? repeats?) and recognise one of the twelve patterns in "Interview Patterns" below.
 - **The size of a research search.** Signals × parameters × universes × horizons multiply. 142,500 backtests from 20 signals is not unusual, and the best of them looks great by luck. The birthday logic says some coincidence is almost guaranteed in a large search. This is why the number of trials enters the [[Deflated Sharpe Ratio]] and why you need [[Multiple Testing Corrections]] ([[Data Snooping and Backtest Overfitting]]).
 - **Pairs trading.** A 500-stock universe has $\binom{500}{2} = 124{,}750$ candidate pairs. If no pair were truly related, a 5% test would still flag about 6,238 of them on average. That expectation holds even though the tests are dependent, because expectations add regardless ([[Statistical Arbitrage and Pairs Trading]]).
 - **Is this overlap surprising?** Two signals each pick a top 50 out of 500 stocks. If they were unrelated, the overlap would follow a hypergeometric distribution with mean $50 \times 50 / 500 = 5$. An overlap of 20 has probability about $10^{-9}$, so the two signals share a driver, often a common factor such as size or volatility.
@@ -601,6 +601,213 @@ What it shows:
 - **Prediction markets: joint outcomes explode.** $n$ linked yes/no contracts have $2^n$ joint outcomes: 1,024 for 10 events. A 64-team knockout bracket has 63 games and $2^{63} \approx 9.2 \times 10^{18}$ possible results. No market maker can quote every combination, and that is the problem combinatorial market makers such as the LMSR are built for ([[Market Scoring Rules and LMSR]]).
 - **Prediction markets: ordered versus unordered contracts.** With 8 candidates there are $8 \times 7 \times 6 = 336$ exact top-3 finishes but only $\binom{8}{3} = 56$ unordered top-3 sets. Before fees, the 6 exact-order prices of a set should add up to that set's price. Checking every pair of related contracts across 100 markets means $\binom{100}{2} = 4{,}950$ comparisons ([[Prediction Market Arbitrage]]).
 - **A caution for event research.** Counting tells you how many joint outcomes exist, not how likely each one is. Events resolved on the same night, such as several states in one election, are correlated, so you can't get joint probabilities by multiplying individual prices.
+
+## Interview Patterns
+
+Counting questions in quant interviews are built from a small set of moves. No one publishes data on how often each comes up, so the order below is a judgement: it follows how heavily the standard interview books ([[Heard on the Street]], [[A Practical Guide to Quantitative Finance Interviews]], [[Fifty Challenging Problems in Probability]]) and commonly reported questions use each move. For each pattern, learn the **cue** (the wording that gives it away) and the **move** (what to do), then try the folded practice question before opening it.
+
+### How to answer in the room
+```mermaid
+flowchart LR
+    A["Clarify<br/>order? repeats?<br/>labelled groups?"] --> B["Try a tiny case<br/>n = 2 or 3, by hand"]
+    B --> C["Name the pattern<br/>(table below)"]
+    C --> D["Compute,<br/>thinking aloud"]
+    D --> E["Check another way<br/>complement, symmetry,<br/>an extreme case"]
+```
+*Interviewers usually care about this process as much as the final number. Catching your own error with a check counts in your favour; a number with no check behind it is weaker than it looks.*
+
+### Spot the pattern from the wording
+
+| If the question says… | Reach for | Pattern |
+|---|---|---|
+| "at least one", "not all the same" | count the opposite, subtract from 1 | 1 |
+| "a hand with exactly…", "full house", "one pair" | choose the shape (ranks), then fill in suits | 2 |
+| "round table", "split into pairs", "teams of 4" | count as labelled, then divide | 3 |
+| "A before B", "the last ball", "more heads than" | symmetry, no counting | 4 |
+| "sum to", "identical items", "each gets at most" | stars and bars | 5 |
+| "divisible by 3, 5 or 7", "every suit", "nobody gets their own" | inclusion–exclusion | 6 |
+| "sit together", "not next to each other", "no two consecutive days" | blocks and gaps | 7 |
+| "grid paths", "never below zero", "always ahead" | lattice paths and reflection | 8 |
+| "$n$ stairs", "no two heads in a row", "tilings" | recursion | 9 |
+| "how many games", "rectangles", "handshakes" | count something easier | 10 |
+| "expected number of…" | indicators | 11 |
+| "how many to be sure", "guarantee" | pigeonhole | 12 |
+
+### 1. Complement: "at least one"
+**Cue:** "at least one", "some pair", "not all different".
+**Move:** count the opposite, which is usually a single product, and subtract it from 1.
+
+**Example:** the probability of at least one 6 in 4 rolls of a die is $1 - (5/6)^4 = 1 - 625/1296 \approx 0.518$. The Chevalier de Méré's 17th-century puzzle: at least one double six in 24 rolls of two dice is $1 - (35/36)^{24} \approx 0.491$. That is just below even, although the gambler's rule of thumb "4/6 = 24/36" says the two bets are equally good.
+
+**Trap:** adding up the chances ($4 \times 1/6$) double-counts the outcomes with two or more sixes.
+
+> [!question]- Practice: you are dealt 5 cards. What is the probability of at least one ace?
+> No aces means all 5 cards come from the 48 non-aces: $\binom{48}{5}/\binom{52}{5} = 1{,}712{,}304/2{,}598{,}960 \approx 0.659$. So $P(\text{at least one ace}) \approx 0.341$. Sanity check: $5 \times 4/52 \approx 0.385$ is an upper bound (it double-counts hands with two aces), and the answer sits a little below it.
+
+### 2. Shape first, then fill: card hands
+**Cue:** "a 5-card hand with exactly…", "one pair", "three of a kind", "full house".
+**Move:** first choose the **shape**, meaning which ranks play which role. Then fill in the suits. Ranks that play the same role are chosen together with $\binom{13}{r}$. Ranks with different roles are chosen in order, as in $13 \times 12$.
+
+**Example: one pair** (exactly one pair and nothing better). Shape: the pair's rank (13 ways), then the three single ranks together, $\binom{12}{3} = 220$. Suits: $\binom42 = 6$ for the pair and $4^3 = 64$ for the singles. That gives $13 \times 220 \times 6 \times 64 = 1{,}098{,}240$ hands, so $P \approx 0.423$.
+
+**Trap:** choosing the single ranks as $12 \times 11 \times 10$ treats them as ordered and over-counts by $3! = 6$. The full-house versus two-pair question below is the same trap.
+
+> [!question]- Practice: what is the probability of three of a kind (exactly, not a full house)? And of a flush?
+> **Three of a kind:** the triple's rank (13) and suits ($\binom43 = 4$); the two single ranks together, $\binom{12}{2} = 66$; their suits, $4^2 = 16$. Count $13 \cdot 4 \cdot 66 \cdot 16 = 54{,}912$, so $P \approx 0.0211$. Taking the two singles from different ranks is what rules out a full house.
+> **Flush** (five cards of one suit, straight flushes included): choose the suit (4) and 5 of its 13 ranks, $\binom{13}{5} = 1{,}287$. Count $5{,}148$, so $P \approx 0.00198$. Poker tables show 5,108 because they remove the 40 straight flushes.
+
+### 3. Over-count, then divide by the symmetry
+**Cue:** "round table", "split into pairs", "into teams of", "identical", "necklace".
+**Move:** count as if everything were labelled and in a line. Then divide by the number of rearrangements that give the same answer.
+- **Round table:** $n$ people, and rotations count as the same seating: $n!/n = (n-1)!$. For 6 people, 120.
+- **Pairs:** $2n$ people into $n$ unlabelled pairs: $\dfrac{(2n)!}{2^n\,n!}$. Divide by $2^n$ because the order inside each pair doesn't matter, and by $n!$ because the order of the pairs doesn't matter. For 8 people that's $40{,}320/(16 \times 24) = 105$. A quicker way to see it: the first person has 7 possible partners, the next unpaired person has 5, then 3, then 1, and $7 \times 5 \times 3 \times 1 = 105$.
+- **Teams:** 12 people into 3 teams of 4. If the teams have names (red, green, blue), there are $12!/(4!)^3 = 34{,}650$ ways. If they don't, also divide by $3!$ to get $5{,}775$.
+
+**Trap:** not knowing whether the groups are labelled. Ask the interviewer.
+
+> [!question]- Practice: 8 people are paired up at random. What is the probability that you and your friend end up together?
+> $1/7$, because your partner is equally likely to be any of the other 7 people. Counting check: pairings that put you two together pair up the other 6 people in $5 \times 3 \times 1 = 15$ ways, out of 105 pairings in total, and $15/105 = 1/7$.
+
+### 4. Symmetry instead of counting
+**Cue:** "before", "last", "more than", "in which position", random shuffles.
+**Move:** find a swap that turns the event into its rival without changing any probabilities. Then the two are equally likely and you are done.
+- **First ace before first king** in a shuffled deck: only the 8 aces and kings matter, and the first of them is equally likely to be any of the 8. So the answer is $4/8 = 1/2$.
+- **The last ball** drawn from an urn with 5 red and 7 blue balls is red with probability $5/12$, the same as the first ball. Every position is equally likely to hold any ball.
+- **More heads:** A flips $n+1$ fair coins and B flips $n$. A has one coin more, so A has either more heads than B or more tails than B: always exactly one of the two. Swapping heads and tails turns one case into the other, so P(A gets more heads) $= 1/2$.
+
+See [[Symmetry Arguments]].
+
+> [!question]- Practice: 10 people stand in a random line. What is the probability that Alice stands somewhere between Bob and Carol?
+> $1/3$. Only the relative order of the three matters, and all $3! = 6$ orders are equally likely. Alice is in the middle in 2 of them (BAC and CAB).
+
+### 5. Stars and bars, with caps
+**Cue:** "sum to", "distribute identical", "whole-number solutions", "each gets at least / at most".
+**Move:** stars for the units and bars between the boxes give $\binom{k+n-1}{n-1}$. For lower bounds, hand those units out first. For upper bounds, use inclusion–exclusion, or count the slack when the caps are tight.
+
+**Example:** 10 identical chips go to 4 traders, at least 1 each. Give everyone one chip and split the other 6 freely: $\binom{6+3}{3} = 84$ ways. (The three-dice question in the Interview Questions below is the same pattern with caps.)
+
+**Trap:** using stars and bars when the items are *different*. Ten different trades assigned to 4 traders is $4^{10}$, because each trade independently picks a trader.
+
+> [!question]- Practice: how many solutions does $x_1 + x_2 + x_3 = 10$ have in whole numbers with $0 \le x_i \le 4$?
+> **Inclusion–exclusion:** without caps there are $\binom{12}{2} = 66$ solutions. Forcing a given $x_i \ge 5$ leaves a sum of 5, with $\binom{7}{2} = 21$ solutions, and there are 3 variables: 63. Forcing two variables $\ge 5$ leaves a sum of 0, which is 1 way, for each of the $\binom32 = 3$ pairs. So $66 - 63 + 3 = 6$.
+> **Faster:** let $y_i = 4 - x_i \ge 0$, the slack below each cap. Then $y_1 + y_2 + y_3 = 12 - 10 = 2$, which has $\binom{4}{2} = 6$ solutions. When the caps are close to the total, count the slack instead.
+
+### 6. Inclusion–exclusion
+**Cue:** "divisible by 3, 5 or 7", "contains every suit", "nobody gets their own", "misses at least one".
+**Move:** add the singles, subtract the pairs, add the triples. For "every type appears", count the complement "some type is missing" this way.
+
+**Example:** the integers from 1 to 1000 divisible by 3, 5 or 7 number $333 + 200 + 142 - 66 - 47 - 28 + 9 = 543$. Each term is $\lfloor 1000/m \rfloor$, for $m$ = 3, 5 and 7, then 15, 21 and 35, then 105.
+
+> [!question]- Practice: what is the probability that a 5-card hand contains all four suits?
+> **Shape first:** one suit appears twice and the other three once each. Choose the doubled suit (4) and its two ranks ($\binom{13}{2} = 78$), then one rank in each of the other suits ($13^3$): $4 \cdot 78 \cdot 2{,}197 = 685{,}464$ hands. So $P \approx 0.264$.
+> **Inclusion–exclusion check:** hands missing a given suit number $\binom{39}{5}$, missing two given suits $\binom{26}{5}$, missing three $\binom{13}{5}$. So the count is $\binom{52}{5} - 4\binom{39}{5} + 6\binom{26}{5} - 4\binom{13}{5} = 685{,}464$. Two methods agreeing is the best check you can show in an interview.
+
+### 7. Blocks and gaps: who sits next to whom
+**Cue:** "must sit together", "not next to each other", "no two adjacent", "no consecutive days".
+**Move:**
+- **Together:** glue them into one block, arrange the blocks, then arrange the people inside the block.
+- **Apart:** place everyone else first, then drop the restricted items into the gaps between them.
+
+**Example (together):** 6 people in a row with A and B adjacent. Arrange 5 blocks ($5! = 120$) and order A and B inside theirs (2): 240 of 720 seatings, so $P = 1/3$. In general the probability is $2/n$.
+
+**Example (apart):** 5 traders and 3 quants in a row with no two quants adjacent. Seat the traders: $5! = 120$. They leave 6 gaps, `_T_T_T_T_T_`. Choose 3 gaps ($\binom{6}{3} = 20$) and order the quants ($3! = 6$). That gives 14,400 of the $8! = 40{,}320$ seatings, so $P = 5/14 \approx 0.36$.
+
+**General rule:** you can choose $k$ of $n$ positions in a row with no two adjacent in $\binom{n-k+1}{k}$ ways.
+
+> [!question]- Practice: you will trade on 3 of the next 10 days, chosen at random. What is the probability that no two trading days are consecutive?
+> By the rule, $\binom{10-3+1}{3} = \binom{8}{3} = 56$ of the $\binom{10}{3} = 120$ choices, so $P = 7/15 \approx 0.47$. Why the rule works: the 7 non-trading days leave 8 gaps (counting both ends), and the 3 trading days must go into 3 different gaps.
+
+### 8. Lattice paths and reflection
+**Cue:** "paths on a grid", "never below zero", "always ahead", "balanced brackets", an inventory that can't go negative.
+**Move:** a path is a word of up and down steps, so count it with $\binom{\text{steps}}{\text{ups}}$. To forbid crossing a line, **reflect**: flip the part of each bad path before it first hits the line. That turns the bad paths into paths with a different start, which are easy to count.
+
+**The ballot problem.** A gets $a$ votes and B gets $b < a$, and the votes are counted in random order. The probability that A is strictly ahead throughout the count is
+$$\frac{a-b}{a+b}.$$
+- **Why:** a bad count either starts with a B vote, or starts with an A vote and later ties. Flip everything before the first tie: a bad count of the second kind becomes one of the first kind (see the figure). It works in reverse too, because a count that starts with B must tie at some point (A finishes ahead). So the two kinds are equally likely. A count starts with B with probability $b/(a+b)$, so $P(\text{bad}) = 2b/(a+b)$ and $P(\text{good}) = (a-b)/(a+b)$.
+- **Check with $a = 3$, $b = 2$:** the formula gives $1/5$. Of the $\binom{5}{2} = 10$ orders, only AAABB and AABAB keep A strictly ahead.
+
+![[Attachments/Counting and Combinatorics/ballot-reflection.svg]]
+*Blue: a count with 6 votes for A and 4 for B that starts with A but ties after vote 4. Flipping the part before the first tie (orange) gives a count that starts with B and then follows the same path. The flip can be undone, so bad counts that start with A and counts that start with B are exactly as numerous.*
+
+> [!example]- How this figure was made (run from the vault root)
+> ```python
+> import sys; sys.path.insert(0, ".claude/scripts")
+> from figstyle import *
+> import numpy as np
+>
+> votes = "AABBBAABAA"                       # 6 votes for A, 4 for B, in counting order
+> lead = np.concatenate([[0], np.cumsum([1 if v == "A" else -1 for v in votes])])
+> t = np.arange(len(lead))
+> tie = int(np.argmax((lead == 0) & (t > 0)))   # first time the count is tied (vote 4)
+> mirror = -lead[: tie + 1]                       # flip the part before the first tie
+>
+> fig, ax = plt.subplots(figsize=(8.2, 4.4))
+> ax.axhline(0, color=AXIS, linewidth=1.5)
+> ax.text(10.3, 0, "tie", va="center", fontsize=10, color=INK2)
+> ax.plot(t, lead, color=BLUE, label="a bad count: starts with A, ties at vote 4")
+> dots(ax, t, lead, color=BLUE, zorder=4)
+> ax.plot(t[: tie + 1], mirror, color=ORANGE, label="its mirror image before the tie: starts with B")
+> dots(ax, t[: tie + 1], mirror, color=ORANGE, zorder=4)
+> ax.annotate("first tie: flip everything before it", xy=(tie, 0), xytext=(4.25, -2.35), fontsize=10, color=INK2, ha="left",
+>             arrowprops=dict(arrowstyle="-", color=MUTED, linewidth=1, relpos=(0, 0.5)))
+> for i, v in enumerate(votes, start=1):
+>     ax.text(i - 0.5, 3.1, v, ha="center", fontsize=10, color=INK2)
+> ax.text(-0.2, 3.1, "vote:", ha="right", fontsize=10, color=INK2)
+> ax.set_xlim(-0.3, 10.8); ax.set_ylim(-2.6, 3.5)
+> ax.set_xticks(range(0, 11)); ax.set_yticks(range(-2, 3))
+> ax.set_xlabel("Votes counted")
+> ax.set_ylabel("A's lead (A votes − B votes)")
+> ax.set_title("Ballot problem: flip the part before the first tie")
+> ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=1)
+> save(fig, "Counting and Combinatorics", "ballot-reflection")
+> ```
+
+> [!question]- Practice: a dealer starts flat and, over the day, buys 3 lots from clients and sells 3 lots to clients, one lot at a time in random order. It can't go short. In how many orders does inventory never go negative, and with what probability?
+> Count the bad orders by reflection. A bad order first touches inventory $-1$; flip the part before that touch across $-1$. It becomes a path from $-2$ to $0$, which has 4 buys and 2 sells, and every such path comes from exactly one bad order. So there are $\binom{6}{2} = 15$ bad orders out of $\binom{6}{3} = 20$, leaving 5 good ones: $P = 1/4$. In general the good count is the Catalan number $\frac{1}{n+1}\binom{2n}{n}$, so the probability is $1/(n+1)$ (see the Advanced callout under Definition and Key Results).
+
+### 9. Recursion: build from the last step
+**Cue:** "$n$ stairs", "no two heads in a row", "tilings", or any count where the answer for $n$ clearly depends on smaller $n$.
+**Move:** split on the last step (or the first) and write the count for $n$ in terms of smaller counts. Then fill in a table from the small cases up.
+
+**Example:** climb 10 stairs taking 1 or 2 steps at a time. The last move was either a 1-step from stair 9 or a 2-step from stair 8, so $a_n = a_{n-1} + a_{n-2}$, with $a_1 = 1$ and $a_2 = 2$. The table runs 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. These are the Fibonacci numbers, and $a_{10} = 89$.
+
+**Why not a formula?** A closed form exists (Binet's formula), but nobody expects it. A clean recursion and a quick table are the answer. The same idea for expected values is [[Recursive Expectation]].
+
+> [!question]- Practice: you flip a fair coin 10 times. What is the probability of never getting two heads in a row?
+> Let $b_n$ be the number of good sequences of length $n$. A good sequence ends in T, after any good sequence of length $n-1$, or in TH, after any good sequence of length $n-2$. So $b_n = b_{n-1} + b_{n-2}$ with $b_1 = 2$ and $b_2 = 3$: 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. So $P = 144/1024 \approx 0.14$.
+> **Check with gaps (pattern 7):** with $k$ heads, place them in the $11 - k$ gaps around the $10 - k$ tails: $\sum_k \binom{11-k}{k} = 1 + 10 + 36 + 56 + 35 + 6 = 144$.
+
+### 10. Count something easier
+**Cue:** "how many games", "how many rectangles", "handshakes", "crossing points": the direct count looks messy.
+**Move:** find something simpler that matches your objects one-to-one, and count that instead.
+- **Knockout tournament** with 100 players (byes allowed): how many games? Every game eliminates exactly one player, and 99 players must be eliminated, so there are 99 games. No bracket needed.
+- **Rectangles on a chessboard:** a rectangle is fixed by choosing 2 of the 9 vertical grid lines and 2 of the 9 horizontal ones: $\binom92^2 = 36^2 = 1{,}296$.
+- **Handshakes:** if each of $n$ people shakes hands with everyone else once, there are $\binom{n}{2}$ handshakes, one per pair.
+
+> [!question]- Practice: how many squares of all sizes are on an 8×8 chessboard? Harder: how many points where diagonals cross are inside a convex octagon, if no three diagonals meet at one point?
+> **Squares:** a $k \times k$ square can start in $9-k$ positions across and $9-k$ down, so there are $(9-k)^2$ of that size. The total is $8^2 + 7^2 + \dots + 1^2 = 204$.
+> **Crossings:** any 4 vertices form a quadrilateral whose two diagonals cross exactly once, and every crossing comes from exactly one set of 4 vertices. So there are $\binom{8}{4} = 70$.
+
+### 11. Indicators: "expected number of…"
+**Cue:** "on average, how many…", "expected number of pairs, runs or matches".
+**Move:** don't work out the distribution. Write the count as a sum of 0/1 **indicators**, one for each thing that might happen. The expected count is the sum of their probabilities, even when they depend on each other.
+- **Matching birthdays:** among 23 people, the expected number of pairs that share a birthday is $\binom{23}{2}/365 \approx 0.69$.
+- **Runs:** in 10 coin flips, a new run starts at flip 1 and at each later flip that differs from the one before (probability 1/2 each). That's $1 + 9/2 = 5.5$ runs on average.
+- **Distinct faces:** roll a die 6 times. Each face is missing with probability $(5/6)^6$, so the expected number of distinct faces is $6\,(1 - (5/6)^6) \approx 3.99$.
+
+See [[Linearity of Expectation]].
+
+> [!question]- Practice: shuffle a deck. What is the expected number of adjacent pairs of cards with the same rank?
+> There are 51 adjacent pairs. For any one of them, the second card matches the first card's rank with probability $3/51$. So the expectation is $51 \times 3/51 = 3$.
+
+### 12. Pigeonhole: "guarantee"
+**Cue:** "how many must you draw to be sure", "guarantee", "at least two must".
+**Move:** build the worst case, the longest run of draws that avoids the goal, then add one. In general, if $N$ items go into $k$ boxes, some box holds at least $\lceil N/k \rceil$.
+
+**Example:** a drawer in the dark holds 10 black and 10 white socks. To be sure of a pair you need 3: two socks can differ, but the third must match one of them. To be sure of a *black* pair you need 12, because the worst case draws all 10 white socks first.
+
+> [!question]- Practice: how many cards must you draw from a deck to be sure of 3 of the same suit? And 5 of the same suit?
+> For 3: the worst case is two of each suit, 8 cards, and the next card makes three, so 9. For 5: the worst case is four of each suit, 16 cards, so 17.
 
 ## Interview Questions
 
@@ -665,6 +872,24 @@ Probability that a random ordering of $n$ items leaves nothing in place::$\sum_{
 
 Inclusion–exclusion for two sets::$|A \cup B| = |A| + |B| - |A \cap B|$
 
+The question says "at least one". What is the move?::Count the opposite ("none") and subtract it from 1
+
+Ways to split $2n$ people into $n$ unlabelled pairs::$(2n)!/(2^n\,n!) = (2n-1)(2n-3)\cdots 1$, which is 105 for 8 people
+
+Seatings of $n$ people at a round table, rotations counted as the same::$(n-1)!$
+
+Ways to choose $k$ of $n$ positions in a row with no two adjacent::$\binom{n-k+1}{k}$
+
+Ballot problem: A gets $a$ votes and B gets $b < a$. Probability A is strictly ahead throughout the count::$(a-b)/(a+b)$
+
+Ways to climb $n$ stairs taking 1 or 2 steps at a time::Fibonacci: $a_n = a_{n-1} + a_{n-2}$ with $a_1 = 1$, $a_2 = 2$; 89 for 10 stairs
+
+Games in a knockout tournament with $n$ players::$n - 1$, because each game eliminates exactly one player
+
+Rectangles on an 8×8 chessboard::$\binom{9}{2}^2 = 1{,}296$: choose 2 vertical and 2 horizontal grid lines
+
+A flips $n+1$ fair coins and B flips $n$. Probability A gets more heads::$1/2$. A has more heads or more tails than B, exactly one of the two, and swapping heads and tails makes them equally likely
+
 ## Related
 
 - [[Conditional Probability]]: counting inside a smaller sample space
@@ -673,6 +898,7 @@ Inclusion–exclusion for two sets::$|A \cup B| = |A| + |B| - |A \cap B|$
 - [[Common Discrete Distributions]]: the binomial and hypergeometric come from counting
 - [[Law of Total Probability]]: splitting into non-overlapping cases
 - [[Random Walks and Gambler's Ruin]]: path counting and reflection
+- [[Recursive Expectation]]: the recursion pattern applied to expected values
 - [[Monte Carlo Simulation]]: checking a count by simulation
 - [[Data Snooping and Backtest Overfitting]], [[Multiple Testing Corrections]], [[Deflated Sharpe Ratio]]: why the number of trials matters
 - [[Purged and Embargoed Cross-Validation]], [[Statistical Arbitrage and Pairs Trading]]
@@ -691,6 +917,7 @@ Inclusion–exclusion for two sets::$|A \cup B| = |A| + |B| - |A \cap B|$
 ## My Notes
 
 ## Questions I've Asked
+- 2026-11-09 — For Counting and Combinatorics, I want to learn the patterns that are very commonly used in top hedge funds interviews — Twelve recurring moves: complement, shape-then-fill, over-count and divide, symmetry, stars and bars, inclusion-exclusion, blocks and gaps, reflection, recursion, count something easier, indicators, pigeonhole
 
 ## Mistakes
 
