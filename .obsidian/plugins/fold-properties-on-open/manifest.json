@@ -1,0 +1,9 @@
+{
+  "id": "fold-properties-on-open",
+  "name": "Fold Properties on Open",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "QuantWiki local plugin: shows the Properties section collapsed whenever a note is opened. Click the Properties heading to expand it.",
+  "author": "QuantWiki",
+  "isDesktopOnly": false
+}
