@@ -23,50 +23,82 @@ aliases: ["SGD", "Adam Optimizer", "Gradient Descent", "Stochastic Gradient Desc
 # Gradient Descent and Variants
 
 > [!summary] TL;DR
-> **Gradient descent** minimises a function by repeatedly taking a small step downhill: $x \leftarrow x - \eta\,\nabla f(x)$. The **step size** (learning rate) $\eta$ is the key knob: too small and progress crawls, too large and the steps overshoot and blow up; on a bowl it must stay below $2/(\text{steepest curvature})$. In a long, narrow valley the steepest direction caps the step size, so progress along the flat direction is slow and the path zigzags. Standardising features, **momentum** and adaptive methods such as **Adam** fix that. **Stochastic** gradient descent (SGD) uses the gradient on a small random batch of data: noisier, but far cheaper per step, which is how neural networks are trained.
+> **Gradient descent** minimises a function by repeatedly taking a small step downhill: $x \leftarrow x - \eta\,\nabla f(x)$. The **step size** (learning rate) $\eta$ is the key knob. If it is too small, progress is very slow. If it is too large, the steps overshoot and blow up. On a bowl it must stay below $2/(\text{steepest curvature})$. In a long, narrow valley the steepest direction caps the step size. So progress along the flat direction is slow, and the path zigzags. Standardising features, **momentum** and adaptive methods such as **Adam** fix that. **Stochastic** gradient descent (SGD) uses the gradient on a small random batch of data. It is noisier but far cheaper per step. That is how neural networks are trained.
+
+## Intuition
+
+**The big idea.** Many models have no formula for their best settings. **Gradient descent** finds good settings by trial and improvement. It looks at which way is downhill, takes a small step that way, and repeats until the ground is flat.
+
+**Why it matters.** Almost all of modern machine learning is trained this way. Logistic regression, gradient boosting and neural networks all use it or a variant. If you know how it works, you know why training is slow, why it blows up, and how to fix it.
+
+**A real-life analogy.** You are on a mountain in thick fog and want to reach the valley. You cannot see the valley. But you can feel the slope under your feet. So you take a step in the steepest downhill direction, feel the slope again, and repeat.
+
+The size of your steps is the important choice. Think of a shower tap. If you turn it a tiny amount each time, the water takes a long time to reach the right temperature. If you turn it too far each time, you go from too cold to too hot and back, and it gets worse each time.
+
+## Simple Example
+
+Find the lowest point of $f(x) = x^2$. We know the answer is $x = 0$. Let us see how gradient descent gets there.
+- The slope of $x^2$ at a point $x$ is $2x$. At $x = 1$ the slope is 2.
+- The rule is: new $x$ = old $x$ minus (step size × slope).
+- Start at $x = 1$.
+
+**Step size 0.1.** The first step is $1 - 0.1 \times 2 = 0.8$. The slope at 0.8 is 1.6, so the second step is $0.8 - 0.1 \times 1.6 = 0.64$.
+
+| Step size | Start | After 1 step | After 2 steps | After 3 steps | What happens |
+|---|---|---|---|---|---|
+| 0.1 | 1 | 0.8 | 0.64 | 0.512 | Steady but slow |
+| 0.5 | 1 | 0 | 0 | 0 | Arrives in one step |
+| 0.9 | 1 | −0.8 | 0.64 | −0.512 | Jumps over the bottom each time, but gets closer |
+| 1.1 | 1 | −1.2 | 1.44 | −1.728 | Jumps over the bottom and gets further away |
+
+The method is the same in every row. Only the step size changes. A small step is safe but slow. A step that is too large makes the method fail.
 
 ## Building Blocks
 
-**1. The gradient points uphill.** The **gradient** $\nabla f$ is the list of slopes of $f$, one per variable. It points in the direction in which $f$ rises fastest, so $-\nabla f$ points steepest downhill.
+**1. The gradient points uphill.** The **gradient** $\nabla f$ is the list of slopes of $f$, one per variable. It points in the direction in which $f$ rises fastest. So $-\nabla f$ points steepest downhill.
 - Example: $f(x, y) = x^2 + 10y^2$ at $(1, 1)$ has $\nabla f = (2x, 20y) = (2, 20)$. The ground is ten times steeper in the $y$ direction.
 
 See [[Matrix Calculus]].
 
 **2. A straight-line forecast of the change.** For a small step $\Delta$, $f(x + \Delta) \approx f(x) + \nabla f(x)^\top\Delta$. The gradient predicts how much $f$ moves.
-- Example: $f(x) = x^2$ at $x = 3$ has slope 6. A step of $-0.1$ is forecast to change $f$ by $-0.6$; the truth is $2.9^2 - 9 = -0.59$. Good for small steps, worse for big ones, because the curve bends.
+- Example: $f(x) = x^2$ at $x = 3$ has slope 6. A step of $-0.1$ is forecast to change $f$ by $-0.6$. The truth is $2.9^2 - 9 = -0.59$. The forecast is good for small steps and worse for big ones, because the curve bends.
 
-**3. Curvature and the condition number.** **Curvature** (the second derivative) says how fast the slope changes. A bowl can be curved differently in different directions. The ratio of the steepest curvature to the flattest is the **condition number** $\kappa$: a round bowl has $\kappa = 1$, a long narrow valley has a large $\kappa$.
-- Example: $f = x^2 + 10y^2$ has curvature 2 along $x$ and 20 along $y$, so $\kappa = 10$. These curvatures are the eigenvalues of the Hessian matrix ([[Eigenvalues and Eigenvectors]], [[Condition Number and Numerical Stability]]).
+**3. Curvature and the condition number.** **Curvature** (the second derivative) says how fast the slope changes. A bowl can be curved differently in different directions. The ratio of the steepest curvature to the flattest is the **condition number** $\kappa$. A round bowl has $\kappa = 1$. A long narrow valley has a large $\kappa$.
+- Example: $f = x^2 + 10y^2$ has curvature 2 along $x$ and 20 along $y$, so $\kappa = 10$. These curvatures are the **eigenvalues** of the **Hessian** matrix (the matrix of second derivatives) ([[Eigenvalues and Eigenvectors]], [[Condition Number and Numerical Stability]]).
 
 **4. A loss is an average over data, so its gradient is too.** Fitting a model means minimising the average loss $L(\theta) = \frac1n\sum_i \ell_i(\theta)$ over $n$ data points. Its gradient is the average of the per-point gradients. The average over a small random batch is a noisy but unbiased estimate of it.
-- Example: three points with per-point gradients $1.0, 0.4, 1.6$ have average $1.0$. A random batch of one gives $1.0$, $0.4$ or $1.6$: right on average, noisy each time.
+- Example: three points with per-point gradients $1.0, 0.4, 1.6$ have average $1.0$. A random batch of one gives $1.0$, $0.4$ or $1.6$. It is right on average and noisy each time.
 
-**5. Convexity.** On a convex bowl, downhill always leads to the global minimum. On a non-convex landscape (a neural network's loss) it leads to *a* minimum, which depends on where you start ([[Convex Sets and Functions]]).
+**5. Convexity.** On a convex bowl, downhill always leads to the global minimum. On a non-convex landscape (a neural network's loss) it leads to *a* minimum. Which minimum depends on where you start ([[Convex Sets and Functions]]).
 
-## Intuition
+## How It Works
 
 ### The problem
-Many models have no formula for their best parameters. Logistic regression, a neural network or a large calibration problem can't be solved by "set the gradient to zero and rearrange". So we search: start somewhere, look at the local slope, step downhill, repeat. Gradient descent is the simplest version of that idea, and its variants run almost all of modern machine learning.
+Many models have no formula for their best parameters. Logistic regression, a neural network or a large calibration problem can't be solved by "set the gradient to zero and rearrange". So we search. Start somewhere, look at the local slope, step downhill, and repeat. Gradient descent is the simplest version of that idea. Its variants run almost all of modern machine learning.
 
 ### The update
 $$x_{k+1} = x_k - \eta\,\nabla f(x_k).$$
+- **$x_k$:** the current point, after $k$ steps. **$x_{k+1}$:** the next point.
 - **$\nabla f(x_k)$:** the uphill direction at the current point. The minus sign turns it downhill.
-- **$\eta$ (the step size or learning rate):** how far to trust the local slope. The straight-line forecast is only accurate nearby, so the steps must be small enough that the curve doesn't bend away under you.
-- **Big gradient, big step:** steps shrink automatically as you approach the bottom, where the slope flattens.
+- **$\eta$ (the step size or learning rate):** how far to trust the local slope. The straight-line forecast is only accurate nearby. So the steps must be small enough that the curve doesn't bend away under you.
 
-Control-theory view: on a bowl $f = \tfrac12 x^\top Qx$, the update is the discrete-time linear system $x_{k+1} = (I - \eta Q)\,x_k$. The learning rate is a feedback gain. It converges exactly when every eigenvalue of $I - \eta Q$ lies strictly between $-1$ and $1$, which is the familiar stability condition.
+In words: the next point is the current point, moved downhill by the step size times the slope.
+
+**Big gradient, big step.** The steps shrink automatically as you approach the bottom, where the slope flattens.
+
+Control-theory view: on a bowl $f = \tfrac12 x^\top Qx$, the update is the discrete-time linear system $x_{k+1} = (I - \eta Q)\,x_k$. Here $Q$ is the curvature matrix and $I$ is the identity matrix. The learning rate is a feedback gain. The system converges exactly when every eigenvalue of $I - \eta Q$ lies strictly between $-1$ and $1$. That is the familiar stability condition.
 
 ### Step size: the one knob that matters most
-On the simplest bowl, $f(x) = x^2$, the gradient is $2x$, so each step does $x \leftarrow x - 2\eta x = (1 - 2\eta)\,x$. Everything depends on that multiplier:
-- **$0 < \eta < 0.5$:** the multiplier is between 0 and 1. Steady, one-sided creep towards 0; slow if $\eta$ is tiny.
-- **$\eta = 0.5$:** the multiplier is 0. One step lands exactly on the minimum. This is "step = 1/curvature", which is what Newton's method does automatically ([[Newton's Method]]).
-- **$0.5 < \eta < 1$:** the multiplier is between $-1$ and 0. Each step overshoots to the other side, but by less each time, so it still converges.
-- **$\eta > 1$:** the multiplier is below $-1$. Each overshoot is bigger than the last, and the iterates explode.
+On the simplest bowl, $f(x) = x^2$, the gradient is $2x$. So each step does $x \leftarrow x - 2\eta x = (1 - 2\eta)\,x$. Everything depends on that multiplier:
+- **$0 < \eta < 0.5$:** the multiplier is between 0 and 1. The point moves steadily towards 0 from one side. It is slow if $\eta$ is tiny.
+- **$\eta = 0.5$:** the multiplier is 0. One step lands exactly on the minimum. This is "step = 1/curvature". Newton's method does this automatically ([[Newton's Method]]).
+- **$0.5 < \eta < 1$:** the multiplier is between $-1$ and 0. Each step overshoots to the other side, but by less each time. So it still converges.
+- **$\eta > 1$:** the multiplier is below $-1$. Each overshoot is bigger than the last, and the **iterates** (the successive points) explode.
 
 In general the limit is $\eta < 2/L$, where $L$ is the largest curvature.
 
 ![[Attachments/Gradient Descent and Variants/step-size.svg]]
-*Gradient descent on $f(x) = x^2$ from $x = 1$ with four step sizes. Small steps creep, $\eta = 1/\text{curvature}$ jumps straight to the bottom, larger steps overshoot back and forth, and beyond $2/\text{curvature}$ the overshoots grow until the method blows up.*
+*Gradient descent on $f(x) = x^2$ from $x = 1$ with four step sizes. Small steps move slowly. $\eta = 1/\text{curvature}$ jumps straight to the bottom. Larger steps overshoot back and forth. Beyond $2/\text{curvature}$ the overshoots grow until the method blows up.*
 
 > [!example]- How this figure was made (run from the vault root)
 > ```python
@@ -101,16 +133,16 @@ In general the limit is $\eta < 2/L$, where $L$ is the largest curvature.
 > ```
 
 ### Narrow valleys: why it zigzags, and how to fix it
-In several dimensions, the step size must be small enough for the *steepest* direction, or the method blows up there. But that step is then tiny compared with what the *flattest* direction could take. Progress along the valley floor slows to a crawl, while across the valley the iterates bounce from wall to wall. The number of steps grows in proportion to the condition number $\kappa$: a valley 100 times narrower needs about 100 times more steps.
+In several dimensions, the step size must be small enough for the *steepest* direction, or the method blows up there. But that step is then tiny compared with what the *flattest* direction could take. Progress along the valley floor becomes very slow. Across the valley the iterates bounce from wall to wall. The number of steps grows in proportion to the condition number $\kappa$. A valley 100 times narrower needs about 100 times more steps.
 
 Fixes, in the order you'd reach for them:
-- **Rescale the inputs.** In regression-type problems the curvature comes from the features. A feature measured in dollars next to one measured as a z-score makes a very narrow valley. Standardising each feature to mean 0 and standard deviation 1 often brings $\kappa$ close to 1. The Python below shows a logistic regression that converges in 20 steps after standardising and not at all in 20,000 before.
-- **Momentum.** Keep a running "velocity" that accumulates past gradients. Across the valley the gradients flip sign and cancel; along the valley they keep pointing the same way and add up. Like a heavy ball rolling downhill, the iterate builds up speed along the floor and stops bouncing. With good tuning the step count grows like $\sqrt\kappa$ instead of $\kappa$: for $\kappa = 100$, about 10 times fewer steps. In control terms, momentum turns a first-order system into a second-order one, and $\beta$ plays the role of damping.
-- **Per-coordinate step sizes (Adam, RMSProp).** Divide each coordinate's step by a running average of the size of its recent gradients. Steep directions get smaller steps, flat ones bigger. This is a cheap, approximate rescaling done on the fly.
-- **Use curvature directly.** Newton's method divides by the full curvature matrix, which makes every valley round, at the price of solving a linear system each step ([[Newton's Method]]).
+- **Rescale the inputs.** In regression-type problems the curvature comes from the features. A feature measured in dollars next to one measured as a z-score makes a very narrow valley. Standardising each feature to mean 0 and standard deviation 1 often brings $\kappa$ close to 1. The Python below shows a logistic regression. It converges in 20 steps after standardising. Before standardising, it does not converge in 20,000 steps.
+- **Momentum.** Keep a running "velocity" that accumulates past gradients. Across the valley the gradients flip sign and cancel. Along the valley they keep pointing the same way and add up. The iterate behaves like a heavy ball rolling downhill. It builds up speed along the floor and stops bouncing. With good tuning the step count grows like $\sqrt\kappa$ instead of $\kappa$. For $\kappa = 100$ that is about 10 times fewer steps. In control terms, momentum turns a first-order system into a second-order one. The momentum parameter $\beta$ plays the role of damping.
+- **Per-coordinate step sizes (Adam, RMSProp).** Divide each coordinate's step by a running average of the size of its recent gradients. Steep directions get smaller steps. Flat directions get bigger steps. This is a cheap, approximate rescaling done during the run.
+- **Use curvature directly.** Newton's method divides by the full curvature matrix. That makes every valley round. The price is that you solve a linear system at each step ([[Newton's Method]]).
 
 ![[Attachments/Gradient Descent and Variants/zigzag-vs-momentum.svg]]
-*A valley 20 times steeper across ($y$) than along ($x$). Plain gradient descent (blue), with the largest step that is still safe, bounces between the walls and creeps along the floor. With momentum (orange), the bouncing dies out and the ball rolls down the floor: after 30 steps it is 13 times closer to the minimum.*
+*A valley 20 times steeper across ($y$) than along ($x$). Plain gradient descent (blue) uses the largest step that is still safe. It bounces between the walls and moves slowly along the floor. With momentum (orange), the bouncing dies out and the ball rolls down the floor. After 30 steps it is 13 times closer to the minimum.*
 
 > [!example]- How this figure was made (run from the vault root)
 > ```python
@@ -154,7 +186,7 @@ Fixes, in the order you'd reach for them:
 > ```
 
 ### Try it: step size, narrowness and momentum
-Start with $\eta\kappa = 1.8$ and no momentum, and watch the zigzag. Push the step past 2 and it blows up. Then add momentum around 0.6–0.8 and see the step count fall, and how momentum lets a larger step survive. Hover over any point to see that step.
+Start with $\eta\kappa = 1.8$ and no momentum, and watch the zigzag. Push the step past 2 and it blows up. Then add momentum around 0.6–0.8 and see the step count fall. See also how momentum lets a larger step survive. Hover over any point to see that step.
 
 ```dataviewjs
 // Try it: gradient descent on the valley f = ½(x² + κy²). Change the step size, the valley's narrowness and the momentum.
@@ -263,18 +295,18 @@ function draw() {
 draw();
 ```
 
-*What to notice: the steepest direction sets the speed limit, so as you make the valley narrower, plain gradient descent needs proportionally more steps. Momentum's step count grows much more slowly.*
+*What to notice: the steepest direction sets the speed limit. So as you make the valley narrower, plain gradient descent needs proportionally more steps. Momentum's step count grows much more slowly.*
 
 ### Stochastic gradient descent: cheap, noisy steps
-With a million data points, every exact gradient costs a pass over a million points. **Stochastic gradient descent (SGD)** instead computes the gradient on a small random **mini-batch** (say 32 or 256 points) and steps on that.
-- **Why it works:** the mini-batch gradient is right on average, so the noise roughly cancels over many steps. You get thousands of rough steps for the price of one exact one.
-- **The catch:** near the minimum, the noise keeps kicking you around. With a constant step size SGD settles into a cloud around the minimum whose size grows with $\eta$. To converge exactly, the step size must shrink over time, but not too fast (the **Robbins–Monro conditions**: the steps must add up to infinity, so you can travel any distance, while their squares add up to a finite number, so the noise dies down).
+With a million data points, every exact gradient costs a pass over a million points. **Stochastic gradient descent (SGD)** uses a small random **mini-batch** instead (say 32 or 256 points). It computes the gradient on the mini-batch and steps on that.
+- **Why it works:** the mini-batch gradient is right on average. So the noise roughly cancels over many steps. You get thousands of rough steps for the price of one exact step.
+- **The catch:** near the minimum, the noise keeps pushing you around. With a constant step size, SGD settles into a cloud around the minimum. The size of the cloud grows with $\eta$. To converge exactly, the step size must shrink over time, but not too fast. The **Robbins–Monro conditions** say how fast. The steps must add up to infinity, so you can travel any distance. Their squares must add up to a finite number, so the noise dies down.
 - **Batch size trade-off:** bigger batches mean less noise per step but more cost per step. Small batches add noise that can help escape poor regions of a non-convex landscape.
 
-**Adam**, the default for neural networks, combines momentum (a running average of gradients) with per-coordinate scaling (a running average of squared gradients), plus a correction for starting both averages at zero.
+**Adam** is the default for neural networks. It combines momentum (a running average of gradients) with per-coordinate scaling (a running average of squared gradients). It also has a correction for starting both averages at zero.
 
 ### Non-convex landscapes
-For a neural network the loss surface has many minima, flat regions and **saddle points** (minimum in some directions, maximum in others). Gradient descent then finds *a* low point, and which one depends on the random initialisation, the batch order and the learning-rate schedule. Two training runs with different seeds give different models, so in research you average across seeds before believing a result ([[Neural Network Fundamentals]], [[Backpropagation]]). With noisy financial targets, stopping training early also acts as regularisation: the parameters haven't had time to fit the noise.
+For a neural network the loss surface has many minima, flat regions and **saddle points**. A saddle point is a minimum in some directions and a maximum in others. Gradient descent then finds *a* low point. Which one depends on the random initialisation, the batch order and the learning-rate schedule. Two training runs with different seeds give different models. So in research you average across seeds before believing a result ([[Neural Network Fundamentals]], [[Backpropagation]]). With noisy financial targets, stopping training early also acts as **regularisation** (a guard against fitting noise). The parameters haven't had time to fit the noise.
 
 ```mermaid
 flowchart TD
@@ -288,27 +320,41 @@ flowchart TD
 ```
 
 ### Prediction-market corner: Elo ratings are SGD
-Rating systems for sports and games model the probability that A beats B as a logistic function of the rating gap, $\hat p = \sigma(r_A - r_B)$, where $\sigma(z) = 1/(1 + e^{-z})$. Take the log-loss of one game's outcome ($y = 1$ if A won) and do one SGD step on it. The gradient with respect to $r_A$ is $\hat p - y$, so the update is
+Rating systems for sports and games give each player a rating. They model the probability that A beats B as a logistic function of the rating gap: $\hat p = \sigma(r_A - r_B)$, where $\sigma(z) = 1/(1 + e^{-z})$. Take the log-loss of one game's outcome ($y = 1$ if A won) and do one SGD step on it. The gradient with respect to $r_A$ is $\hat p - y$, so the update is
 $$r_A \leftarrow r_A + \eta\,(y - \hat p),\qquad r_B \leftarrow r_B - \eta\,(y - \hat p).$$
-That is exactly the Elo update. Elo's **K-factor is a learning rate**: a large K reacts quickly to form but is noisy, and a small K is stable but slow to notice real changes. Choosing K is a learning-rate tuning problem, best done by checking out-of-sample log-loss ([[Sports Rating Models]]). The same structure, updating a forecast online with a constant step, is the LMS adaptive filter from signal processing and behaves like an exponentially weighted average of past data ([[Online Learning and Model Updating]], [[Exponentially Weighted Moving Average]]).
+- **$r_A$, $r_B$:** the ratings of players A and B.
+- **$\hat p$:** the forecast probability that A wins, made before the game.
+- **$y$:** the result, 1 if A won and 0 if B won.
+- **$y - \hat p$:** the surprise, the result minus the forecast.
+- **$\eta$:** the learning rate.
+
+In words: move each rating by the learning rate times the surprise, up for the winner and down for the loser.
+
+That is exactly the Elo update. Elo's **K-factor is a learning rate**. A large K reacts quickly to form but is noisy. A small K is stable but slow to notice real changes. Choosing K is a learning-rate tuning problem. It is best done by checking out-of-sample log-loss ([[Sports Rating Models]]). The same structure is "update a forecast online with a constant step". It is the LMS adaptive filter from signal processing. It behaves like an exponentially weighted average of past data ([[Online Learning and Model Updating]], [[Exponentially Weighted Moving Average]]).
 
 > [!tip] Explain it back (about 30 seconds)
-> "Gradient descent minimises a function by repeatedly stepping downhill: new point equals old point minus a step size times the gradient, because the gradient points uphill. The step size is the crucial choice. Too small and it crawls; too large and it overshoots and blows up. On a bowl it has to be less than two over the steepest curvature. In a long, narrow valley, that limit set by the steep direction makes progress along the flat direction painfully slow, and the path zigzags. You fix that by standardising features, adding momentum, which averages out the zigzag and builds speed along the valley, or using adaptive methods like Adam. With lots of data you use stochastic gradient descent: estimate the gradient on a small random batch, which is noisy but much cheaper, and shrink the step size over time."
+> "Gradient descent minimises a function by repeatedly stepping downhill. The new point equals the old point minus a step size times the gradient, because the gradient points uphill. The step size is the crucial choice. Too small and it is very slow. Too large and it overshoots and blows up. On a bowl it has to be less than two over the steepest curvature. In a long, narrow valley, the steep direction sets that limit. So progress along the flat direction is very slow, and the path zigzags. There are three fixes. You can standardise the features. You can add momentum, which averages out the zigzag and builds speed along the valley. Or you can use adaptive methods like Adam. With lots of data you use stochastic gradient descent. You estimate the gradient on a small random batch, which is noisy but much cheaper. And you shrink the step size over time."
 
 ## Definition and Key Results
 
-**Gradient descent.** $x_{k+1} = x_k - \eta\,\nabla f(x_k)$.
+**Gradient descent.** $x_{k+1} = x_k - \eta\,\nabla f(x_k)$. Here $x_k$ is the point after $k$ steps, $\eta$ is the step size and $\nabla f(x_k)$ is the gradient there. In words: step downhill by the step size times the gradient.
 
 **Two numbers describe a smooth convex problem.**
 - **$L$-smooth:** the curvature is at most $L$ everywhere ($\nabla^2 f \preceq LI$). $L$ caps the safe step size.
 - **$\mu$-strongly convex:** the curvature is at least $\mu > 0$ everywhere ($\nabla^2 f \succeq \mu I$). $\mu$ guarantees a unique minimum and fast convergence.
-- **Condition number:** $\kappa = L/\mu \ge 1$. For a quadratic, the ratio of the largest to smallest eigenvalue of its Hessian.
+- **Condition number:** $\kappa = L/\mu \ge 1$. For a quadratic, it is the ratio of the largest to the smallest eigenvalue of its Hessian.
 
 **Step-size rule.** For an $L$-smooth function, any $\eta \le 1/L$ guarantees each step goes downhill:
 $$f(x_{k+1}) \le f(x_k) - \tfrac{\eta}{2}\,\lVert\nabla f(x_k)\rVert^2.$$
-In words: you are guaranteed to lose at least a fixed fraction of the squared slope. On a quadratic, the method converges for any $0 < \eta < 2/L$ and diverges beyond.
+- **$f(x_k)$, $f(x_{k+1})$:** the value of the function before and after the step.
+- **$\lVert\nabla f(x_k)\rVert^2$:** the squared length of the gradient, i.e. the squared slope.
+- **$\eta$:** the step size.
 
-**Convergence rates** (with a good fixed step):
+In words: each step lowers the function by at least a fixed fraction of the squared slope.
+
+On a quadratic, the method converges for any $0 < \eta < 2/L$ and diverges beyond.
+
+**Convergence rates** (with a good fixed step). In the table, $x^*$ is the minimiser, $f^* = f(x^*)$ is the minimum value and $x_0$ is the start. $\varepsilon$ is the target accuracy.
 
 | Setting | Error after $k$ steps | Steps to cut the error by a factor $1/\varepsilon$ |
 |---|---|---|
@@ -318,20 +364,39 @@ In words: you are guaranteed to lose at least a fixed fraction of the squared sl
 
 **Momentum (heavy ball).**
 $$v_{k+1} = \beta\,v_k - \eta\,\nabla f(x_k),\qquad x_{k+1} = x_k + v_{k+1}.$$
+- **$v_k$:** the velocity, a decaying sum of past gradient steps.
 - **$\beta \in [0, 1)$:** how much velocity is kept between steps. $\beta = 0$ is plain gradient descent.
-- Along a direction where the gradient is steady, the effective step grows to about $\eta/(1 - \beta)$: tenfold for $\beta = 0.9$.
+- **$\eta$:** the step size. **$x_k$:** the current point.
+
+In words: the new velocity is part of the old velocity plus a new downhill push, and the point moves by the velocity.
+
+Three more facts:
+- Along a direction where the gradient is steady, the effective step grows to about $\eta/(1 - \beta)$. That is tenfold for $\beta = 0.9$.
 - On a quadratic it is stable when $0 < \eta\lambda < 2(1 + \beta)$ for every curvature $\lambda$. Polyak's tuning, $\eta = 4/(\sqrt L + \sqrt\mu)^2$ and $\beta = \big((\sqrt\kappa - 1)/(\sqrt\kappa + 1)\big)^2$, gives the $\sqrt\kappa$ rate.
 - **Nesterov momentum** evaluates the gradient at the look-ahead point $x_k + \beta v_k$. It achieves the $\sqrt\kappa$-type rate for all smooth strongly convex functions, not just quadratics.
 
-**Stochastic gradient descent.** $x_{k+1} = x_k - \eta_k\,g_k$, with $\mathbb E[g_k] = \nabla f(x_k)$ (e.g. a mini-batch average). Convergence to the minimum needs a decaying step: $\sum_k\eta_k = \infty$ and $\sum_k\eta_k^2 < \infty$ (e.g. $\eta_k \propto 1/k$). With a constant step it hovers in a region around the minimum of size proportional to $\eta$ times the gradient-noise variance.
+**Stochastic gradient descent.** $x_{k+1} = x_k - \eta_k\,g_k$, with $\mathbb E[g_k] = \nabla f(x_k)$.
+- **$g_k$:** a noisy estimate of the gradient, e.g. a mini-batch average.
+- **$\mathbb E[g_k] = \nabla f(x_k)$:** the estimate is right on average (unbiased).
+- **$\eta_k$:** the step size at step $k$. It can change over time.
+
+In words: step downhill along a noisy but unbiased estimate of the gradient.
+
+Convergence to the minimum needs a decaying step: $\sum_k\eta_k = \infty$ and $\sum_k\eta_k^2 < \infty$ (e.g. $\eta_k \propto 1/k$). With a constant step, SGD stays in a region around the minimum. The size of that region is proportional to $\eta$ times the gradient-noise variance.
 
 **Adam** (with $g_t$ the current stochastic gradient, operations per coordinate):
 $$m_t = \beta_1 m_{t-1} + (1 - \beta_1)\,g_t,\qquad v_t = \beta_2 v_{t-1} + (1 - \beta_2)\,g_t^2,$$
 $$\hat m_t = \frac{m_t}{1 - \beta_1^t},\qquad \hat v_t = \frac{v_t}{1 - \beta_2^t},\qquad x_t = x_{t-1} - \eta\,\frac{\hat m_t}{\sqrt{\hat v_t} + \epsilon}.$$
 - **$m_t$:** momentum, a running average of gradients.
-- **$v_t$:** a running average of squared gradients, i.e. each coordinate's typical gradient size.
-- **The hats:** correct for starting both averages at zero.
-- **The ratio:** a step of roughly $\eta$ in each coordinate, scaled by how consistent the gradient's sign has been. Defaults from the paper: $\eta = 10^{-3}$, $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\epsilon = 10^{-8}$.
+- **$v_t$:** a running average of squared gradients. Its square root is each coordinate's typical gradient size.
+- **$\beta_1$, $\beta_2$:** how long the two running averages remember.
+- **$\hat m_t$, $\hat v_t$ (the hats):** the same averages, corrected for starting at zero.
+- **$\epsilon$:** a tiny number that prevents division by zero.
+- **The ratio $\hat m_t/\sqrt{\hat v_t}$:** a step of roughly $\eta$ in each coordinate, scaled by how consistent the gradient's sign has been.
+
+In words: move each coordinate by its average gradient divided by its typical gradient size.
+
+Defaults from the paper: $\eta = 10^{-3}$, $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\epsilon = 10^{-8}$.
 
 **Per-step cost versus number of steps.**
 
@@ -344,17 +409,17 @@ $$\hat m_t = \frac{m_t}{1 - \beta_1^t},\qquad \hat v_t = \frac{v_t}{1 - \beta_2^
 | L-BFGS (approximate Newton) | $O(np)$ | between gradient descent and Newton |
 
 > [!note]- Advanced: why momentum helps, and what non-convexity changes
-> - **Heavy ball as a second-order system.** On a quadratic, each eigen-direction with curvature $\lambda$ follows $e_{k+1} = (1 + \beta - \eta\lambda)e_k - \beta e_{k-1}$, with characteristic roots $z^2 - (1 + \beta - \eta\lambda)z + \beta = 0$. When the roots are complex their modulus is $\sqrt\beta$, the same for every direction. Polyak's tuning makes all directions complex with $\sqrt\beta = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$, so steep and flat directions converge at the same rate. That is the source of the $\sqrt\kappa$ speed-up.
-> - **Lower bound.** No method that only combines past gradients can beat a rate of about $(\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ on all smooth strongly convex functions (Nesterov), so accelerated methods are optimal in that class.
-> - **Non-convex functions.** Gradient descent with $\eta < 1/L$ still makes $\min_{j\le k}\lVert\nabla f(x_j)\rVert^2 \le 2L(f(x_0) - f^*)/k$, so it finds approximately flat points, which may be minima or saddles. From a random start, gradient descent almost surely does not converge to a strict saddle, and the noise in SGD helps it leave saddle regions faster.
-> - **Implicit regularisation.** For least squares started at zero, the gradient descent path stays close to the ridge regression path, with early stopping playing the role of the ridge penalty (roughly $\lambda \approx 1/(\eta k)$). Stopping early is a form of shrinkage.
-> - **Proximal and coordinate methods.** For non-smooth objectives such as the lasso, take a gradient step on the smooth part and then apply the "proximal" map of the non-smooth part (soft-thresholding for L1), or update one coordinate at a time. scikit-learn's lasso uses coordinate descent ([[Lasso and Elastic Net]]).
+> - **Heavy ball as a second-order system.** On a quadratic, each eigen-direction with curvature $\lambda$ follows $e_{k+1} = (1 + \beta - \eta\lambda)e_k - \beta e_{k-1}$. Its characteristic roots solve $z^2 - (1 + \beta - \eta\lambda)z + \beta = 0$. When the roots are complex their modulus is $\sqrt\beta$, the same for every direction. Polyak's tuning makes all directions complex with $\sqrt\beta = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$. So steep and flat directions converge at the same rate. That is the source of the $\sqrt\kappa$ speed-up.
+> - **Lower bound.** Take any method that only combines past gradients. It cannot beat a rate of about $(\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ on all smooth strongly convex functions (Nesterov). So accelerated methods are optimal in that class.
+> - **Non-convex functions.** Gradient descent with $\eta < 1/L$ still makes $\min_{j\le k}\lVert\nabla f(x_j)\rVert^2 \le 2L(f(x_0) - f^*)/k$. So it finds approximately flat points, which may be minima or saddles. From a random start, gradient descent almost surely does not converge to a strict saddle. The noise in SGD helps it leave saddle regions faster.
+> - **Implicit regularisation.** For least squares started at zero, the gradient descent path stays close to the ridge regression path. Early stopping plays the role of the ridge penalty (roughly $\lambda \approx 1/(\eta k)$). Stopping early is a form of shrinkage.
+> - **Proximal and coordinate methods.** These are for non-smooth objectives such as the lasso. A proximal method takes a gradient step on the smooth part. Then it applies the "proximal" map of the non-smooth part (soft-thresholding for L1). A coordinate method updates one coordinate at a time. scikit-learn's lasso uses coordinate descent ([[Lasso and Elastic Net]]).
 
 ## Derivation
 
-**Why the negative gradient is the steepest way down, in words.** For a small step of fixed length, the change in $f$ is (gradient)·(step). A dot product is most negative when the two vectors point in opposite directions, so the best direction is minus the gradient.
+**Why the negative gradient is the steepest way down, in words.** For a small step of fixed length, the change in $f$ is (gradient)·(step). A dot product is most negative when the two vectors point in opposite directions. So the best direction is minus the gradient.
 
-**Why the limit is $2/L$, in words.** On a bowl, each eigen-direction behaves like its own one-dimensional problem with curvature $\lambda$, where every step multiplies the error by $1 - \eta\lambda$. All directions must shrink, so $|1 - \eta\lambda| < 1$ for every $\lambda$, which means $\eta < 2/\lambda$ for the largest one. The flattest direction then shrinks by only $1 - \eta\mu \approx 1 - 2/\kappa$ per step: that is the cost of a narrow valley.
+**Why the limit is $2/L$, in words.** On a bowl, each eigen-direction behaves like its own one-dimensional problem with curvature $\lambda$. Every step multiplies the error in that direction by $1 - \eta\lambda$. All directions must shrink, so $|1 - \eta\lambda| < 1$ for every $\lambda$. That means $\eta < 2/\lambda$ for the largest $\lambda$. The flattest direction then shrinks by only $1 - \eta\mu \approx 1 - 2/\kappa$ per step. That is the cost of a narrow valley.
 
 > [!note]- Full derivations (reference)
 > ### 1. Steepest descent direction
@@ -369,14 +434,14 @@ $$\hat m_t = \frac{m_t}{1 - \beta_1^t},\qquad \hat v_t = \frac{v_t}{1 - \beta_2^
 > which is at most $f(x) - \tfrac\eta2\lVert\nabla f\rVert^2$ for $\eta \le 1/L$.
 >
 > ### 4. Mini-batch gradients are unbiased
-> If the batch $B$ is drawn uniformly at random, $\mathbb E\big[\tfrac{1}{|B|}\sum_{i\in B}\nabla\ell_i(x)\big] = \tfrac1n\sum_{i=1}^n\nabla\ell_i(x) = \nabla L(x)$. Sampling with replacement, the variance is $\sigma^2/|B|$, where $\sigma^2$ is the variance of the per-point gradients, so quadrupling the batch halves the noise's standard deviation.
+> If the batch $B$ is drawn uniformly at random, $\mathbb E\big[\tfrac{1}{|B|}\sum_{i\in B}\nabla\ell_i(x)\big] = \tfrac1n\sum_{i=1}^n\nabla\ell_i(x) = \nabla L(x)$. With sampling with replacement, the variance is $\sigma^2/|B|$, where $\sigma^2$ is the variance of the per-point gradients. So a batch four times larger halves the standard deviation of the noise.
 >
 > ### 5. Logistic loss gradient, and Elo
 > For one observation with features $z$, $\hat p = \sigma(\theta^\top z)$ and $\ell = -y\log\hat p - (1 - y)\log(1 - \hat p)$. Using $\sigma'(t) = \sigma(t)(1 - \sigma(t))$: $\nabla_\theta\ell = (\hat p - y)\,z$. For a game between A and B, take $\theta = (r_A, r_B)$ and $z = (1, -1)$, so $\theta^\top z = r_A - r_B$. Then $\partial\ell/\partial r_A = \hat p - y$ and $\partial\ell/\partial r_B = -(\hat p - y)$. One SGD step with rate $\eta$ is the Elo update. In chess Elo, $\hat p = 1/(1 + 10^{-(R_A - R_B)/400})$, i.e. $r = R\ln 10/400$, so $K = 400\,\eta/\ln 10$.
 
 ## Worked Example
 
-**1. Step sizes on $f(x) = x^2$, by hand.** The gradient is $2x$; start at $x_0 = 1$, so each step multiplies $x$ by $1 - 2\eta$.
+**1. Step sizes on $f(x) = x^2$, by hand.** The gradient is $2x$. Start at $x_0 = 1$. Each step multiplies $x$ by $1 - 2\eta$.
 - $\eta = 0.1$ (multiplier 0.8): $1 \to 0.8 \to 0.64 \to 0.512$. Steady and slow.
 - $\eta = 0.5$ (multiplier 0): $1 \to 0$. Done in one step.
 - $\eta = 0.9$ (multiplier $-0.8$): $1 \to -0.8 \to 0.64 \to -0.512$. Overshoots but converges.
@@ -385,17 +450,29 @@ $$\hat m_t = \frac{m_t}{1 - \beta_1^t},\qquad \hat v_t = \frac{v_t}{1 - \beta_2^
 **2. The price of a narrow valley.** $f = \tfrac12(x^2 + 10y^2)$ has curvatures 1 and 10, so $\kappa = 10$.
 - Safe steps need $\eta < 2/10 = 0.2$. The best fixed step, $\eta = 2/(1 + 10) = 0.18$, shrinks the error in both directions by $9/11 = 0.82$ per step.
 - To cut the error 1000-fold: $\ln 1000/\ln(11/9) = 6.91/0.20 \approx 35$ steps.
-- Make the valley ten times narrower ($\kappa = 100$): the factor becomes $99/101 = 0.98$ and you need about $6.91/0.02 \approx 345$ steps.
-- Momentum on the $\kappa = 100$ valley: the rate is about $(\sqrt{100} - 1)/(\sqrt{100} + 1) = 9/11$ again, so roughly 35 steps plus a short transient. Momentum makes a $\kappa = 100$ valley feel like a $\kappa = 10$ one.
+- Make the valley ten times narrower ($\kappa = 100$). The factor becomes $99/101 = 0.98$, and you need about $6.91/0.02 \approx 345$ steps.
+- Use momentum on the $\kappa = 100$ valley. The rate is about $(\sqrt{100} - 1)/(\sqrt{100} + 1) = 9/11$ again. So you need roughly 35 steps plus a short transient. Momentum makes a $\kappa = 100$ valley feel like a $\kappa = 10$ one.
 
 **3. One Elo update as one SGD step.** Ratings on the log-odds scale: $r_A = r_B = 0$, and A wins ($y = 1$).
 - Forecast: $\hat p = \sigma(0) = 0.5$. Gradient of the log-loss with respect to $r_A$: $\hat p - y = -0.5$.
 - With $\eta = 0.2$: $r_A = 0 + 0.2 \times 0.5 = 0.1$ and $r_B = -0.1$. Next time the forecast is $\sigma(0.2) = 0.55$.
 - In chess units with $K = 32$: expected score 0.5, actual 1, so A gains $32 \times 0.5 = 16$ points and B loses 16.
 
+## Common Mistakes
+
+The three most common mistakes come first.
+
+- **Unscaled features.** This is the most common cause of slow or failed convergence in regression-type models.
+- **One learning rate does not fit all problems.** The safe step depends on the curvature, and the curvature depends on the scale of the data. Rescale the data, or re-tune.
+- **Declaring convergence too early.** A tiny change in the loss can mean "converged". It can also mean "moving slowly along a flat valley". Check the gradient norm. Also compare with a second-order solver on a small version of the problem.
+- **Constant-step SGD never settles.** Use a decay schedule, or average the iterates, before reading off coefficients.
+- **Non-convex results depend on the seed.** Report results across several random initialisations, especially with noisy financial targets.
+- **Data leakage through standardisation.** Compute the scaling statistics on the training window only, then apply them to the test window ([[Look-Ahead Bias]]).
+- **Using gradient descent for a constrained portfolio problem.** Projected gradient methods exist. But a QP solver is faster and more accurate, and it handles constraints exactly.
+
 ## Python
 
-Plain gradient descent vs momentum on valleys of increasing narrowness; logistic regression by gradient descent with raw vs standardised features (checked against scikit-learn); and mini-batch SGD.
+The code has three parts. The first compares plain gradient descent and momentum on valleys of increasing narrowness. The second fits a logistic regression by gradient descent with raw and with standardised features, and checks it against scikit-learn. The third is mini-batch SGD.
 
 ```python
 import numpy as np
@@ -472,54 +549,54 @@ SGD slopes after 20,000 mini-batches: [0.8291 0.9983]
 ```
 
 What it shows:
-- Plain gradient descent's step count scales with $\kappa$ (69, 691, 6908: almost exactly tenfold each time, as $\tfrac\kappa2\ln(10^6)$ predicts). Momentum's grows roughly with $\sqrt\kappa$.
-- One raw feature on a scale 50 times larger makes the logistic-regression valley so narrow that gradient descent, even with the largest safe step, hasn't converged after 20,000 steps. After standardising, it converges in 20, to the same answer as scikit-learn.
-- Mini-batch SGD gets close to the full-batch answer while touching only 32 points per step; the small remaining gap is SGD noise.
+- Plain gradient descent's step count scales with $\kappa$. The counts are 69, 691 and 6908. That is almost exactly tenfold each time, as $\tfrac\kappa2\ln(10^6)$ predicts. Momentum's step count grows roughly with $\sqrt\kappa$.
+- One raw feature is on a scale 50 times larger. This makes the logistic-regression valley very narrow. Gradient descent hasn't converged after 20,000 steps, even with the largest safe step. After standardising, it converges in 20 steps, to the same answer as scikit-learn.
+- Mini-batch SGD gets close to the full-batch answer while it uses only 32 points per step. The small remaining gap is SGD noise.
 
 ## Why a Quant Cares
 
-- **Fitting models.** Logistic regression, neural networks and many custom losses (ranking losses, Sharpe-like objectives in end-to-end models) are fitted by gradient methods. Knowing why training stalls or blows up (learning rate, scaling, conditioning) saves days ([[Logistic Regression]], [[Neural Network Fundamentals]], [[Backpropagation]]).
-- **Gradient boosting is gradient descent in function space.** Each new tree is fitted to the negative gradient of the loss, and the learning rate (shrinkage) plays the same role as $\eta$ ([[Gradient Boosting]], [[LightGBM and XGBoost in Practice]]).
-- **Low signal-to-noise.** Return-prediction losses are very flat. Learning rate, early stopping and averaging over seeds matter more than in image or text tasks, and an overfitted network can look converged ([[Low Signal-to-Noise Learning]]).
+- **Fitting models.** Gradient methods fit logistic regression, neural networks and many custom losses (ranking losses, Sharpe-like objectives in end-to-end models). Training stalls or blows up because of the learning rate, the scaling or the conditioning. If you know this, you save days ([[Logistic Regression]], [[Neural Network Fundamentals]], [[Backpropagation]]).
+- **Gradient boosting is gradient descent in function space.** Each new tree is fitted to the negative gradient of the loss. The learning rate (shrinkage) plays the same role as $\eta$ ([[Gradient Boosting]], [[LightGBM and XGBoost in Practice]]).
+- **Low signal-to-noise.** Return-prediction losses are very flat. Learning rate, early stopping and averaging over seeds matter more than in image or text tasks. An overfitted network can look converged ([[Low Signal-to-Noise Learning]]).
 - **Online updating.** Updating a model as new data arrives with a constant step is SGD on a stream. The step size sets how fast the model forgets, like an EWMA half-life ([[Online Learning and Model Updating]]).
-- **Knowing when not to use it.** Portfolio construction with budgets and bounds belongs to a QP solver, and small smooth problems to L-BFGS or Newton. Hand-rolled gradient descent is rarely the right tool there ([[Quadratic Programming]], [[SciPy Optimize in Practice]]).
-- **Prediction markets and sports.** Elo-style rating systems and online calibration of forecast models are SGD with a K-factor as the learning rate ([[Sports Rating Models]]).
+- **Knowing when not to use it.** Portfolio construction with budgets and bounds belongs to a QP solver. Small smooth problems belong to L-BFGS or Newton. Hand-rolled gradient descent is rarely the right tool there ([[Quadratic Programming]], [[SciPy Optimize in Practice]]).
+- **Prediction markets and sports.** Elo-style rating systems and online calibration of forecast models are SGD. The K-factor is the learning rate ([[Sports Rating Models]]).
 
 ## Interview Questions
 
 > [!question]- Write the gradient descent update. Why move against the gradient?
-> $x_{k+1} = x_k - \eta\nabla f(x_k)$. For a small step $d$, the change in $f$ is about $\nabla f^\top d$. Among steps of a given length this is most negative when $d$ points opposite the gradient (Cauchy–Schwarz). So $-\nabla f$ is the direction of steepest local decrease, and $\eta$ controls how far you trust that local, straight-line picture.
+> $x_{k+1} = x_k - \eta\nabla f(x_k)$. For a small step $d$, the change in $f$ is about $\nabla f^\top d$. Among steps of a given length this is most negative when $d$ points opposite the gradient (Cauchy–Schwarz). So $-\nabla f$ is the direction of steepest local decrease. $\eta$ controls how far you trust that local, straight-line picture.
 
 > [!question]- What happens if the learning rate is too small or too large? Find the limit on a quadratic.
-> Too small: very slow progress. Too large: overshooting, oscillation, then divergence. On $f = \tfrac12 x^\top Qx$, the error evolves as $e_{k+1} = (I - \eta Q)e_k$, so each eigen-direction is multiplied by $1 - \eta\lambda_i$ per step. Convergence needs $|1 - \eta\lambda_i| < 1$ for all $i$, i.e. $0 < \eta < 2/\lambda_{\max}$. The best fixed step is $2/(\lambda_{\min} + \lambda_{\max})$. In 1D with curvature $a$, $\eta = 1/a$ lands on the minimum in one step.
+> Too small: very slow progress. Too large: overshooting, oscillation, then divergence. On $f = \tfrac12 x^\top Qx$, the error evolves as $e_{k+1} = (I - \eta Q)e_k$. So each eigen-direction is multiplied by $1 - \eta\lambda_i$ per step. Convergence needs $|1 - \eta\lambda_i| < 1$ for all $i$, i.e. $0 < \eta < 2/\lambda_{\max}$. The best fixed step is $2/(\lambda_{\min} + \lambda_{\max})$. In 1D with curvature $a$, $\eta = 1/a$ lands on the minimum in one step.
 
 > [!question]- Why should you standardise features before training with gradient descent?
-> The loss's curvature in each direction comes from the scale of the features. A feature with values in the thousands next to one in $[-1, 1]$ creates a long, narrow valley: a huge condition number. The safe step size is set by the steep direction, so the flat direction barely moves and the path zigzags. Standardising makes the valley rounder, allowing larger effective steps and far fewer iterations. It also makes penalties like ridge and lasso treat features fairly. Tree models don't need it; gradient-based and distance-based models do.
+> The loss's curvature in each direction comes from the scale of the features. Take a feature with values in the thousands next to one in $[-1, 1]$. This creates a long, narrow valley, which means a huge condition number. The steep direction sets the safe step size. So the flat direction barely moves, and the path zigzags. Standardising makes the valley rounder. That allows larger effective steps and far fewer iterations. It also makes penalties like ridge and lasso treat features fairly. Tree models don't need it. Gradient-based and distance-based models do.
 
 > [!question]- Full-batch gradient descent, SGD or mini-batch? What are the trade-offs?
-> Full batch: an exact gradient, smooth convergence, but each step costs a full pass over the data. Pure SGD (one point per step): very cheap steps but very noisy. Mini-batch: the practical middle, and it vectorises well on hardware. Stochastic methods need a decaying learning rate (or averaging of the iterates) to settle exactly, because with a constant rate the noise keeps them bouncing around the minimum. For non-convex models the noise is partly a feature: it helps escape saddle points and sharp minima. In finance, with modest data sizes, full-batch L-BFGS is often fine for linear and logistic models.
+> - Full batch: an exact gradient and smooth convergence, but each step costs a full pass over the data.
+> - Pure SGD (one point per step): very cheap steps but very noisy.
+> - Mini-batch: the practical middle. It also vectorises well on hardware.
+>
+> Stochastic methods need a decaying learning rate (or averaging of the iterates) to settle exactly. With a constant rate the noise keeps them bouncing around the minimum. For non-convex models the noise is partly useful, because it helps escape saddle points and sharp minima. In finance, with modest data sizes, full-batch L-BFGS is often fine for linear and logistic models.
 
 > [!question]- Explain momentum and Adam intuitively.
-> Momentum keeps a velocity: a decaying sum of past gradients. Where the gradient keeps flipping sign (across a narrow valley) the contributions cancel; where it keeps pointing the same way (along the valley) they add up. That damps the zigzag and speeds up progress, improving the dependence on the condition number from $\kappa$ to about $\sqrt\kappa$. Adam adds per-parameter step sizes: it divides each coordinate's momentum by the root-mean-square of that coordinate's recent gradients, so parameters with consistently large gradients take smaller steps and rarely-updated ones larger steps. It also corrects for initialising its averages at zero. It's robust to tuning and the default for neural networks, though well-tuned SGD with momentum sometimes generalises better.
+> Momentum keeps a velocity, which is a decaying sum of past gradients. Across a narrow valley the gradient keeps flipping sign, so the contributions cancel. Along the valley it keeps pointing the same way, so they add up. That damps the zigzag and speeds up progress. The dependence on the condition number improves from $\kappa$ to about $\sqrt\kappa$. Adam adds per-parameter step sizes. It divides each coordinate's momentum by the root-mean-square of that coordinate's recent gradients. So parameters with consistently large gradients take smaller steps, and rarely-updated ones take larger steps. It also corrects for initialising its averages at zero. It's robust to tuning and is the default for neural networks. But well-tuned SGD with momentum sometimes generalises better.
 
 > [!question]- Gradient descent or Newton's method: when would you use each?
-> Newton uses the curvature (Hessian): $x \leftarrow x - H^{-1}\nabla f$. It is unaffected by the scaling or narrowness of the valley and converges quadratically near the optimum, so a handful of steps suffices. But each step needs the Hessian ($p^2$ entries) and a linear solve ($O(p^3)$). Use Newton or quasi-Newton (L-BFGS) for small-to-medium smooth problems, such as logistic regression with hundreds of features or MLE of a GARCH model. Use first-order methods (GD, SGD, Adam) when $p$ is huge (neural networks) or the data don't fit in memory ([[Newton's Method]]).
+> Newton uses the curvature (Hessian): $x \leftarrow x - H^{-1}\nabla f$. It is unaffected by the scaling or narrowness of the valley. It converges quadratically near the optimum, so a handful of steps is enough. But each step needs the Hessian ($p^2$ entries) and a linear solve ($O(p^3)$). Use Newton or quasi-Newton (L-BFGS) for small-to-medium smooth problems. Examples are logistic regression with hundreds of features and MLE of a GARCH model. Use first-order methods (GD, SGD, Adam) when $p$ is huge (neural networks) or the data don't fit in memory ([[Newton's Method]]).
 
 > [!question]- Your training loss suddenly becomes NaN. What went wrong, and what do you check?
-> Usually the step was too large for the local curvature, so the iterates diverged and overflowed. Other causes: exploding gradients in deep or recurrent networks, $\log(0)$ in the loss (predicted probability exactly 0 or 1), unscaled features with huge values, or NaNs and infinities already in the data (a divide-by-zero in a ratio feature is common in financial data). Checks: lower the learning rate, standardise inputs, clip gradients, compute log-losses on the logit scale (log-sum-exp), and assert there are no NaN or infinite values in the features.
+> Usually the step was too large for the local curvature. So the iterates diverged and overflowed. Other causes:
+> - Exploding gradients in deep or recurrent networks.
+> - $\log(0)$ in the loss (a predicted probability of exactly 0 or 1).
+> - Unscaled features with huge values.
+> - NaNs and infinities already in the data. A divide-by-zero in a ratio feature is common in financial data.
+>
+> Checks: lower the learning rate, standardise the inputs and clip the gradients. Compute log-losses on the logit scale (log-sum-exp). Assert that there are no NaN or infinite values in the features.
 
 > [!question]- Show that the Elo rating update is stochastic gradient descent. What does the K-factor do, and how would you choose it?
-> Model $P(\text{A wins}) = \hat p = \sigma(r_A - r_B)$. The log-loss of a game with outcome $y$ has gradient $\hat p - y$ with respect to $r_A$ and $y - \hat p$ with respect to $r_B$. One SGD step with rate $\eta$ gives $r_A \leftarrow r_A + \eta(y - \hat p)$ and $r_B \leftarrow r_B - \eta(y - \hat p)$: Elo, with $K$ proportional to $\eta$. A large $K$ adapts fast to real changes in strength but chases noise; a small $K$ is stable but slow. Choose $K$ by minimising out-of-sample log-loss (or Brier score) on a walk-forward basis. It's the same trade-off as choosing an EWMA half-life, and it can differ for new versus established players.
-
-## Pitfalls
-
-- **One learning rate does not fit all problems.** The safe step depends on the curvature, which depends on the data's scale. Rescale the data, or re-tune.
-- **Unscaled features.** The most common cause of slow or failed convergence in regression-type models.
-- **Declaring convergence too early.** A tiny change in the loss can mean "converged" or "crawling along a flat valley". Check the gradient norm and compare with a second-order solver on a small version of the problem.
-- **Constant-step SGD never settles.** Use a decay schedule, or average the iterates, before reading off coefficients.
-- **Non-convex results depend on the seed.** Report results across several random initialisations, especially with noisy financial targets.
-- **Data leakage through standardisation.** Compute the scaling statistics on the training window only, then apply them to the test window ([[Look-Ahead Bias]]).
-- **Using gradient descent for a constrained portfolio problem.** Projected gradient methods exist, but a QP solver is faster, more accurate and handles constraints exactly.
+> Model $P(\text{A wins}) = \hat p = \sigma(r_A - r_B)$. The log-loss of a game with outcome $y$ has gradient $\hat p - y$ with respect to $r_A$ and $y - \hat p$ with respect to $r_B$. One SGD step with rate $\eta$ gives $r_A \leftarrow r_A + \eta(y - \hat p)$ and $r_B \leftarrow r_B - \eta(y - \hat p)$. This is Elo, with $K$ proportional to $\eta$. A large $K$ adapts fast to real changes in strength but chases noise. A small $K$ is stable but slow. Choose $K$ by minimising out-of-sample log-loss (or Brier score) on a walk-forward basis. It's the same trade-off as choosing an EWMA half-life. It can differ for new and established players.
 
 ## Flashcards
 #flashcards/optimization
@@ -528,21 +605,21 @@ Gradient descent update::$x_{k+1} = x_k - \eta\nabla f(x_k)$
 
 Largest stable step size for gradient descent on a quadratic::$\eta < 2/L$, where $L$ is the largest eigenvalue (curvature) of the Hessian
 
-Best fixed step and convergence rate on a strongly convex quadratic::$\eta = 2/(L + \mu)$; the error shrinks by $(\kappa - 1)/(\kappa + 1)$ per step, $\kappa = L/\mu$
+Best fixed step and convergence rate on a strongly convex quadratic::$\eta = 2/(L + \mu)$. The error shrinks by $(\kappa - 1)/(\kappa + 1)$ per step, $\kappa = L/\mu$
 
-Why does gradient descent zigzag in a narrow valley?::The steep direction caps the step size, so the flat direction barely moves while the steep one bounces between the walls
+Why does gradient descent zigzag in a narrow valley?::The steep direction caps the step size. So the flat direction barely moves, while the steep one bounces between the walls
 
-Why standardise features before gradient descent?::It lowers the condition number of the loss, making the valley rounder so gradient descent converges much faster
+Why standardise features before gradient descent?::It lowers the condition number of the loss. The valley becomes rounder, so gradient descent converges much faster
 
-What does momentum do?::Accumulates past gradients: zigzags cancel and consistent directions build speed; steps needed scale like $\sqrt\kappa$ instead of $\kappa$
+What does momentum do?::It accumulates past gradients. Zigzags cancel and consistent directions build speed. The steps needed scale like $\sqrt\kappa$ instead of $\kappa$
 
 What does Adam add to momentum?::Per-coordinate step sizes, dividing by a running RMS of recent gradients, plus bias correction for the zero start
 
-Why does SGD need a decaying learning rate?::Mini-batch gradients are noisy; with a constant step the iterates keep bouncing around the minimum (Robbins–Monro: $\sum\eta_k = \infty$, $\sum\eta_k^2 < \infty$)
+Why does SGD need a decaying learning rate?::Mini-batch gradients are noisy. With a constant step the iterates keep bouncing around the minimum (Robbins–Monro: $\sum\eta_k = \infty$, $\sum\eta_k^2 < \infty$)
 
 Gradient of the log-loss of a logistic model with respect to its parameters::$(\hat p - y)\,x$
 
-The Elo update as an optimisation step::One SGD step on the log-loss of a logistic model of the rating gap; the K-factor is the learning rate
+The Elo update as an optimisation step::One SGD step on the log-loss of a logistic model of the rating gap. The K-factor is the learning rate
 
 ## Related
 

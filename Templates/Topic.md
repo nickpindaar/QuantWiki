@@ -36,11 +36,19 @@ aliases: []
 
 ## Intuition
 
+## Simple Example
+
+## Building Blocks
+
+## How It Works
+
 ## Definition and Key Results
 
 ## Derivation
 
 ## Worked Example
+
+## Common Mistakes
 
 ## Python
 ```python
@@ -51,8 +59,6 @@ aliases: []
 ## Interview Questions
 > [!question]- Question
 > Answer
-
-## Pitfalls
 
 ## Flashcards
 #flashcards/<% moc.subject %>

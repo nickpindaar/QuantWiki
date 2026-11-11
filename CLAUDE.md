@@ -11,16 +11,28 @@ This folder is an Obsidian vault the user studies from to prepare for **buy-side
   - The control theory degree was more than 10 years ago and the user wants to review everything again. Treat linear algebra, optimisation, state-space/Kalman filtering and the other math foundations as prior exposure that needs a full refresher, not as current knowledge. Write full notes for every topic; don't skip or shortcut on the basis of the degrees.
   - Day-to-day strength: building and backtesting systematic strategies (QIS), production code.
   - Likely to need the most new work: econometric inference with financial data, alpha research methodology (overfitting, out-of-sample design), cross-sectional/ML prediction, buy-side portfolio construction and risk, equity microstructure and costs.
-- **Teaching style.** This overrides the "rigorous graduate level, derivations step by step" line in `/learn` and the derivation questions in `/quiz`. The user wants the intuition behind formulas, not derivations. Explain every topic as you would to a smart first-year student who has never seen it:
-  - Start with the problem the idea solves. Then give a concrete picture, analogy or small numerical example, and only then the formula.
-  - Explain every symbol and every term of a formula in words ("this term is big when…"). Say why the formula has that shape and what happens at the extremes.
-  - Use plain language and short sentences, and define each piece of jargon the first time it appears.
+- **Teaching style.** This overrides the "rigorous graduate level, derivations step by step" idea and the derivation questions in `/quiz`. The user wants the intuition behind formulas, not derivations. Explain every topic as you would to a smart first-year student who has never seen it.
+  - **Explanation order** (standing preference, set 2026-11-10). Use this order in every note and every chat answer:
+    1. **Intuition first.** Start with the big idea in 2–3 plain sentences. Say what problem it solves and why it matters. Use a real-life analogy.
+    2. **Simple example.** Walk through one small, concrete example with real numbers.
+    3. **The technical version.** Then give the formal definition and the math.
+    4. **Equations.** For every equation, explain each variable in plain words right below it. Then say in one sentence what the equation means.
+    5. **Common mistakes.** List 2–3 ways people misunderstand or misuse the idea.
+  - **Writing style** (standing preference, set 2026-11-10). Write about 80% of the way to ASD-STE100 Simplified Technical English:
+    - Short sentences. Aim for 20 words or fewer, and never more than 25.
+    - One idea per sentence. Split a sentence that joins two ideas with "and", "but", "so", a semicolon or a colon.
+    - Common words. Use the simple word ("use", not "utilise"; "about", not "approximately").
+    - Active voice and present tense where possible.
+    - Define each technical term the first time you use it.
+    - Keep the exact technical terms. Do not replace "heteroskedasticity" with a vague phrase. Use one term for one thing.
+    - Do not drop any facts, numbers or caveats to make the text simpler. Split them into more sentences instead.
+  - Under every equation in the main text, add a short list with one line per symbol. Then add one sentence that starts "In words:". Say why the formula has that shape and what happens at the extremes when that helps. In a folded derivation, define each symbol where it first appears; you do not need a list under every line of algebra.
   - Keep derivations out of the main text. In `## Derivation`, give a short "why it's true" sketch in words, and put the full algebra in a folded callout (`> [!note]- Full derivation`). Interviews do sometimes ask for derivations (OLS, for example), so keep the algebra there for reference.
   - Move heavy formal material (asymptotics, formal assumption lists) into folded "Advanced" callouts rather than leaving it out.
   - In `/quiz`, ask the user to explain the intuition, apply it to a case, and handle "what happens if…". Ask for a derivation only when interviewers commonly do.
   - Control-theory and QIS analogies are welcome, but don't assume the user remembers control theory.
-  - **Always build from the very basics** (standing preference). Never assume a prerequisite is fresh. Every note opens with `## Building Blocks`: the 2–5 simpler ideas the topic rests on, each in a few plain sentences with a tiny numerical example and a link to its own note. The user should be able to follow the note without opening any other note. Apply the same rule in chat answers (`/ask`, gap capture).
-  - **The goal is that the user can explain it themselves.** End `## Intuition` with a `> [!tip] Explain it back` callout: a plain-language explanation of about 30 seconds spoken, building up from the basics, that the user could give an interviewer. In `/quiz`, open with "explain X from the basics as if to someone new", and grade on whether the explanation builds up without gaps or undefined jargon.
+  - **Always build from the very basics** (standing preference). Never assume a prerequisite is fresh. Every note has `## Building Blocks`: the 2–5 simpler ideas the topic rests on, each in a few plain sentences with a tiny numerical example and a link to its own note. It comes after `## Intuition` and `## Simple Example`, which must need no prerequisites, and before the detailed explanation. The user should be able to follow the note without opening any other note. Apply the same rule in chat answers (`/ask`, gap capture).
+  - **The goal is that the user can explain it themselves.** End `## How It Works` with a `> [!tip] Explain it back` callout: a plain-language explanation of about 30 seconds spoken, building up from the basics, that the user could give an interviewer. In `/quiz`, open with "explain X from the basics as if to someone new", and grade on whether the explanation builds up without gaps or undefined jargon.
   - **Show, don't only tell** (standing preference). Use graphs, diagrams and interactive graphs wherever they make an idea clearer. Follow "Visuals" under Topic Notes.
   - **Bold and italic are coloured** (standing preference, set in `.obsidian/snippets/quantwiki.css`): bold renders violet, italic sienna. Use them with purpose:
     - **Bold:** a key term where it's first defined, and the short label that starts a list item ("**Sign:** …").
@@ -151,16 +163,20 @@ A stub has the title, a `> [!todo] Stub …` callout and the tracking sections. 
 ```
 # Title
 > [!summary] TL;DR            2–4 sentences
-## Building Blocks            the simpler ideas it rests on, each in plain words + tiny example + link
-## Intuition                  the heart of the note: the problem, a picture/analogy, why it's true, in plain words;
+## Intuition                  step 1. The big idea in 2–3 plain sentences: the problem it solves and why it matters.
+                              Then a real-life analogy. No formulas and no undefined jargon.
+## Simple Example             step 2. One small, concrete example with real numbers. Arithmetic only.
+## Building Blocks            the simpler ideas the rest of the note uses, each in plain words + tiny example + link
+## How It Works               the idea in depth, in plain words: pictures, widgets, why it's true;
                               ends with a `> [!tip] Explain it back` callout (about 30 seconds, from the basics)
-## Definition and Key Results each formula followed by what it says in words; formal detail in folded callouts
+## Definition and Key Results steps 3–4. The formal version. Under each equation: one line per symbol, then "In words: …".
+                              Formal detail in folded callouts.
 ## Derivation                 "why it's true" in words, then full algebra in a folded callout (omit if none)
-## Worked Example             numbers, by hand
+## Worked Example             further examples by hand that use the formulas
+## Common Mistakes            step 5. How people misunderstand or misuse it. Put the 2–3 most common first.
 ## Python                     runnable, self-contained snippet + what it shows
 ## Why a Quant Cares          where it appears in research, trading, risk
 ## Interview Questions        4–8 folded callouts, easy → hard
-## Pitfalls                   common mistakes and misconceptions
 ## Flashcards                 first line `#flashcards/<subject>`, then 5–10 cards
 ## Related                    wikilinks to existing topic notes
 ## Sources                    wikilinks to 04-Sources notes and references you are sure of
@@ -179,7 +195,7 @@ Interview questions are folded so the user can self-test:
 Flashcards (Spaced Repetition plugin): one line `Question::Answer`, or a multi-line card with a line containing only `?` between question and answer. Leave a blank line between cards.
 
 ### Visuals
-The user wants every new note to use visuals wherever they make the idea clearer. Put them where the idea is explained, mostly in `## Intuition`, not in a separate section. Aim for at least one per note; most notes deserve two or three. Use the right tool for each job. [[OLS Regression]] is the reference example of all three.
+The user wants every new note to use visuals wherever they make the idea clearer. Put them where the idea is explained, mostly in `## How It Works`, not in a separate section. Aim for at least one per note; most notes deserve two or three. Use the right tool for each job. [[OLS Regression]] is the reference example of all three.
 
 | Job | Tool | How |
 |---|---|---|
@@ -213,11 +229,11 @@ The user wants every gap in their knowledge tracked.
 **Trigger:** the user asks a conceptual or technical question in the curriculum's domain (math, statistics, ML, finance, markets, programming, interviews), says they don't know or don't understand something, or gets something wrong outside a quiz.
 **Not a trigger:** questions about the vault or tooling, logistics, and answers given during `/quiz` or `/problem` (those log their own mistakes).
 
-1. Answer the question properly first.
+1. Answer the question properly first, in the explanation order and writing style from the Learner Profile.
 2. Identify the 1–3 topics the question is really about: the underlying concept, not the wording.
 3. For each topic, run `wiki.py find`.
    - **Exists:** `wiki.py gap "<Title>" --question "<the question as asked>" --gist "<one-line answer>"`.
-   - **Missing:** `wiki.py new "<Title>" --subject <slug> --origin gap` (with `--alias` for common abbreviations), then the same `gap` command with `--new`. Then edit the new note: below the stub callout and above `## My Notes`, add `## Intuition` and `## Definition and Key Results` with the substance of your answer. Keep the stub callout so `/learn` knows to finish the note.
+   - **Missing:** `wiki.py new "<Title>" --subject <slug> --origin gap` (with `--alias` for common abbreviations), then the same `gap` command with `--new`. Then edit the new note: below the stub callout and above `## My Notes`, add `## Intuition`, `## Simple Example` and `## Definition and Key Results` with the substance of your answer, in the explanation order and writing style from the Learner Profile. Keep the stub callout so `/learn` knows to finish the note.
    - Topics outside the curriculum but relevant to the job count too; use the closest subject.
 4. End the reply with one line, e.g. `Logged: [[Newey-West Standard Errors]] (asked 2×)` or `Logged: [[Hurst Exponent]] (new note)`.
 

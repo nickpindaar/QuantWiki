@@ -17,11 +17,12 @@ At most 5 topics per session. Tell the user the list and roughly how many questi
 
 ## Run it
 Read each topic note first, including its `## Mistakes` (re-test past mistakes). For each topic ask 3–5 questions, **one at a time**, and wait for the answer:
-- Mix: concept or intuition, a formula or derivation, a numerical or applied case, a coding or data question where it fits, and an interview-style "what happens if…" follow-up.
+- Open each topic with "explain X from the basics as if to someone new". Grade it on whether the explanation builds up without gaps or undefined jargon.
+- Then mix: a small numerical or applied case, what a formula means in words (each symbol, and what happens at the extremes), a coding or data question where it fits, a common mistake to spot, and an interview-style "what happens if…" follow-up. Ask for a derivation only when interviewers commonly do.
 - Start at medium difficulty; go harder after a correct answer, easier after a wrong one.
 - Don't give hints unless asked. Asking for a hint caps that question at partial.
 
-After each answer: say correct, partial or wrong; give the right answer in 2–4 lines with the key insight. For every partial or wrong answer run:
+After each answer: say correct, partial or wrong; give the right answer in 2–4 lines with the key insight. Give the intuition first, then the precise statement. Use short sentences and common words, and explain each symbol of any formula. For every partial or wrong answer run:
 `wiki.py mistake "<Title>" --question "..." --answer "<what the user said, condensed>" --correct "..."`
 
 ## Grade and record

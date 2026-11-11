@@ -23,39 +23,65 @@ aliases: ["Convexity", "Convex Function", "Convex Set", "Concave Function"]
 # Convex Sets and Functions
 
 > [!summary] TL;DR
-> A set is **convex** if the straight line between any two of its points stays inside it: no dents, no holes, no separate islands. A function is **convex** if it is bowl-shaped: the straight line (chord) between any two points on its graph never dips below the graph. The payoff is one fact: for a convex problem, **any local bottom is the global bottom**, so a solver that just walks downhill gets the true answer, quickly and from any starting point. That is why quants work hard to write portfolio construction as a convex problem, and why "is this convex?" is a standard interview question.
+> A set is **convex** if the straight line between any two of its points stays inside it. It has no dents, no holes and no separate islands. A function is **convex** if it is bowl-shaped. The straight line (chord) between any two points on its graph never dips below the graph. The payoff is one fact: for a convex problem, **any local bottom is the global bottom**. So a solver that just walks downhill gets the true answer, quickly and from any starting point. That is why quants work hard to write portfolio construction as a convex problem. It is also why "is this convex?" is a standard interview question.
+
+## Intuition
+
+**The big idea.** A computer finds the best portfolio by walking downhill until the ground is flat. On most landscapes it can stop in a small dip that is not the lowest point, and it cannot know. A **convex** problem has the shape of one single bowl. In a bowl, the first flat spot is always the lowest point.
+
+**Why it matters.** With a convex problem, the answer is the true best answer. It is also the same answer every time, from any starting point. So quants try to write every portfolio problem, loss function and calibration as a convex problem.
+
+**A real-life analogy.** Drop a marble into a salad bowl. It always rolls to the same lowest point, wherever you drop it. Now drop a marble into an egg carton. It stops in the nearest cup. That cup may not be the deepest one, and a different drop point gives a different cup. A convex problem is the salad bowl. A non-convex problem is the egg carton.
+
+## Simple Example
+
+**A bowl-shaped function.** Take $f(x) = x^2$.
+- At $x = 1$ the value is $1$. At $x = 3$ the value is $9$.
+- Go to the point halfway between them, $x = 2$. The value there is $4$.
+- The average of the two end values is $(1 + 9)/2 = 5$.
+- $4$ is below $5$. The curve is below the straight line that joins the two ends.
+
+This holds for every pair of points on $x^2$. That is the test for a convex function: the value at a mix is at most the mix of the values.
+
+**A rule with no dents, and a rule with a dent.** You have two stocks.
+- Portfolio A is 100% in stock 1. Portfolio B is 100% in stock 2.
+- The half-and-half mix is 50% in each.
+
+Take the rule "the weights are not negative and add up to 100%". A obeys it, B obeys it, and the mix obeys it. Every mix of two allowed portfolios is allowed. So this rule is convex.
+
+Now take the rule "hold at most one stock". A obeys it and B obeys it. But the mix holds two stocks, so it breaks the rule. This rule is not convex.
 
 ## Building Blocks
 
-**1. Mixing two points.** Take two portfolios and blend them: a fraction $\theta$ of the first plus $1-\theta$ of the second, with $\theta$ between 0 and 1.
+**1. Mixing two points.** Take two portfolios and blend them. Use a fraction $\theta$ of the first plus $1-\theta$ of the second, with $\theta$ between 0 and 1.
 - Example: $A = (100\%, 0\%)$ in two stocks and $B = (0\%, 100\%)$. With $\theta = 0.25$ the mix is $0.25A + 0.75B = (25\%, 75\%)$.
 - As $\theta$ runs from 0 to 1, the mix slides along the straight segment from $B$ to $A$. Every point on that segment is a **convex combination** of $A$ and $B$.
 
 See [[Vectors and Matrix Operations]].
 
-**2. Slope and curvature.** The first derivative $f'(x)$ is the slope of the graph. The second derivative $f''(x)$ is how fast the slope changes, i.e. which way the graph bends.
+**2. Slope and curvature.** The first derivative $f'(x)$ is the slope of the graph. The second derivative $f''(x)$ is how fast the slope changes. It tells you which way the graph bends.
 - $f(x) = x^2$: slope $2x$, curvature $f''(x) = 2$. The curvature is positive everywhere, so the graph always bends upward.
 - $f(x) = x^3$: curvature $6x$, negative for $x < 0$. There the graph bends downward like a hilltop.
-- With many variables, the slopes form the **gradient** (one slope per variable) and the curvatures form the **Hessian** matrix ([[Matrix Calculus]]).
+- With many variables, the slopes form the **gradient** (one slope per variable). The curvatures form the **Hessian** matrix ([[Matrix Calculus]]).
 
-**3. Positive semidefinite (PSD) matrices: "curvature never negative" for matrices.** A symmetric matrix $A$ is PSD if $w^\top A w \ge 0$ for every vector $w$. Equivalently, all its eigenvalues are $\ge 0$.
-- Example: a covariance matrix $\Sigma$. The number $w^\top\Sigma w$ is the variance of portfolio $w$, and a variance can't be negative. So every genuine covariance matrix is PSD.
+**3. Positive semidefinite (PSD) matrices: "curvature never negative" for matrices.** A symmetric matrix $A$ is PSD if $w^\top A w \ge 0$ for every vector $w$. An equivalent test is that all its **eigenvalues** are $\ge 0$. The eigenvalues are the curvatures of $w^\top Aw$ along its main axes.
+- Example: a covariance matrix $\Sigma$. The number $w^\top\Sigma w$ is the variance of portfolio $w$. A variance can't be negative. So every genuine covariance matrix is PSD.
 - With two assets of vol 20% and 30% and correlation 0.3: $\Sigma = \begin{pmatrix}0.04 & 0.018\\ 0.018 & 0.09\end{pmatrix}$, and $w = (1, -1)$ gives $0.04 + 0.09 - 2(0.018) = 0.094 \ge 0$.
 
 See [[Positive Definite Matrices]] and [[Covariance Matrix Properties]].
 
-**4. Local vs global minimum.** A **local minimum** is the lowest point in its own neighbourhood: the bottom of one dip. The **global minimum** is the lowest point anywhere. A method that only walks downhill (and every practical optimiser works that way, see [[Gradient Descent and Variants]]) stops at the first bottom it reaches, which need not be the global one.
+**4. Local vs global minimum.** A **local minimum** is the lowest point in its own neighbourhood. It is the bottom of one dip. The **global minimum** is the lowest point anywhere. Every practical optimiser only walks downhill (see [[Gradient Descent and Variants]]). Such a method stops at the first bottom it reaches. That bottom need not be the global one.
 - Example: the wiggly curve in the second figure below has bottoms at $x = 0.10$ (height 0.15) and $x = 1.84$ (height 0.94). Start a downhill walk at $x = 2.4$ and you stop at 1.84, the worse one.
 
-## Intuition
+## How It Works
 
 ### The problem
-An optimiser is a hiker in fog. It feels the slope under its feet and steps downhill until the ground is flat. When it stops, it knows it is at *a* bottom, but it has no way to tell whether a deeper valley exists somewhere else. Trying many starting points helps but proves nothing.
+An optimiser is a hiker in fog. It feels the slope under its feet and steps downhill until the ground is flat. When it stops, it knows it is at *a* bottom. But it has no way to tell whether a deeper valley exists somewhere else. Trying many starting points helps but proves nothing.
 
-Convexity removes the doubt. If the landscape is a single bowl and the allowed region has no dents, then the first flat spot you reach is the lowest point there is. That guarantee is why "can I make this convex?" is the first question when you design a portfolio optimiser, a loss function or a calibration procedure.
+Convexity removes the doubt. Suppose the landscape is a single bowl and the allowed region has no dents. Then the first flat spot you reach is the lowest point there is. That guarantee makes "can I make this convex?" the first question in design. It applies to a portfolio optimiser, a loss function or a calibration procedure.
 
 ### Convex sets: no dents
-A set of allowed points is **convex** if, whenever two points are allowed, every mix of them is allowed too. Picture a rubber band stretched between any two points: it never leaves the set.
+A set of allowed points is **convex** if, whenever two points are allowed, every mix of them is allowed too. Picture a rubber band stretched between any two points. It never leaves the set.
 
 Most real portfolio constraints are convex:
 - **Budget:** $\sum_i w_i = 1$, or dollar neutrality $\sum_i w_i = 0$. A flat (linear) surface.
@@ -68,10 +94,10 @@ Some popular constraints are **not** convex:
 - **Cardinality:** "hold at most 50 names". Mixing two 50-name portfolios gives up to 100 names.
 - **Minimum position size:** "either $w_i = 0$ or $|w_i| \ge 0.5\%$". There is a forbidden gap between the allowed pieces.
 - **Round lots** (whole numbers of shares or contracts) and any "either/or" rule.
-- **A volatility target as an equality:** "vol *exactly* 10%" is the shell of an ellipse, and the chord between two points on a shell passes through the inside. "Vol *at most* 10%" is convex.
+- **A volatility target as an equality:** "vol *exactly* 10%" is the shell of an ellipse. The chord between two points on a shell passes through the inside, which is not on the shell. "Vol *at most* 10%" is convex.
 
 ![[Attachments/Convex Sets and Functions/convex-vs-nonconvex-sets.svg]]
-*Left: three convex constraints at once (long-only, budget, risk cap). The allowed region (blue) has no dents, so the orange segment between any two allowed portfolios stays inside. Right: "hold at most one asset" allows only the two axes. Mixing two allowed portfolios gives the black point, which holds both assets and breaks the rule.*
+*Left: three convex constraints at once (long-only, budget, risk cap). The allowed region (blue) has no dents. So the orange segment between any two allowed portfolios stays inside. Right: "hold at most one asset" allows only the two axes. Mixing two allowed portfolios gives the black point, which holds both assets and breaks the rule.*
 
 > [!example]- How this figure was made (run from the vault root)
 > ```python
@@ -122,20 +148,20 @@ Some popular constraints are **not** convex:
 > save(fig, "Convex Sets and Functions", "convex-vs-nonconvex-sets")
 > ```
 
-**Why stacking convex constraints stays convex.** Suppose two portfolios satisfy every constraint. Each constraint on its own keeps every mix of the two inside it, so every mix satisfies all of them at once. In set language: the **intersection** of convex sets is convex. The **union** is not (the right panel is the union of two segments). This is why you can pile on budget, neutrality, position and risk constraints without losing convexity, while a single "either/or" rule breaks it.
+**Why stacking convex constraints stays convex.** Suppose two portfolios satisfy every constraint. Each constraint on its own keeps every mix of the two inside it. So every mix satisfies all of them at once. In set language: the **intersection** of convex sets is convex. The **union** is not (the right panel is the union of two segments). So you can pile on budget, neutrality, position and risk constraints without losing convexity. But a single "either/or" rule breaks it.
 
 ### Convex functions: bowls
-A function is **convex** if the chord between any two points on its graph lies on or above the graph. In words: **the value at a mix is at most the mix of the values.** Portfolio variance is the classic example: the variance of a 50/50 blend is at most the average of the two variances. That gap is diversification.
+A function is **convex** if the chord between any two points on its graph lies on or above the graph. In words: **the value at a mix is at most the mix of the values.** Portfolio variance is the classic example. The variance of a 50/50 blend is at most the average of the two variances. That gap is diversification.
 
 Three equivalent ways to see it, from most to least visual:
 1. **Chords above:** the chord test just described.
 2. **Tangents below:** every tangent line lies on or below the graph. So the straight-line estimate $f(x) + f'(x)(y-x)$ never overestimates $f(y)$.
 3. **Curvature never negative:** $f''(x) \ge 0$ everywhere. With many variables, the Hessian is PSD everywhere.
 
-A function is **concave** if its negative is convex (an upside-down bowl: chords lie below). Maximising a concave function is the same problem as minimising a convex one. Log utility and expected log wealth are concave, for example.
+A function is **concave** if its negative is convex. It is an upside-down bowl, and its chords lie below the graph. Maximising a concave function is the same problem as minimising a convex one. Log utility and expected log wealth are concave, for example.
 
 ![[Attachments/Convex Sets and Functions/chord-test.svg]]
-*Left: a bowl. Every chord sits above the curve and there is one bottom. Right: the same bowl plus a wiggle. Between its two bottoms the curve pokes above the chord (shaded), and the right-hand bottom is a trap for a downhill search.*
+*Left: a bowl. Every chord sits above the curve and there is one bottom. Right: the same bowl plus a wiggle. Between its two bottoms the curve pokes above the chord (shaded). The right-hand bottom is a trap for a downhill search.*
 
 > [!example]- How this figure was made (run from the vault root)
 > ```python
@@ -181,16 +207,16 @@ A function is **concave** if its negative is convex (an upside-down bowl: chords
 > ```
 
 ### Why every local bottom is the global bottom
-Stand at a local bottom $x$ of a convex function and suppose some other point $y$ were lower. Look along the straight line from $x$ to $y$. The chord on that line slopes down towards $y$, because $f(y) < f(x)$. A convex function sits on or below its chord, so it also goes down as soon as you step from $x$ towards $y$. Then $x$ wasn't a local bottom after all. So no lower point can exist.
+Stand at a local bottom $x$ of a convex function. Suppose some other point $y$ were lower. Look along the straight line from $x$ to $y$. The chord on that line slopes down towards $y$, because $f(y) < f(x)$. A convex function sits on or below its chord. So it also goes down as soon as you step from $x$ towards $y$. Then $x$ wasn't a local bottom after all. So no lower point can exist.
 
 The tangent picture gives the same result in one line. At a flat spot the tangent is horizontal, at height $f(x)$. The tangent never overestimates, so every $f(y)$ is at least $f(x)$.
 
 Two more facts follow:
-- **The bottoms form a convex set.** If two points both achieve the minimum, so does everything between them: a flat-bottomed valley, never two separate valleys. In regression this is what happens with perfectly collinear inputs: many coefficient vectors fit equally well.
+- **The bottoms form a convex set.** If two points both achieve the minimum, so does everything between them. You get a flat-bottomed valley, never two separate valleys. In regression this happens with perfectly collinear inputs. Many coefficient vectors then fit equally well.
 - **Strictly convex means a unique answer.** If the bowl has no flat stretch (chords lie strictly above), there is at most one bottom.
 
 ### Try it: when does a downhill walk get stuck?
-The curve is the bowl $\tfrac12(x-0.6)^2$ plus a wiggle $a(1-\cos 3x)$. Drag the wiggle up from zero and watch where the curvature turns negative (shaded). Then move the starting point and see where the downhill walk ends. Hover over the start, the end or the triangle for the numbers.
+The curve is the bowl $\tfrac12(x-0.6)^2$ plus a wiggle $a(1-\cos 3x)$. Drag the wiggle up from zero. Watch where the curvature turns negative (shaded). Then move the starting point and see where the downhill walk ends. Hover over the start, the end or the triangle for the numbers.
 
 ```dataviewjs
 // Try it: add a wiggle to a bowl. Once it stops being convex, a downhill walk can get stuck in a local bottom.
@@ -314,12 +340,12 @@ draw();
 *What to notice: for $a \le 0.11$ the curve is convex and every start reaches the same bottom. Above that, the answer depends on where you start. That dependence is exactly what convexity rules out.*
 
 ### Recognising convex functions without calculus
-You rarely check the definition. You build functions from known convex pieces using rules that preserve convexity.
+You rarely check the definition. You build functions from known convex pieces. You use rules that preserve convexity.
 
 **Basic convex pieces:**
-- Linear functions $a^\top x + b$ (both convex and concave: flat chords).
+- Linear functions $a^\top x + b$. These are both convex and concave, because their chords are flat.
 - $x^2$, $|x|$, $e^x$, $-\log x$ (for $x > 0$), $x\log x$, $|x|^{3/2}$.
-- Any norm, such as $\lVert x\rVert_2$ or $\lVert x\rVert_1 = \sum_i|x_i|$.
+- Any **norm** (a measure of the size of a vector), such as $\lVert x\rVert_2$ or $\lVert x\rVert_1 = \sum_i|x_i|$.
 - Quadratic forms $x^\top Q x$ with $Q$ PSD, such as portfolio variance $w^\top\Sigma w$. Portfolio *volatility* $\sqrt{w^\top\Sigma w}$ is convex too (it is a norm).
 - Log-sum-exp $\log\sum_i e^{x_i}$, a smooth version of the max.
 
@@ -328,11 +354,21 @@ You rarely check the definition. You build functions from known convex pieces us
 - Take the maximum of convex functions.
 - Plug a linear expression into a convex function: $f(Aw + b)$. For example, a squared tracking error $(w - w_{\text{bench}})^\top\Sigma(w - w_{\text{bench}})$.
 
-**What does *not* keep convexity:** products, ratios and differences of convex functions. The Sharpe ratio $\mu^\top w/\sqrt{w^\top\Sigma w}$ is a ratio, so it is not concave in $w$, which is why nobody maximises it directly (see the interview questions).
+**What does *not* keep convexity:** products, ratios and differences of convex functions. The Sharpe ratio $\mu^\top w/\sqrt{w^\top\Sigma w}$ is a ratio, so it is not concave in $w$. That is why nobody maximises it directly (see the interview questions).
 
 A typical alpha-model optimisation is convex piece by piece:
 $$\min_w\; \underbrace{-\mu^\top w}_{\text{linear}} + \underbrace{\tfrac{\gamma}{2}\,w^\top\Sigma w}_{\text{PSD quadratic}} + \underbrace{c\sum_i |w_i - w_i^{\text{old}}|}_{\text{spread costs: a norm}} + \underbrace{k\sum_i |w_i - w_i^{\text{old}}|^{3/2}}_{\text{market impact}}$$
-subject to the convex constraints listed above. Every term is convex, so the whole problem is, and a solver returns the true optimum ([[Transaction-Cost-Aware Optimization]], [[Using cvxpy]]).
+subject to the convex constraints listed above.
+- **$w$:** the new portfolio weights. **$w^{\text{old}}$:** the current weights.
+- **$\mu$:** the vector of expected returns. $-\mu^\top w$ is minus the expected return of the portfolio.
+- **$\Sigma$:** the covariance matrix. $w^\top\Sigma w$ is the variance of the portfolio.
+- **$\gamma$:** risk aversion, the price of variance.
+- **$c$:** the cost per unit traded from the bid-ask spread.
+- **$k$:** the size of the market-impact cost, which grows with the $3/2$ power of the trade.
+
+In words: choose the weights with the best trade-off between expected return, risk and the two trading costs.
+
+Every term is convex, so the whole problem is convex. A solver returns the true optimum ([[Transaction-Cost-Aware Optimization]], [[Using cvxpy]]).
 
 ```mermaid
 flowchart TD
@@ -348,48 +384,72 @@ flowchart TD
 ```
 
 ### Prediction-market corner
-- **Kelly sizing is a concave problem.** Buying YES at price $p$ with your probability $q$, the expected log growth of your bankroll is a concave function of the fraction you stake. So it has a single best stake, $f^* = (q-p)/(1-p)$ when $q > p$, and any local search finds it ([[Kelly Criterion and Bet Sizing]]).
-- **Automated market makers rely on convexity.** The LMSR market maker charges according to the cost function $C(q) = b\log\sum_i e^{q_i/b}$, a scaled log-sum-exp, which is convex. The prices are its slopes. Convexity means each price rises as people buy that outcome, so you can't trade around a loop of purchases and sales at a profit ([[Market Scoring Rules and LMSR]]).
-- **Proper scoring rules** reward honest forecasts because your expected score, as a function of what you report, is concave with its peak at your true belief ([[Proper Scoring Rules and Calibration]]).
+- **Kelly sizing is a concave problem.** You buy YES at price $p$, and your probability is $q$. The expected log growth of your bankroll is a concave function of the fraction you stake. So it has a single best stake, $f^* = (q-p)/(1-p)$ when $q > p$. Any local search finds it ([[Kelly Criterion and Bet Sizing]]).
+- **Automated market makers rely on convexity.** The LMSR market maker charges according to the cost function $C(q) = b\log\sum_i e^{q_i/b}$. Here $q_i$ is the number of shares sold on outcome $i$, and $b$ sets the depth of the market. This is a scaled log-sum-exp, which is convex. The prices are its slopes. Convexity means each price rises as people buy that outcome. So you can't trade around a loop of purchases and sales at a profit ([[Market Scoring Rules and LMSR]]).
+- **Proper scoring rules** reward honest forecasts. Your expected score is a function of what you report. That function is concave, with its peak at your true belief ([[Proper Scoring Rules and Calibration]]).
 
 ### Jensen's inequality: convexity meets averages
 For a convex $f$ and any random $X$,
 $$\mathbb E[f(X)] \ \ge\ f(\mathbb E[X]).$$
-The average of points on a bowl sits above the bowl's height at the average point. For concave $f$ the inequality flips. Three places it bites:
-- **Volatility drag.** $\log$ is concave, so $\mathbb E[\log(1+R)] \le \log(1 + \mathbb E[R])$. A strategy that is $+10\%$ or $-10\%$ with equal odds has zero mean return but loses money when compounded: $1.1 \times 0.9 = 0.99$ ([[Returns, Compounding and Log Returns]]).
+- **$X$:** a random quantity, such as a return.
+- **$\mathbb E[\cdot]$:** the average (expected value).
+- **$\mathbb E[f(X)]$:** apply $f$ to each outcome first, then average.
+- **$f(\mathbb E[X])$:** average first, then apply $f$.
+
+In words: the average of points on a bowl sits above the bowl's height at the average point. For concave $f$ the inequality flips. Here are three places where it matters:
+- **Volatility drag.** $\log$ is concave, so $\mathbb E[\log(1+R)] \le \log(1 + \mathbb E[R])$. Take a strategy that is $+10\%$ or $-10\%$ with equal odds. It has zero mean return but loses money when compounded: $1.1 \times 0.9 = 0.99$ ([[Returns, Compounding and Log Returns]]).
 - **Option convexity.** A call payoff $\max(S-K, 0)$ is convex in $S$, so uncertainty about $S$ raises its expected payoff. That is why options gain value with volatility.
 - **Inverses.** $1/x$ is convex for $x > 0$, so $\mathbb E[1/X] \ge 1/\mathbb E[X]$. For example, the average of P/E ratios is at least the inverse of the average earnings yield.
 
 See [[Probability Inequalities]].
 
 > [!tip] Explain it back (about 30 seconds)
-> "A set is convex if the straight line between any two of its points stays inside, so it has no dents or holes. A budget constraint, long-only limits and a risk cap are convex; 'hold at most 50 names' is not, because mixing two 50-name portfolios gives more names. A function is convex if it's a bowl: the chord between any two points on the graph lies above the graph, or equivalently the curvature is never negative. Portfolio variance is convex because a covariance matrix can't give negative variance. The reason we care: on a convex function over a convex set, any local minimum is the global minimum. If there were a lower point somewhere, the bowl shape means you'd already be going downhill towards it. So a solver that just walks downhill finds the true optimum, fast and from any start. That's why we build portfolio problems out of convex pieces."
+> "A set is convex if the straight line between any two of its points stays inside, so it has no dents or holes. A budget constraint, long-only limits and a risk cap are convex. 'Hold at most 50 names' is not, because mixing two 50-name portfolios gives more names. A function is convex if it's a bowl. The chord between any two points on the graph lies above the graph. Equivalently, the curvature is never negative. Portfolio variance is convex because a covariance matrix can't give negative variance. Here is why we care. On a convex function over a convex set, any local minimum is the global minimum. If there were a lower point somewhere, the bowl shape means you'd already be going downhill towards it. So a solver that just walks downhill finds the true optimum, fast and from any start. That's why we build portfolio problems out of convex pieces."
 
 ## Definition and Key Results
 
 **Convex set.** A set $C$ is convex if
 $$x, y \in C,\ 0 \le \theta \le 1 \quad\Longrightarrow\quad \theta x + (1-\theta)y \in C.$$
+- **$x$, $y$:** any two points of the set $C$.
+- **$\theta$:** the mixing fraction, between 0 and 1.
+- **$\theta x + (1-\theta)y$:** the mix, a point on the straight segment between $x$ and $y$.
+
 In words: every mix of two allowed points is allowed.
 
 **Convex function.** A function $f$ on a convex set is convex if, for all $x, y$ and $0 \le \theta \le 1$,
 $$f\big(\theta x + (1-\theta)y\big) \ \le\ \theta f(x) + (1-\theta) f(y).$$
+- **$x$, $y$:** any two points. **$\theta$:** the mixing fraction.
 - **Left side:** the value of the function at the mix.
-- **Right side:** the same mix of the two values, i.e. the height of the chord.
-- The inequality says the curve is never above its chord.
-- **Strictly convex:** strict $<$ whenever $x \ne y$ and $0 < \theta < 1$. No flat stretches, so at most one minimiser.
+- **Right side:** the same mix of the two values. This is the height of the chord.
+
+In words: the curve is never above its chord.
+
+- **Strictly convex:** strict $<$ whenever $x \ne y$ and $0 < \theta < 1$. There are no flat stretches, so there is at most one minimiser.
 - **Concave:** $-f$ is convex.
 
 **First-order test** (for differentiable $f$):
 $$f(y) \ \ge\ f(x) + \nabla f(x)^\top (y - x) \qquad \text{for all } x, y.$$
-The right side is the tangent-plane prediction made at $x$. Convex means the tangent never overestimates.
+- **$\nabla f(x)$:** the gradient of $f$ at $x$.
+- **$y - x$:** the move from $x$ to $y$.
+- **Right side:** the tangent-plane prediction of $f(y)$, made at $x$.
 
-**Second-order test** (for twice-differentiable $f$): $f$ is convex if and only if its Hessian $\nabla^2 f(x)$ is PSD at every $x$. In one variable: $f''(x) \ge 0$ everywhere. A Hessian that is positive *definite* everywhere guarantees strict convexity, but strict convexity doesn't require it: $x^4$ is strictly convex with $f''(0) = 0$.
+In words: for a convex function, the tangent never overestimates.
 
-**Strong convexity.** $f$ is **$m$-strongly convex** if $\nabla^2 f(x) \succeq mI$: it curves upward at least as much as the parabola $\tfrac m2\lVert x\rVert^2$ everywhere. This is the property that makes gradient methods converge fast ([[Gradient Descent and Variants]]).
+**Second-order test** (for twice-differentiable $f$): $f$ is convex if and only if its Hessian $\nabla^2 f(x)$ is PSD at every $x$. In one variable: $f''(x) \ge 0$ everywhere. A Hessian that is positive *definite* everywhere guarantees strict convexity. But strict convexity doesn't require it. For example, $x^4$ is strictly convex with $f''(0) = 0$.
+
+**Strong convexity.** $f$ is **$m$-strongly convex** if $\nabla^2 f(x) \succeq mI$. Here $I$ is the identity matrix and $m > 0$ is a number. In words: everywhere, $f$ curves upward at least as much as the parabola $\tfrac m2\lVert x\rVert^2$. This is the property that makes gradient methods converge fast ([[Gradient Descent and Variants]]).
 
 **Convex optimisation problem.**
 $$\min_x f_0(x) \quad\text{subject to}\quad f_i(x) \le 0 \ (i = 1,\dots,m),\qquad Ax = b,$$
-with $f_0, \dots, f_m$ convex. Note the asymmetry: inequalities can use any convex function, but **equalities must be linear**.
+with $f_0, \dots, f_m$ convex.
+- **$x$:** the variables you choose.
+- **$f_0$:** the objective.
+- **$f_i(x) \le 0$:** inequality constraint $i$. There are $m$ of them.
+- **$Ax = b$:** the linear equality constraints.
+
+In words: minimise a convex function over a region cut out by convex inequalities and linear equalities.
+
+Note the asymmetry. Inequalities can use any convex function, but **equalities must be linear**.
 
 **Key results.**
 
@@ -403,22 +463,22 @@ with $f_0, \dots, f_m$ convex. Note the asymmetry: inequalities can use any conv
 | Jensen: $\mathbb E[f(X)] \ge f(\mathbb E[X])$ for convex $f$ | The average of the values is at least the value at the average |
 
 > [!note]- Advanced: epigraphs, sublevel sets, quasi-convexity and non-smooth functions
-> - **Epigraph.** $f$ is a convex function iff its epigraph $\{(x, t): f(x) \le t\}$ is a convex set. This links the two definitions, and it is how modelling tools such as cvxpy turn convex functions into constraints.
-> - **Sublevel sets** $\{x : f(x) \le c\}$ of a convex function are convex sets. That is why "convex function $\le$ constant" is an allowed constraint, while "convex function $\ge$ constant" (e.g. variance at least some level) generally is not.
-> - **Quasi-convexity.** A function is quasi-convex if all its sublevel sets are convex. On the region $\mu^\top w > 0$, the Sharpe ratio is quasi-concave: its superlevel sets $\{w : \mu^\top w \ge s\sqrt{w^\top\Sigma w}\}$ are convex (second-order) cones. That is why it can be maximised with convex methods after a change of variables.
-> - **Non-smooth convex functions** such as $|x|$ or $\max_i x_i$ have kinks. In place of a gradient they have **subgradients**: any slope $g$ with $f(y) \ge f(x) + g^\top(y - x)$ for all $y$. At the kink of $|x|$, every $g \in [-1, 1]$ works. The optimality condition becomes "$0$ is a subgradient", which is why the lasso sets coefficients exactly to zero ([[Lasso and Elastic Net]]).
-> - **Composition rule.** $h(g(x))$ is convex if $h$ is convex and non-decreasing and $g$ is convex (e.g. $e^{g(x)}$), or if $h$ is convex and non-increasing and $g$ is concave (e.g. $-\log g(x)$ with $g$ concave and positive).
+> - **Epigraph.** The epigraph of $f$ is the set of points on or above its graph, $\{(x, t): f(x) \le t\}$. $f$ is a convex function if and only if its epigraph is a convex set. This links the two definitions. It is also how modelling tools such as cvxpy turn convex functions into constraints.
+> - **Sublevel sets** $\{x : f(x) \le c\}$ of a convex function are convex sets. That is why "convex function $\le$ constant" is an allowed constraint. "Convex function $\ge$ constant" (e.g. variance at least some level) generally is not.
+> - **Quasi-convexity.** A function is quasi-convex if all its sublevel sets are convex. On the region $\mu^\top w > 0$, the Sharpe ratio is quasi-concave. Its superlevel sets $\{w : \mu^\top w \ge s\sqrt{w^\top\Sigma w}\}$ are convex (second-order) cones. That is why it can be maximised with convex methods after a change of variables.
+> - **Non-smooth convex functions** such as $|x|$ or $\max_i x_i$ have kinks. In place of a gradient they have **subgradients**. A subgradient is any slope $g$ with $f(y) \ge f(x) + g^\top(y - x)$ for all $y$. At the kink of $|x|$, every $g \in [-1, 1]$ works. The optimality condition becomes "$0$ is a subgradient". That is why the lasso sets coefficients exactly to zero ([[Lasso and Elastic Net]]).
+> - **Composition rule.** $h(g(x))$ is convex in two cases. In the first, $h$ is convex and non-decreasing and $g$ is convex (e.g. $e^{g(x)}$). In the second, $h$ is convex and non-increasing and $g$ is concave (e.g. $-\log g(x)$ with $g$ concave and positive).
 > - **Hard problems.** Minimising a convex function over a convex set is "easy" (polynomial time for the standard classes). Maximising a convex function, or minimising a non-convex quadratic over a polytope, is NP-hard in general.
 
 ## Derivation
 
-**Why curvature $\ge 0$ means "chords above", in words.** If the slope never decreases as you move right, the curve can only bend upward. A curve that only bends upward starts at one end of a chord, sags below it, and comes back up to meet the other end. It can never rise above the chord in between, because to do so it would have to bend downward somewhere.
+**Why curvature $\ge 0$ means "chords above", in words.** If the slope never decreases as you move right, the curve can only bend upward. A curve that only bends upward starts at one end of a chord. It sags below the chord and comes back up to meet the other end. It can never rise above the chord in between. To do so, it would have to bend downward somewhere.
 
-**Why convexity of variance is diversification, in words.** Mix two portfolios. The variance of the mix equals the mix of the variances *minus* the term $\theta(1-\theta)\,(x-y)^\top\Sigma(x-y)$. That term is the variance of the long-short "difference portfolio" $x - y$, scaled by how evenly you mix. A variance can't be negative, so the mix is always at most the average. If $\Sigma$ were not PSD, some difference portfolio would have negative "variance" and the inequality would flip.
+**Why convexity of variance is diversification, in words.** Mix two portfolios. The variance of the mix equals the mix of the variances *minus* the term $\theta(1-\theta)\,(x-y)^\top\Sigma(x-y)$. That term is the variance of the long-short "difference portfolio" $x - y$, scaled by how evenly you mix. A variance can't be negative, so the mix is always at most the average. If $\Sigma$ were not PSD, some difference portfolio would have negative "variance". Then the inequality would flip.
 
 > [!note]- Full derivations (reference)
 > ### 1. Local minimum $\Rightarrow$ global minimum
-> Let $x$ be a local minimum of convex $f$ on convex $C$: there is $r > 0$ with $f(x) \le f(z)$ for all $z \in C$ with $\lVert z - x\rVert < r$. Suppose some $y \in C$ had $f(y) < f(x)$. For small $\theta > 0$, the point $z = (1-\theta)x + \theta y$ lies in $C$ (convex set) and within distance $r$ of $x$. By convexity,
+> Let $x$ be a local minimum of convex $f$ on convex $C$. This means there is $r > 0$ with $f(x) \le f(z)$ for all $z \in C$ with $\lVert z - x\rVert < r$. Suppose some $y \in C$ had $f(y) < f(x)$. For small $\theta > 0$, the point $z = (1-\theta)x + \theta y$ lies in $C$ (convex set) and within distance $r$ of $x$. By convexity,
 > $$f(z) \le (1-\theta)f(x) + \theta f(y) < (1-\theta)f(x) + \theta f(x) = f(x),$$
 > which contradicts local minimality. Hence $f(x) \le f(y)$ for all $y \in C$.
 >
@@ -456,15 +516,27 @@ with $f_0, \dots, f_m$ convex. Note the asymmetry: inequalities can use any conv
 
 **2. An impossible "covariance" matrix.** Someone hands you pairwise correlations $\rho_{AB} = 0.9$, $\rho_{BC} = 0.9$, $\rho_{AC} = -0.9$. Use unit vols and the portfolio $w = (1, -1, 1)$:
 $$w^\top R\, w = 3 + 2\big[(1)(-1)(0.9) + (1)(1)(-0.9) + (-1)(1)(0.9)\big] = 3 + 2(-2.7) = -2.4.$$
-A negative variance. The matrix is not PSD, so no real assets have these correlations. If A and C both track B at 0.9, they must track each other at least at $0.81 - \sqrt{(1-0.81)(1-0.81)} = 0.81 - 0.19 = 0.62$. Hand this matrix to a mean-variance optimiser and it will pile into the direction $w$ (scaled up), because the "risk" there is negative.
+A negative variance. The matrix is not PSD, so no real assets have these correlations. If A and C both track B at 0.9, their correlation with each other must be at least $0.81 - \sqrt{(1-0.81)(1-0.81)} = 0.81 - 0.19 = 0.62$. Hand this matrix to a mean-variance optimiser, and it will pile into the direction $w$ (scaled up). The reason is that the "risk" there is negative.
 
 **3. Jensen and volatility drag.** A strategy returns $+10\%$ or $-10\%$ with equal odds. The mean return is $0$. The mean log return is
 $$\tfrac12\big[\log 1.1 + \log 0.9\big] = \tfrac12[0.0953 - 0.1054] = -0.0050.$$
-So the strategy loses about 0.5% per period when compounded, roughly $\sigma^2/2 = 0.01/2$. Jensen with the concave $\log$ predicted the sign.
+So the strategy loses about 0.5% per period when compounded. That is roughly $\sigma^2/2 = 0.01/2$. Jensen with the concave $\log$ predicted the sign.
+
+## Common Mistakes
+
+The three most common mistakes come first.
+
+- **Mixing up the definitions.** A convex *set* has no dents. A convex *function* is a bowl. A function can be convex on one region and not on another. Its domain must itself be a convex set.
+- **Nonlinear equalities break convexity.** "Vol exactly 10%" or "$\sum w_i^2 = 1$" are not convex, even though the same expressions with $\le$ are.
+- **Convex is not the same as unique or solvable.** A convex problem can be infeasible or unbounded (no bottom). It can also have a whole flat valley of optima (collinear regressors). Strict or strong convexity is what gives uniqueness.
+- **Maximising a convex function is hard.** The maximum of a bowl over a region sits at a corner or on the boundary, and there may be many candidates. "Maximise variance" or "maximise tracking error" are not convex problems.
+- **Sums are safe; products, ratios and differences are not.** The Sharpe ratio, the information ratio and "return minus a concave cost" all need care.
+- **$f'' > 0$ is sufficient, not necessary,** for strict convexity ($x^4$). And $f'' \ge 0$ must hold *everywhere* on the domain, not just at the optimum.
+- **Numerical non-PSD.** A matrix that should be PSD can come out with eigenvalues like $-10^{-12}$ from rounding. Strict solvers will reject it. Symmetrise with $(\Sigma + \Sigma^\top)/2$ and add a tiny ridge $\epsilon I$ ([[Floating Point Precision]]).
 
 ## Python
 
-Local search on a convex vs a non-convex function, the chord test on a valid and an impossible covariance matrix, and Jensen's inequality.
+The code has three parts. The first is local search on a convex and a non-convex function. The second is the chord test on a valid and an impossible covariance matrix. The third is Jensen's inequality.
 
 ```python
 import numpy as np
@@ -522,54 +594,51 @@ E[log(1+R)] = 0.0050  <  log(1+E[R]) = 0.0100
 
 What it shows:
 - On the bowl, all 20 starts end at the same point. With the wiggle, the answer depends on the start, and the worst run ends six times higher than the best.
-- A valid covariance matrix never fails the chord test. The impossible one fails about one time in six: exactly when the difference portfolio $w_1 - w_2$ points into a negative-eigenvalue direction.
-- That direction is what an optimiser would exploit: a "portfolio" with negative variance, unbounded as you scale it up.
+- A valid covariance matrix never fails the chord test. The impossible one fails about one time in six. It fails exactly when the difference portfolio $w_1 - w_2$ points into a negative-eigenvalue direction.
+- That direction is what an optimiser would exploit. It is a "portfolio" with negative variance, and the problem is unbounded as you scale it up.
 - Volatility drag: with 10% monthly vol, the compounded growth rate is about half the mean return, close to $\mu - \sigma^2/2 = 0.005$.
 
 ## Why a Quant Cares
 
-- **Portfolio construction is designed to be convex.** Mean-variance with linear constraints, risk caps, neutrality and convex cost terms is a convex problem, so the solver returns the true optimum in milliseconds, and the same inputs always give the same portfolio. Add cardinality or minimum-trade-size rules and the problem becomes mixed-integer: slower, and often solved only approximately ([[Mean-Variance Optimization]], [[Quadratic Programming]]).
-- **Your risk model must be PSD.** Covariance matrices estimated pairwise on stocks with different histories, or adjusted by hand (stress overrides, imposed correlations), can have negative eigenvalues. The optimiser then finds the "negative variance" directions and loads up on them. Shrinkage, eigenvalue clipping and factor-model structure keep $\Sigma$ PSD ([[Covariance Estimation and Shrinkage]], [[Factor Risk Models]]).
+- **Portfolio construction is designed to be convex.** Mean-variance with linear constraints, risk caps, neutrality and convex cost terms is a convex problem. So the solver returns the true optimum in milliseconds. The same inputs always give the same portfolio. Add cardinality or minimum-trade-size rules and the problem becomes mixed-integer. That is slower, and often solved only approximately ([[Mean-Variance Optimization]], [[Quadratic Programming]]).
+- **Your risk model must be PSD.** Some covariance matrices are estimated pairwise on stocks with different histories. Others are adjusted by hand (stress overrides, imposed correlations). Both kinds can have negative eigenvalues. The optimiser then finds the "negative variance" directions and loads up on them. Shrinkage, eigenvalue clipping and factor-model structure keep $\Sigma$ PSD ([[Covariance Estimation and Shrinkage]], [[Factor Risk Models]]).
 - **Choosing the risk measure.** Expected shortfall (CVaR) is convex in the weights and can be optimised as a linear program over scenarios. Value at Risk is not convex, and diversifying can even increase it ([[Value at Risk and Expected Shortfall]]).
 - **Machine learning.** Least squares, ridge, lasso and logistic regression have convex losses, so the fitted model is reproducible. Neural networks are non-convex, so results depend on the random seed and the training recipe ([[Loss Functions]], [[Neural Network Fundamentals]]).
 - **Sparsity via convex relaxation.** "Use at most $k$ signals" is non-convex. Penalising $\sum|\beta_i|$ (the lasso) is the closest convex substitute, and it still produces exact zeros ([[Regularization as Constrained Optimization]]).
-- **Prediction markets.** Kelly sizing is a concave maximisation, LMSR pricing is built on a convex cost function, and proper scoring rules are concave in the reported forecast.
+- **Prediction markets.** Kelly sizing is a concave maximisation. LMSR pricing is built on a convex cost function. Proper scoring rules are concave in the reported forecast.
 
 ## Interview Questions
 
 > [!question]- What is a convex function, and why do optimisers care?
-> A function whose chord between any two points lies on or above its graph: $f(\theta x + (1-\theta)y) \le \theta f(x) + (1-\theta)f(y)$. Equivalently its tangents lie below it, or (if twice differentiable) its Hessian is PSD everywhere. Optimisers care because, over a convex feasible set, every local minimum is global, and a zero gradient certifies optimality. So local, downhill methods are guaranteed to find the best answer, and there are fast, reliable solvers for the standard convex classes (LP, QP, SOCP).
+> It is a function whose chord between any two points lies on or above its graph: $f(\theta x + (1-\theta)y) \le \theta f(x) + (1-\theta)f(y)$. There are two equivalent tests. Its tangents lie below it. Or, if it is twice differentiable, its Hessian is PSD everywhere. Optimisers care because, over a convex feasible set, every local minimum is global. A zero gradient also certifies optimality. So local, downhill methods are guaranteed to find the best answer. There are fast, reliable solvers for the standard convex classes (LP, QP, SOCP).
 
 > [!question]- Which of these portfolio constraints are convex: fully invested; long-only; at most 30 names; vol at most 10%; vol exactly 10%; turnover at most 20%?
-> Fully invested ($\sum w_i = 1$, linear): convex. Long-only ($w_i \ge 0$): convex. At most 30 names: **not** convex, since mixing two different 30-name portfolios can give 60 names. Vol $\le 10\%$ ($w^\top\Sigma w \le 0.01$): convex, a filled ellipsoid. Vol exactly 10%: **not** convex, because it is the surface of the ellipsoid and chords pass through the inside. Turnover $\sum|w_i - w_i^{\text{old}}| \le 0.2$: convex (a norm ball). Rule: inequalities "convex function $\le$ constant" and linear equalities are fine; everything else needs a second look.
+> - Fully invested ($\sum w_i = 1$, linear): convex.
+> - Long-only ($w_i \ge 0$): convex.
+> - At most 30 names: **not** convex. Mixing two different 30-name portfolios can give 60 names.
+> - Vol $\le 10\%$ ($w^\top\Sigma w \le 0.01$): convex. It is a filled ellipsoid.
+> - Vol exactly 10%: **not** convex. It is the surface of the ellipsoid, and chords pass through the inside.
+> - Turnover $\sum|w_i - w_i^{\text{old}}| \le 0.2$: convex (a norm ball).
+>
+> Rule: inequalities "convex function $\le$ constant" and linear equalities are fine. Everything else needs a second look.
 
 > [!question]- Can three assets have pairwise correlations 0.9, 0.9 and −0.9?
-> No. A correlation matrix must be PSD, since every portfolio's variance is non-negative. With $\rho_{12} = \rho_{23} = 0.9$, $\rho_{13} = -0.9$ and $w = (1, -1, 1)$: $w^\top R w = 3 + 2(-0.9 - 0.9 - 0.9) = -2.4 < 0$. More generally, given $\rho_{12}$ and $\rho_{23}$, the third correlation must lie in $\rho_{12}\rho_{23} \pm \sqrt{(1-\rho_{12}^2)(1-\rho_{23}^2)}$, here $[0.62, 1]$. Intuition: if A and C both move closely with B, they can't move against each other.
+> No. A correlation matrix must be PSD, since every portfolio's variance is non-negative. With $\rho_{12} = \rho_{23} = 0.9$, $\rho_{13} = -0.9$ and $w = (1, -1, 1)$: $w^\top R w = 3 + 2(-0.9 - 0.9 - 0.9) = -2.4 < 0$. More generally, take $\rho_{12}$ and $\rho_{23}$ as given. Then the third correlation must lie in $\rho_{12}\rho_{23} \pm \sqrt{(1-\rho_{12}^2)(1-\rho_{23}^2)}$. Here that range is $[0.62, 1]$. Intuition: if A and C both move closely with B, they can't move against each other.
 
 > [!question]- Is $f(x) = x^4$ strictly convex? Does the second-derivative test say so?
-> Yes, it is strictly convex: chords lie strictly above the graph. But $f''(0) = 0$, so the test "$f'' > 0$ everywhere" fails at the origin. That test is sufficient for strict convexity, not necessary. $x^4$ is not *strongly* convex either: near 0 it is flatter than any parabola. Practical consequence: gradient descent slows to a crawl near the bottom, because the gradient $4x^3$ vanishes much faster than the distance to the minimum.
+> Yes, it is strictly convex. Its chords lie strictly above the graph. But $f''(0) = 0$, so the test "$f'' > 0$ everywhere" fails at the origin. That test is sufficient for strict convexity, not necessary. $x^4$ is not *strongly* convex either, because near 0 it is flatter than any parabola. The practical consequence is that gradient descent becomes very slow near the bottom. The gradient $4x^3$ vanishes much faster than the distance to the minimum.
 
 > [!question]- Is the Sharpe ratio a concave function of the weights? How do you maximise it?
-> No. It is a ratio, $\mu^\top w/\sqrt{w^\top\Sigma w}$, and ratios are generally neither convex nor concave. It is also scale-invariant ($w$ and $2w$ have the same Sharpe), so its maximiser is a ray, not a point. On the region $\mu^\top w > 0$ it is quasi-concave, and the standard trick turns it into a convex problem: fix the scale with $\mu^\top w = 1$ and minimise $w^\top\Sigma w$, a convex QP. Then rescale the answer to your budget. Without other constraints the result is the tangency portfolio $w \propto \Sigma^{-1}\mu$ ([[Efficient Frontier and Tangency Portfolio]]).
+> No. It is a ratio, $\mu^\top w/\sqrt{w^\top\Sigma w}$, and ratios are generally neither convex nor concave. It is also scale-invariant: $w$ and $2w$ have the same Sharpe. So its maximiser is a ray, not a point. On the region $\mu^\top w > 0$ it is quasi-concave. The standard trick turns it into a convex problem. Fix the scale with $\mu^\top w = 1$ and minimise $w^\top\Sigma w$, which is a convex QP. Then rescale the answer to your budget. Without other constraints the result is the tangency portfolio $w \propto \Sigma^{-1}\mu$ ([[Efficient Frontier and Tangency Portfolio]]).
 
 > [!question]- What breaks if your covariance matrix is not positive semidefinite?
-> The risk term $w^\top\Sigma w$ is no longer convex, and some portfolios have negative "variance". An unconstrained mean-variance optimiser is then unbounded: it scales up the negative-eigenvalue direction for ever-lower risk. With constraints it piles into that direction until a limit binds, giving large, nonsensical long-short positions. Solvers such as cvxpy may also reject the problem as non-convex. It happens with pairwise estimation on missing data, with hand edits, and with imposed stress correlations. Fixes: shrink towards a structured target, clip negative eigenvalues to a small positive floor (nearest PSD matrix), or use a factor model, which is PSD by construction.
+> The risk term $w^\top\Sigma w$ is no longer convex, and some portfolios have negative "variance". An unconstrained mean-variance optimiser is then unbounded. It scales up the negative-eigenvalue direction for ever-lower risk. With constraints it piles into that direction until a limit binds. This gives large, nonsensical long-short positions. Solvers such as cvxpy may also reject the problem as non-convex. It happens with pairwise estimation on missing data, with hand edits, and with imposed stress correlations. There are three fixes. Shrink towards a structured target. Clip negative eigenvalues to a small positive floor (nearest PSD matrix). Or use a factor model, which is PSD by construction.
 
 > [!question]- A strategy's average monthly return is exactly zero. Does the investor break even over time?
-> No, not if returns vary. Wealth compounds, so long-run growth is governed by $\mathbb E[\log(1+R)]$, and $\log$ is concave. By Jensen, $\mathbb E[\log(1+R)] < \log(1 + \mathbb E[R]) = 0$. Approximately, growth $\approx \mu - \sigma^2/2$. With $\pm10\%$ months, two periods give $1.1 \times 0.9 = 0.99$. This is volatility drag, and it is why Kelly sizing maximises expected *log* wealth rather than expected wealth.
+> No, not if returns vary. Wealth compounds, so long-run growth is governed by $\mathbb E[\log(1+R)]$. And $\log$ is concave. By Jensen, $\mathbb E[\log(1+R)] < \log(1 + \mathbb E[R]) = 0$. Approximately, growth $\approx \mu - \sigma^2/2$. With $\pm10\%$ months, two periods give $1.1 \times 0.9 = 0.99$. This is volatility drag. It is why Kelly sizing maximises expected *log* wealth rather than expected wealth.
 
 > [!question]- Why do risk managers prefer expected shortfall to VaR when optimising portfolios?
-> VaR (a quantile of the loss) is not convex in the weights, so it can reward concentration and has local optima. Classic example: two independent bonds, each losing 100 with probability 4%. Each alone has a 95% VaR of 0. A 50/50 mix loses at least 50 with probability $1 - 0.96^2 = 7.84\% > 5\%$, so its 95% VaR is 50: diversification "increased" risk. Expected shortfall (the average loss beyond the quantile) is convex. Rockafellar and Uryasev showed it can be written as $\min_t \{t + \mathbb E[(L - t)^+]/(1-\alpha)\}$, which with scenarios becomes a linear program jointly in $(w, t)$. So ES can be minimised exactly and quickly.
-
-## Pitfalls
-
-- **Mixing up the definitions.** A convex *set* has no dents. A convex *function* is a bowl. A function can be convex on one region and not another, and its domain must itself be a convex set.
-- **Nonlinear equalities break convexity.** "Vol exactly 10%" or "$\sum w_i^2 = 1$" are not convex, even though the same expressions with $\le$ are.
-- **Maximising a convex function is hard.** The maximum of a bowl over a region sits at a corner or on the boundary, and there may be many candidates. "Maximise variance" or "maximise tracking error" are not convex problems.
-- **Sums are safe; products, ratios and differences are not.** The Sharpe ratio, the information ratio and "return minus a concave cost" all need care.
-- **$f'' > 0$ is sufficient, not necessary,** for strict convexity ($x^4$). And $f'' \ge 0$ must hold *everywhere* on the domain, not just at the optimum.
-- **Convex is not the same as unique or solvable.** A convex problem can be infeasible, unbounded (no bottom), or have a whole flat valley of optima (collinear regressors). Strict or strong convexity is what buys uniqueness.
-- **Numerical non-PSD.** A matrix that should be PSD can come out with eigenvalues like $-10^{-12}$ from rounding, and strict solvers will reject it. Symmetrise with $(\Sigma + \Sigma^\top)/2$ and add a tiny ridge $\epsilon I$ ([[Floating Point Precision]]).
+> VaR (a quantile of the loss) is not convex in the weights. So it can reward concentration, and it has local optima. Classic example: two independent bonds, each losing 100 with probability 4%. Each alone has a 95% VaR of 0. A 50/50 mix loses at least 50 with probability $1 - 0.96^2 = 7.84\% > 5\%$. So its 95% VaR is 50, and diversification "increased" the risk. Expected shortfall (the average loss beyond the quantile) is convex. Rockafellar and Uryasev showed it can be written as $\min_t \{t + \mathbb E[(L - t)^+]/(1-\alpha)\}$. Here $L$ is the loss and $\alpha$ is the confidence level. With scenarios this becomes a linear program jointly in $(w, t)$. So ES can be minimised exactly and quickly.
 
 ## Flashcards
 #flashcards/optimization
@@ -578,7 +647,7 @@ Definition of a convex set::Any mix $\theta x + (1-\theta)y$, $0\le\theta\le1$, 
 
 Definition of a convex function::$f(\theta x + (1-\theta)y) \le \theta f(x) + (1-\theta) f(y)$: the chord lies on or above the graph
 
-Why do optimisers love convex problems?::Every local minimum is a global minimum, so downhill search can't get stuck and a zero gradient certifies the optimum
+Why do optimisers love convex problems?::Every local minimum is a global minimum. So downhill search can't get stuck, and a zero gradient certifies the optimum
 
 Second-order test for convexity::Hessian positive semidefinite everywhere ($f'' \ge 0$ in one variable)
 
@@ -590,9 +659,9 @@ Which kinds of constraints keep a problem convex?::Convex function $\le$ constan
 
 Is "hold at most 50 names" a convex constraint?::No: mixing two 50-name portfolios can hold up to 100 names. Its convex relaxation is an L1 (lasso-style) penalty
 
-Jensen's inequality::For convex $f$, $\mathbb E[f(X)] \ge f(\mathbb E[X])$; reversed for concave $f$ (e.g. volatility drag with log)
+Jensen's inequality::For convex $f$, $\mathbb E[f(X)] \ge f(\mathbb E[X])$. It is reversed for concave $f$ (e.g. volatility drag with log)
 
-Is the Sharpe ratio concave in the weights?::No (it's a ratio and scale-invariant); maximise it by minimising $w^\top\Sigma w$ subject to $\mu^\top w = 1$, a convex QP
+Is the Sharpe ratio concave in the weights?::No (it's a ratio and scale-invariant). Maximise it by minimising $w^\top\Sigma w$ subject to $\mu^\top w = 1$, a convex QP
 
 ## Related
 

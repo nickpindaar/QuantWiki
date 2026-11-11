@@ -13,7 +13,11 @@ Requested topic: $ARGUMENTS
 2. **Read context:** the note, its subject MOC (to see neighbouring topics), and any notes in `prerequisites`. If an essential prerequisite is still `not-started`, say so in one line and offer to do it first, but don't block.
 3. **Write the note** following "Body structure" in CLAUDE.md:
    - Put the content sections between the H1 title and `## My Notes`. Keep anything already there (for example from gap capture or `## Captured Material`), merging it in and improving it. Never touch the tracking sections.
-   - Level: rigorous graduate level, aimed at what interviewers at systematic funds probe. Derivations step by step, with every non-obvious step justified.
+   - Order: follow the explanation order in CLAUDE.md. `## Intuition` (the big idea in 2–3 plain sentences, the problem, why it matters, a real-life analogy), then `## Simple Example` (one small example with real numbers, arithmetic only), then `## Building Blocks` and `## How It Works`, then the technical version in `## Definition and Key Results`, then `## Common Mistakes` (the 2–3 most common first).
+   - Equations: under every equation in the main text, add one line per symbol in plain words. Then add one sentence starting "In words:" that says what the equation means.
+   - Style: about 80% of the way to ASD-STE100 Simplified Technical English (see "Writing style" in CLAUDE.md). Short sentences, 25 words at most. One idea per sentence. Common words. Define each technical term at first use. Keep the exact technical terms. Do not drop facts, numbers or caveats.
+   - Level: complete and correct, aimed at what interviewers at systematic funds probe, but explained for someone who has never seen the topic. Put the full algebra in a folded callout in `## Derivation`, with every non-obvious step justified.
+   - Before you finish, read the note again for style. Split every sentence that is longer than 25 words or holds two ideas.
    - Python: self-contained (numpy, pandas, scipy, statsmodels, scikit-learn only), synthetic data with a fixed seed, and it prints or asserts something that demonstrates the idea. Run it with `python3 - <<'EOF'` (a heredoc, so no file is written) and fix it until it works. State the expected output in the note.
    - Interview Questions: 4–8 folded callouts from easy to hard, including at least one "what breaks if…" question.
    - Flashcards: 5–10 atomic cards under `#flashcards/<subject>`.
