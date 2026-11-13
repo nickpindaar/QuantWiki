@@ -22,7 +22,10 @@ aliases: ["ADF Test", "Stationarity"]
 ---
 # Stationarity and Unit Roots
 
-> [!todo] Stub — not written yet. Run `/learn Stationarity and Unit Roots` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Stationarity and Unit Roots
+> ```
 
 ## My Notes
 

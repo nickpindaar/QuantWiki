@@ -20,7 +20,10 @@ aliases: ["Event Contract Regulation"]
 ---
 # Prediction Market Regulation
 
-> [!todo] Stub — not written yet. Run `/learn Prediction Market Regulation` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Prediction Market Regulation
+> ```
 
 ## My Notes
 

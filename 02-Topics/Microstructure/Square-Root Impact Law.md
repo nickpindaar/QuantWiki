@@ -22,7 +22,10 @@ aliases: ["Square-Root Law"]
 ---
 # Square-Root Impact Law
 
-> [!todo] Stub — not written yet. Run `/learn Square-Root Impact Law` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Square-Root Impact Law
+> ```
 
 ## My Notes
 

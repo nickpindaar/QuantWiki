@@ -20,7 +20,10 @@ aliases: ["Neural Networks", "MLP"]
 ---
 # Neural Network Fundamentals
 
-> [!todo] Stub — not written yet. Run `/learn Neural Network Fundamentals` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Neural Network Fundamentals
+> ```
 
 ## My Notes
 

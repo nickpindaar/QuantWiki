@@ -20,7 +20,10 @@ aliases: ["TCA", "Implementation Shortfall"]
 ---
 # Transaction Cost Analysis
 
-> [!todo] Stub — not written yet. Run `/learn Transaction Cost Analysis` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Transaction Cost Analysis
+> ```
 
 ## My Notes
 

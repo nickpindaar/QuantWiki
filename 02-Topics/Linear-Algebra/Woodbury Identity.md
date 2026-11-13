@@ -20,7 +20,10 @@ aliases: ["Matrix Inversion Lemma"]
 ---
 # Woodbury Identity
 
-> [!todo] Stub — not written yet. Run `/learn Woodbury Identity` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Woodbury Identity
+> ```
 
 ## My Notes
 

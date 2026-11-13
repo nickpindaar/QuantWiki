@@ -22,7 +22,10 @@ aliases: ["Data Snooping", "Backtest Overfitting", "p-hacking"]
 ---
 # Data Snooping and Backtest Overfitting
 
-> [!todo] Stub — not written yet. Run `/learn Data Snooping and Backtest Overfitting` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Data Snooping and Backtest Overfitting
+> ```
 
 ## My Notes
 

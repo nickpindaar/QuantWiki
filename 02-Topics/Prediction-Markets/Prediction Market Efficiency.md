@@ -22,7 +22,10 @@ aliases: ["Information Aggregation", "Prediction Market Manipulation"]
 ---
 # Prediction Market Efficiency
 
-> [!todo] Stub — not written yet. Run `/learn Prediction Market Efficiency` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Prediction Market Efficiency
+> ```
 
 ## My Notes
 

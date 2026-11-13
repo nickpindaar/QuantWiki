@@ -22,7 +22,10 @@ aliases: ["Prices as Probabilities", "Manski Critique"]
 ---
 # Interpreting Prediction Market Prices
 
-> [!todo] Stub — not written yet. Run `/learn Interpreting Prediction Market Prices` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Interpreting Prediction Market Prices
+> ```
 
 ## My Notes
 

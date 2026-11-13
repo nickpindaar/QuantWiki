@@ -22,7 +22,10 @@ aliases: ["HAC Standard Errors", "Newey-West"]
 ---
 # Newey-West Standard Errors
 
-> [!todo] Stub — not written yet. Run `/learn Newey-West Standard Errors` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Newey-West Standard Errors
+> ```
 
 ## My Notes
 

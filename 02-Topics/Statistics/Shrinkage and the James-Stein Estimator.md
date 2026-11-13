@@ -20,7 +20,10 @@ aliases: ["James-Stein"]
 ---
 # Shrinkage and the James-Stein Estimator
 
-> [!todo] Stub — not written yet. Run `/learn Shrinkage and the James-Stein Estimator` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Shrinkage and the James-Stein Estimator
+> ```
 
 ## My Notes
 

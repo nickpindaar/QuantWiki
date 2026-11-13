@@ -20,7 +20,10 @@ aliases: []
 ---
 # Clustered Standard Errors
 
-> [!todo] Stub — not written yet. Run `/learn Clustered Standard Errors` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Clustered Standard Errors
+> ```
 
 ## My Notes
 

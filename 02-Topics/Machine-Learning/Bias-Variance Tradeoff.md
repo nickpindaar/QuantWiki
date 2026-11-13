@@ -22,7 +22,10 @@ aliases: []
 ---
 # Bias-Variance Tradeoff
 
-> [!todo] Stub — not written yet. Run `/learn Bias-Variance Tradeoff` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Bias-Variance Tradeoff
+> ```
 
 ## My Notes
 

@@ -22,7 +22,10 @@ aliases: ["Kelly Criterion", "Kelly"]
 ---
 # Kelly Criterion and Bet Sizing
 
-> [!todo] Stub — not written yet. Run `/learn Kelly Criterion and Bet Sizing` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Kelly Criterion and Bet Sizing
+> ```
 
 ## My Notes
 

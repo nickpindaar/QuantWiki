@@ -20,7 +20,10 @@ aliases: ["Sentiment Analysis", "NLP Signals"]
 ---
 # News and Sentiment Signals
 
-> [!todo] Stub — not written yet. Run `/learn News and Sentiment Signals` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn News and Sentiment Signals
+> ```
 
 ## My Notes
 

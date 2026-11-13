@@ -22,7 +22,10 @@ aliases: ["p-value", "t-test"]
 ---
 # Hypothesis Testing and p-values
 
-> [!todo] Stub — not written yet. Run `/learn Hypothesis Testing and p-values` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Hypothesis Testing and p-values
+> ```
 
 ## My Notes
 

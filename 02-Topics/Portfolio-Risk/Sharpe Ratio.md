@@ -22,7 +22,10 @@ aliases: ["Sharpe"]
 ---
 # Sharpe Ratio
 
-> [!todo] Stub — not written yet. Run `/learn Sharpe Ratio` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Sharpe Ratio
+> ```
 
 ## My Notes
 

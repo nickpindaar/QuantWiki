@@ -20,7 +20,10 @@ aliases: ["scipy.optimize"]
 ---
 # SciPy Optimize in Practice
 
-> [!todo] Stub — not written yet. Run `/learn SciPy Optimize in Practice` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn SciPy Optimize in Practice
+> ```
 
 ## My Notes
 

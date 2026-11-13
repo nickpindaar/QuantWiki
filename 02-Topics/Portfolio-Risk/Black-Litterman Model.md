@@ -20,7 +20,10 @@ aliases: ["Black-Litterman"]
 ---
 # Black-Litterman Model
 
-> [!todo] Stub — not written yet. Run `/learn Black-Litterman Model` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Black-Litterman Model
+> ```
 
 ## My Notes
 

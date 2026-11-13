@@ -20,7 +20,10 @@ aliases: ["Factor Zoo", "Replication Crisis"]
 ---
 # Factor Zoo and Anomaly Replication
 
-> [!todo] Stub — not written yet. Run `/learn Factor Zoo and Anomaly Replication` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Factor Zoo and Anomaly Replication
+> ```
 
 ## My Notes
 

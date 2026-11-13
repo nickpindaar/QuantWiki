@@ -20,7 +20,10 @@ aliases: ["Backtester", "Vectorized Backtest"]
 ---
 # Backtest Engine Design
 
-> [!todo] Stub — not written yet. Run `/learn Backtest Engine Design` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Backtest Engine Design
+> ```
 
 ## My Notes
 

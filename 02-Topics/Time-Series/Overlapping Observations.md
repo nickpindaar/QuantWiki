@@ -20,7 +20,10 @@ aliases: ["Overlapping Returns"]
 ---
 # Overlapping Observations
 
-> [!todo] Stub — not written yet. Run `/learn Overlapping Observations` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Overlapping Observations
+> ```
 
 ## My Notes
 

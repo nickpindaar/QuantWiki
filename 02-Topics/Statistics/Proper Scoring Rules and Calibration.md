@@ -22,7 +22,10 @@ aliases: ["Brier Score", "Log Score", "Probability Calibration"]
 ---
 # Proper Scoring Rules and Calibration
 
-> [!todo] Stub — not written yet. Run `/learn Proper Scoring Rules and Calibration` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Proper Scoring Rules and Calibration
+> ```
 
 ## My Notes
 

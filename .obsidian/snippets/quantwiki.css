@@ -441,12 +441,44 @@ body.theme-dark {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.qw-home .qw-focus code {
-  padding: 0.12em 0.5em;
-  border-radius: 6px;
+/* A command box with a copy button (one tap copies the command) */
+.qw-home .qw-cmd {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  vertical-align: middle;
+  line-height: 1.5;
+  border-radius: 8px;
   background: var(--qw-accent-soft);
+  overflow: hidden;
+}
+.qw-home .qw-cmd code {
+  padding: 0.3em 0.6em;
+  background: transparent;
   color: var(--text-accent);
   font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.qw-home .qw-cmd .qw-copy {
+  flex: none;
+  align-self: stretch;
+  height: auto;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-left: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8em;
+  font-weight: 600;
+  cursor: pointer;
+}
+.qw-home .qw-cmd .qw-copy:hover,
+.qw-home .qw-cmd .qw-copy:active {
+  background: var(--qw-accent);
+  color: var(--text-on-accent);
 }
 
 /* Quick links */

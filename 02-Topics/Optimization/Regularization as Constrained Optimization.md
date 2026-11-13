@@ -20,7 +20,10 @@ aliases: []
 ---
 # Regularization as Constrained Optimization
 
-> [!todo] Stub — not written yet. Run `/learn Regularization as Constrained Optimization` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Regularization as Constrained Optimization
+> ```
 
 ## My Notes
 

@@ -20,7 +20,10 @@ aliases: ["Numba", "Profiling"]
 ---
 # Code Profiling and Performance
 
-> [!todo] Stub — not written yet. Run `/learn Code Profiling and Performance` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Code Profiling and Performance
+> ```
 
 ## My Notes
 

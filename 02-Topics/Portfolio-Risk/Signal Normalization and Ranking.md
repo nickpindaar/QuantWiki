@@ -22,7 +22,10 @@ aliases: ["Cross-Sectional Z-Score", "Signal Standardization"]
 ---
 # Signal Normalization and Ranking
 
-> [!todo] Stub — not written yet. Run `/learn Signal Normalization and Ranking` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Signal Normalization and Ranking
+> ```
 
 ## My Notes
 

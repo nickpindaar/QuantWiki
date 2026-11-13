@@ -20,7 +20,10 @@ aliases: []
 ---
 # Law of Total Probability
 
-> [!todo] Stub — not written yet. Run `/learn Law of Total Probability` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Law of Total Probability
+> ```
 
 ## My Notes
 

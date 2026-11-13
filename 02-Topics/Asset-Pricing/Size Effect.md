@@ -20,7 +20,10 @@ aliases: ["SMB", "Size Factor"]
 ---
 # Size Effect
 
-> [!todo] Stub — not written yet. Run `/learn Size Effect` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Size Effect
+> ```
 
 ## My Notes
 

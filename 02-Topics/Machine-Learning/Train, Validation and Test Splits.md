@@ -20,7 +20,10 @@ aliases: []
 ---
 # Train, Validation and Test Splits
 
-> [!todo] Stub — not written yet. Run `/learn Train, Validation and Test Splits` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Train, Validation and Test Splits
+> ```
 
 ## My Notes
 

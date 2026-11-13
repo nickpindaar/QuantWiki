@@ -22,7 +22,10 @@ aliases: ["Panel Data in Pandas"]
 ---
 # Cross-Sectional Operations in Pandas
 
-> [!todo] Stub — not written yet. Run `/learn Cross-Sectional Operations in Pandas` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Cross-Sectional Operations in Pandas
+> ```
 
 ## My Notes
 

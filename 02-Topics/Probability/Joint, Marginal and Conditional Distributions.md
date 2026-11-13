@@ -20,7 +20,10 @@ aliases: []
 ---
 # Joint, Marginal and Conditional Distributions
 
-> [!todo] Stub — not written yet. Run `/learn Joint, Marginal and Conditional Distributions` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Joint, Marginal and Conditional Distributions
+> ```
 
 ## My Notes
 

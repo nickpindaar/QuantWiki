@@ -20,7 +20,10 @@ aliases: []
 ---
 # Spurious Regression
 
-> [!todo] Stub — not written yet. Run `/learn Spurious Regression` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Spurious Regression
+> ```
 
 ## My Notes
 

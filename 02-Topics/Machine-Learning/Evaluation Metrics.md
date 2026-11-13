@@ -20,7 +20,10 @@ aliases: ["AUC", "Precision and Recall"]
 ---
 # Evaluation Metrics
 
-> [!todo] Stub — not written yet. Run `/learn Evaluation Metrics` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Evaluation Metrics
+> ```
 
 ## My Notes
 

@@ -22,7 +22,10 @@ aliases: ["GARCH"]
 ---
 # GARCH Models
 
-> [!todo] Stub — not written yet. Run `/learn GARCH Models` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn GARCH Models
+> ```
 
 ## My Notes
 

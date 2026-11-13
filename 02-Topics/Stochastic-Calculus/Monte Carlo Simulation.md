@@ -20,7 +20,10 @@ aliases: ["Monte Carlo"]
 ---
 # Monte Carlo Simulation
 
-> [!todo] Stub — not written yet. Run `/learn Monte Carlo Simulation` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Monte Carlo Simulation
+> ```
 
 ## My Notes
 

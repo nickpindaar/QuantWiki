@@ -20,7 +20,10 @@ aliases: ["EMH", "Market Efficiency"]
 ---
 # Efficient Market Hypothesis
 
-> [!todo] Stub — not written yet. Run `/learn Efficient Market Hypothesis` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Efficient Market Hypothesis
+> ```
 
 ## My Notes
 

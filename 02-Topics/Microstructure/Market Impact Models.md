@@ -20,7 +20,10 @@ aliases: ["Market Impact", "Price Impact"]
 ---
 # Market Impact Models
 
-> [!todo] Stub — not written yet. Run `/learn Market Impact Models` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Market Impact Models
+> ```
 
 ## My Notes
 

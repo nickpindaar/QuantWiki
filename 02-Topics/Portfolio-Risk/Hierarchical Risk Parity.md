@@ -20,7 +20,10 @@ aliases: ["HRP"]
 ---
 # Hierarchical Risk Parity
 
-> [!todo] Stub — not written yet. Run `/learn Hierarchical Risk Parity` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Hierarchical Risk Parity
+> ```
 
 ## My Notes
 

@@ -20,7 +20,10 @@ aliases: ["GMM", "Generalized Method of Moments"]
 ---
 # Method of Moments and GMM
 
-> [!todo] Stub — not written yet. Run `/learn Method of Moments and GMM` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Method of Moments and GMM
+> ```
 
 ## My Notes
 

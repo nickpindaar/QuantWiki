@@ -20,7 +20,10 @@ aliases: ["WLS", "GLS"]
 ---
 # Weighted and Generalized Least Squares
 
-> [!todo] Stub — not written yet. Run `/learn Weighted and Generalized Least Squares` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Weighted and Generalized Least Squares
+> ```
 
 ## My Notes
 

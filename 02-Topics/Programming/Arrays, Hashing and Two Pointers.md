@@ -22,7 +22,10 @@ aliases: ["Two Pointers", "Sliding Window", "Hash Map"]
 ---
 # Arrays, Hashing and Two Pointers
 
-> [!todo] Stub — not written yet. Run `/learn Arrays, Hashing and Two Pointers` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Arrays, Hashing and Two Pointers
+> ```
 
 ## My Notes
 

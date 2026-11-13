@@ -20,7 +20,10 @@ aliases: ["Maximum Drawdown", "Max Drawdown"]
 ---
 # Drawdown
 
-> [!todo] Stub — not written yet. Run `/learn Drawdown` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Drawdown
+> ```
 
 ## My Notes
 

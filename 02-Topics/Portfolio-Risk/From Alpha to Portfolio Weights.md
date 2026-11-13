@@ -20,7 +20,10 @@ aliases: ["Signal to Weights"]
 ---
 # From Alpha to Portfolio Weights
 
-> [!todo] Stub — not written yet. Run `/learn From Alpha to Portfolio Weights` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn From Alpha to Portfolio Weights
+> ```
 
 ## My Notes
 

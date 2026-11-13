@@ -20,7 +20,10 @@ aliases: ["Online Learning"]
 ---
 # Online Learning and Model Updating
 
-> [!todo] Stub — not written yet. Run `/learn Online Learning and Model Updating` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Online Learning and Model Updating
+> ```
 
 ## My Notes
 

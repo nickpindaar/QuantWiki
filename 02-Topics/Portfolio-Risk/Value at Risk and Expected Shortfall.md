@@ -20,7 +20,10 @@ aliases: ["VaR", "CVaR", "Expected Shortfall"]
 ---
 # Value at Risk and Expected Shortfall
 
-> [!todo] Stub — not written yet. Run `/learn Value at Risk and Expected Shortfall` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Value at Risk and Expected Shortfall
+> ```
 
 ## My Notes
 

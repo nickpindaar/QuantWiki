@@ -20,7 +20,10 @@ aliases: ["Intraday Seasonality"]
 ---
 # Intraday Patterns
 
-> [!todo] Stub — not written yet. Run `/learn Intraday Patterns` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Intraday Patterns
+> ```
 
 ## My Notes
 

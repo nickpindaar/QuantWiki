@@ -22,7 +22,10 @@ aliases: ["Neutralization", "Market Neutral"]
 ---
 # Beta and Sector Neutralization
 
-> [!todo] Stub — not written yet. Run `/learn Beta and Sector Neutralization` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Beta and Sector Neutralization
+> ```
 
 ## My Notes
 

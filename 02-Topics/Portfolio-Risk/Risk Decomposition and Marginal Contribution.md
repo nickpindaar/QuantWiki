@@ -20,7 +20,10 @@ aliases: ["Marginal Contribution to Risk", "MCR"]
 ---
 # Risk Decomposition and Marginal Contribution
 
-> [!todo] Stub — not written yet. Run `/learn Risk Decomposition and Marginal Contribution` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Risk Decomposition and Marginal Contribution
+> ```
 
 ## My Notes
 

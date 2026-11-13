@@ -22,7 +22,10 @@ aliases: ["Purged CV", "Embargo"]
 ---
 # Purged and Embargoed Cross-Validation
 
-> [!todo] Stub — not written yet. Run `/learn Purged and Embargoed Cross-Validation` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Purged and Embargoed Cross-Validation
+> ```
 
 ## My Notes
 

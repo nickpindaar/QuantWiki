@@ -20,7 +20,10 @@ aliases: ["Earnings Estimate Revisions"]
 ---
 # Analyst Revisions
 
-> [!todo] Stub — not written yet. Run `/learn Analyst Revisions` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Analyst Revisions
+> ```
 
 ## My Notes
 

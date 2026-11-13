@@ -22,7 +22,10 @@ aliases: ["Fama-MacBeth"]
 ---
 # Fama-MacBeth Regressions
 
-> [!todo] Stub — not written yet. Run `/learn Fama-MacBeth Regressions` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Fama-MacBeth Regressions
+> ```
 
 ## My Notes
 

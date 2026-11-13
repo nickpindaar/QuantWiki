@@ -20,7 +20,10 @@ aliases: ["Excess Returns"]
 ---
 # Excess Returns and the Risk-Free Rate
 
-> [!todo] Stub — not written yet. Run `/learn Excess Returns and the Risk-Free Rate` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Excess Returns and the Risk-Free Rate
+> ```
 
 ## My Notes
 

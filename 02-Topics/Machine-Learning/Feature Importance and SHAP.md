@@ -20,7 +20,10 @@ aliases: ["SHAP", "Permutation Importance"]
 ---
 # Feature Importance and SHAP
 
-> [!todo] Stub — not written yet. Run `/learn Feature Importance and SHAP` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Feature Importance and SHAP
+> ```
 
 ## My Notes
 

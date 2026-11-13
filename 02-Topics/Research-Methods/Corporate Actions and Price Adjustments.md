@@ -20,7 +20,10 @@ aliases: ["Corporate Actions", "Adjusted Prices"]
 ---
 # Corporate Actions and Price Adjustments
 
-> [!todo] Stub — not written yet. Run `/learn Corporate Actions and Price Adjustments` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Corporate Actions and Price Adjustments
+> ```
 
 ## My Notes
 

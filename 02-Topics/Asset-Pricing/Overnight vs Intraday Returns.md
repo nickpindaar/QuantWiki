@@ -20,7 +20,10 @@ aliases: []
 ---
 # Overnight vs Intraday Returns
 
-> [!todo] Stub — not written yet. Run `/learn Overnight vs Intraday Returns` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Overnight vs Intraday Returns
+> ```
 
 ## My Notes
 

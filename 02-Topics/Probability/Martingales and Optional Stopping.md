@@ -22,7 +22,10 @@ aliases: ["Martingale"]
 ---
 # Martingales and Optional Stopping
 
-> [!todo] Stub — not written yet. Run `/learn Martingales and Optional Stopping` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Martingales and Optional Stopping
+> ```
 
 ## My Notes
 

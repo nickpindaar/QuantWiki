@@ -22,7 +22,10 @@ aliases: ["Resolution Risk", "Oracle Risk"]
 ---
 # Event Contract Mechanics and Resolution
 
-> [!todo] Stub — not written yet. Run `/learn Event Contract Mechanics and Resolution` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Event Contract Mechanics and Resolution
+> ```
 
 ## My Notes
 

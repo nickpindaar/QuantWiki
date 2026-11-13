@@ -22,7 +22,10 @@ aliases: ["Orthogonal Projection"]
 ---
 # Projections and Orthogonality
 
-> [!todo] Stub — not written yet. Run `/learn Projections and Orthogonality` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Projections and Orthogonality
+> ```
 
 ## My Notes
 

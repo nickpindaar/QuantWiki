@@ -428,9 +428,11 @@ def topic_frontmatter(**overrides):
 
 def render_topic(title, fields):
     if fields.get("origin") == "gap":
-        marker = f"> [!todo] Stub — created from a question you asked. Run `/learn {title}` to write the full note."
+        lead = "> [!todo] Stub — created from a question you asked. Copy the command below and send it to Claude to write the full note."
     else:
-        marker = f"> [!todo] Stub — not written yet. Run `/learn {title}` to generate the study note."
+        lead = "> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note."
+    # A fenced block (not inline code) so Obsidian shows a copy button: one tap copies the command.
+    marker = f"{lead}\n> ```\n> /learn {title}\n> ```"
     tracking = "\n\n".join(TRACKING_SECTIONS[:-1])
     return (f"---\n{render_frontmatter(fields)}\n---\n# {title}\n\n{marker}\n\n{tracking}\n\n"
             f"{TRACKING_SECTIONS[-1]}\n" + "\n".join(REVIEW_TABLE) + "\n")

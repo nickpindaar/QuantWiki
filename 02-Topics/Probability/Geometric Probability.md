@@ -20,7 +20,10 @@ aliases: []
 ---
 # Geometric Probability
 
-> [!todo] Stub — not written yet. Run `/learn Geometric Probability` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Geometric Probability
+> ```
 
 ## My Notes
 

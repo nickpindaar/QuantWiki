@@ -20,7 +20,10 @@ aliases: ["MGF"]
 ---
 # Moment Generating Functions
 
-> [!todo] Stub — not written yet. Run `/learn Moment Generating Functions` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Moment Generating Functions
+> ```
 
 ## My Notes
 

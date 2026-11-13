@@ -22,7 +22,10 @@ aliases: ["L2 Regularization", "Ridge"]
 ---
 # Ridge Regression
 
-> [!todo] Stub — not written yet. Run `/learn Ridge Regression` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Ridge Regression
+> ```
 
 ## My Notes
 

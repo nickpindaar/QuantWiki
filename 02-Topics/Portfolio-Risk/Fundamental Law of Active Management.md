@@ -22,7 +22,10 @@ aliases: ["Fundamental Law", "Breadth"]
 ---
 # Fundamental Law of Active Management
 
-> [!todo] Stub — not written yet. Run `/learn Fundamental Law of Active Management` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Fundamental Law of Active Management
+> ```
 
 ## My Notes
 

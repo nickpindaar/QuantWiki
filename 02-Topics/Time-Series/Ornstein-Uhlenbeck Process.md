@@ -20,7 +20,10 @@ aliases: ["OU Process", "Mean Reversion"]
 ---
 # Ornstein-Uhlenbeck Process
 
-> [!todo] Stub — not written yet. Run `/learn Ornstein-Uhlenbeck Process` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Ornstein-Uhlenbeck Process
+> ```
 
 ## My Notes
 

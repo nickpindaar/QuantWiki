@@ -20,7 +20,10 @@ aliases: ["ARCH"]
 ---
 # Volatility Clustering and ARCH
 
-> [!todo] Stub — not written yet. Run `/learn Volatility Clustering and ARCH` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Volatility Clustering and ARCH
+> ```
 
 ## My Notes
 

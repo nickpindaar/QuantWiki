@@ -20,7 +20,10 @@ aliases: ["Amihud Illiquidity", "Average Daily Volume"]
 ---
 # Liquidity Measures
 
-> [!todo] Stub — not written yet. Run `/learn Liquidity Measures` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Liquidity Measures
+> ```
 
 ## My Notes
 

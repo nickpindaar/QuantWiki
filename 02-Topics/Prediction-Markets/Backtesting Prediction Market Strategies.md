@@ -22,7 +22,10 @@ aliases: ["Effective Sample Size of Events"]
 ---
 # Backtesting Prediction Market Strategies
 
-> [!todo] Stub — not written yet. Run `/learn Backtesting Prediction Market Strategies` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Backtesting Prediction Market Strategies
+> ```
 
 ## My Notes
 

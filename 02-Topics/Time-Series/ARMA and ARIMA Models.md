@@ -20,7 +20,10 @@ aliases: ["ARIMA"]
 ---
 # ARMA and ARIMA Models
 
-> [!todo] Stub — not written yet. Run `/learn ARMA and ARIMA Models` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn ARMA and ARIMA Models
+> ```
 
 ## My Notes
 

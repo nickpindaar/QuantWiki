@@ -22,7 +22,10 @@ aliases: ["Standard Error"]
 ---
 # Sampling Distributions and Standard Errors
 
-> [!todo] Stub — not written yet. Run `/learn Sampling Distributions and Standard Errors` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Sampling Distributions and Standard Errors
+> ```
 
 ## My Notes
 

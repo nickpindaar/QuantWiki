@@ -20,7 +20,10 @@ aliases: ["Data Cleaning"]
 ---
 # Data Cleaning for Financial Data
 
-> [!todo] Stub — not written yet. Run `/learn Data Cleaning for Financial Data` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Data Cleaning for Financial Data
+> ```
 
 ## My Notes
 

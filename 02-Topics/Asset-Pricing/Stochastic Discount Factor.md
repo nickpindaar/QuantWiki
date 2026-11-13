@@ -20,7 +20,10 @@ aliases: ["SDF", "Pricing Kernel"]
 ---
 # Stochastic Discount Factor
 
-> [!todo] Stub — not written yet. Run `/learn Stochastic Discount Factor` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Stochastic Discount Factor
+> ```
 
 ## My Notes
 

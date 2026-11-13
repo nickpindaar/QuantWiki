@@ -20,7 +20,10 @@ aliases: ["Behavioral Finance"]
 ---
 # Risk Premia vs Mispricing
 
-> [!todo] Stub — not written yet. Run `/learn Risk Premia vs Mispricing` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Risk Premia vs Mispricing
+> ```
 
 ## My Notes
 

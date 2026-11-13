@@ -22,7 +22,10 @@ aliases: []
 ---
 # Bootstrap
 
-> [!todo] Stub — not written yet. Run `/learn Bootstrap` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Bootstrap
+> ```
 
 ## My Notes
 

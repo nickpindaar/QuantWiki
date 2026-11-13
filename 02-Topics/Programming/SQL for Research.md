@@ -22,7 +22,10 @@ aliases: ["SQL", "Window Functions"]
 ---
 # SQL for Research
 
-> [!todo] Stub — not written yet. Run `/learn SQL for Research` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn SQL for Research
+> ```
 
 ## My Notes
 

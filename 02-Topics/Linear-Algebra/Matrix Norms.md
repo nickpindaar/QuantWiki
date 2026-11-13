@@ -20,7 +20,10 @@ aliases: []
 ---
 # Matrix Norms
 
-> [!todo] Stub — not written yet. Run `/learn Matrix Norms` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Matrix Norms
+> ```
 
 ## My Notes
 

@@ -22,7 +22,10 @@ aliases: []
 ---
 # Market Making in Prediction Markets
 
-> [!todo] Stub — not written yet. Run `/learn Market Making in Prediction Markets` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Market Making in Prediction Markets
+> ```
 
 ## My Notes
 

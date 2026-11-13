@@ -20,7 +20,10 @@ aliases: ["Wisdom of Crowds"]
 ---
 # Forecast Aggregation and Extremizing
 
-> [!todo] Stub — not written yet. Run `/learn Forecast Aggregation and Extremizing` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Forecast Aggregation and Extremizing
+> ```
 
 ## My Notes
 

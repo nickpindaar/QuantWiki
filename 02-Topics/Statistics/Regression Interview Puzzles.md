@@ -22,7 +22,10 @@ aliases: []
 ---
 # Regression Interview Puzzles
 
-> [!todo] Stub — not written yet. Run `/learn Regression Interview Puzzles` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Regression Interview Puzzles
+> ```
 
 ## My Notes
 

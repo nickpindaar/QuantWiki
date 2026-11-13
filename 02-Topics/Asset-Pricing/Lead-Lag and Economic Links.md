@@ -20,7 +20,10 @@ aliases: ["Customer-Supplier Momentum"]
 ---
 # Lead-Lag and Economic Links
 
-> [!todo] Stub — not written yet. Run `/learn Lead-Lag and Economic Links` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Lead-Lag and Economic Links
+> ```
 
 ## My Notes
 

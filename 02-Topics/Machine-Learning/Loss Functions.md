@@ -20,7 +20,10 @@ aliases: []
 ---
 # Loss Functions
 
-> [!todo] Stub — not written yet. Run `/learn Loss Functions` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Loss Functions
+> ```
 
 ## My Notes
 

@@ -20,7 +20,10 @@ aliases: ["QR Decomposition"]
 ---
 # Gram-Schmidt and QR Decomposition
 
-> [!todo] Stub — not written yet. Run `/learn Gram-Schmidt and QR Decomposition` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Gram-Schmidt and QR Decomposition
+> ```
 
 ## My Notes
 

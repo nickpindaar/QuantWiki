@@ -20,7 +20,10 @@ aliases: ["LMSR", "Logarithmic Market Scoring Rule"]
 ---
 # Market Scoring Rules and LMSR
 
-> [!todo] Stub — not written yet. Run `/learn Market Scoring Rules and LMSR` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Market Scoring Rules and LMSR
+> ```
 
 ## My Notes
 

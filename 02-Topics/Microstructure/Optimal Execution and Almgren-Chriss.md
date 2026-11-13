@@ -20,7 +20,10 @@ aliases: ["Almgren-Chriss", "Optimal Execution"]
 ---
 # Optimal Execution and Almgren-Chriss
 
-> [!todo] Stub — not written yet. Run `/learn Optimal Execution and Almgren-Chriss` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Optimal Execution and Almgren-Chriss
+> ```
 
 ## My Notes
 

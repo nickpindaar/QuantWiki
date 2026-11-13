@@ -22,7 +22,10 @@ aliases: ["Resampling", "Rolling Windows"]
 ---
 # Pandas Time Series Operations
 
-> [!todo] Stub — not written yet. Run `/learn Pandas Time Series Operations` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Pandas Time Series Operations
+> ```
 
 ## My Notes
 

@@ -20,7 +20,10 @@ aliases: ["Fat Tails", "Student t Distribution"]
 ---
 # Heavy-Tailed Distributions
 
-> [!todo] Stub — not written yet. Run `/learn Heavy-Tailed Distributions` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Heavy-Tailed Distributions
+> ```
 
 ## My Notes
 

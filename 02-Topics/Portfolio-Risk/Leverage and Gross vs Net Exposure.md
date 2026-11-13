@@ -20,7 +20,10 @@ aliases: ["Gross Exposure", "Net Exposure", "Leverage"]
 ---
 # Leverage and Gross vs Net Exposure
 
-> [!todo] Stub — not written yet. Run `/learn Leverage and Gross vs Net Exposure` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Leverage and Gross vs Net Exposure
+> ```
 
 ## My Notes
 

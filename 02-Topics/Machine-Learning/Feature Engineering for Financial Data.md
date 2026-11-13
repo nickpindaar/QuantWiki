@@ -22,7 +22,10 @@ aliases: ["Feature Engineering"]
 ---
 # Feature Engineering for Financial Data
 
-> [!todo] Stub — not written yet. Run `/learn Feature Engineering for Financial Data` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Feature Engineering for Financial Data
+> ```
 
 ## My Notes
 

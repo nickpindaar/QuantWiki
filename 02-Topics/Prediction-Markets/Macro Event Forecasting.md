@@ -20,7 +20,10 @@ aliases: ["Fed Decision Contracts", "Economic Release Contracts"]
 ---
 # Macro Event Forecasting
 
-> [!todo] Stub — not written yet. Run `/learn Macro Event Forecasting` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Macro Event Forecasting
+> ```
 
 ## My Notes
 

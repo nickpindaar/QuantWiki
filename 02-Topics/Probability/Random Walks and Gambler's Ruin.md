@@ -22,7 +22,10 @@ aliases: ["Gambler's Ruin"]
 ---
 # Random Walks and Gambler's Ruin
 
-> [!todo] Stub — not written yet. Run `/learn Random Walks and Gambler's Ruin` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Random Walks and Gambler's Ruin
+> ```
 
 ## My Notes
 

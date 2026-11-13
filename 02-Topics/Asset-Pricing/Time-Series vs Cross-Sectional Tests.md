@@ -20,7 +20,10 @@ aliases: ["GRS Test"]
 ---
 # Time-Series vs Cross-Sectional Tests
 
-> [!todo] Stub — not written yet. Run `/learn Time-Series vs Cross-Sectional Tests` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Time-Series vs Cross-Sectional Tests
+> ```
 
 ## My Notes
 

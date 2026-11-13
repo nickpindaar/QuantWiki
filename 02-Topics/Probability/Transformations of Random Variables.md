@@ -20,7 +20,10 @@ aliases: ["Change of Variables"]
 ---
 # Transformations of Random Variables
 
-> [!todo] Stub — not written yet. Run `/learn Transformations of Random Variables` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Transformations of Random Variables
+> ```
 
 ## My Notes
 

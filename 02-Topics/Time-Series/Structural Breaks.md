@@ -20,7 +20,10 @@ aliases: []
 ---
 # Structural Breaks
 
-> [!todo] Stub — not written yet. Run `/learn Structural Breaks` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Structural Breaks
+> ```
 
 ## My Notes
 

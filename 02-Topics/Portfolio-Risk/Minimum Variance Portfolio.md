@@ -20,7 +20,10 @@ aliases: ["Min Variance"]
 ---
 # Minimum Variance Portfolio
 
-> [!todo] Stub — not written yet. Run `/learn Minimum Variance Portfolio` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Minimum Variance Portfolio
+> ```
 
 ## My Notes
 

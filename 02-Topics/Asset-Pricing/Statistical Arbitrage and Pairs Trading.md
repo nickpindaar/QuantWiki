@@ -22,7 +22,10 @@ aliases: ["Stat Arb", "Pairs Trading"]
 ---
 # Statistical Arbitrage and Pairs Trading
 
-> [!todo] Stub — not written yet. Run `/learn Statistical Arbitrage and Pairs Trading` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Statistical Arbitrage and Pairs Trading
+> ```
 
 ## My Notes
 

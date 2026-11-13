@@ -20,7 +20,10 @@ aliases: ["Realized Volatility"]
 ---
 # Realized Volatility Estimators
 
-> [!todo] Stub — not written yet. Run `/learn Realized Volatility Estimators` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Realized Volatility Estimators
+> ```
 
 ## My Notes
 

@@ -20,7 +20,10 @@ aliases: ["R-squared", "R2"]
 ---
 # R-squared and Adjusted R-squared
 
-> [!todo] Stub — not written yet. Run `/learn R-squared and Adjusted R-squared` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn R-squared and Adjusted R-squared
+> ```
 
 ## My Notes
 

@@ -20,7 +20,10 @@ aliases: ["Efficient Frontier", "Tangency Portfolio"]
 ---
 # Efficient Frontier and Tangency Portfolio
 
-> [!todo] Stub — not written yet. Run `/learn Efficient Frontier and Tangency Portfolio` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Efficient Frontier and Tangency Portfolio
+> ```
 
 ## My Notes
 

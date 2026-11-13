@@ -20,7 +20,10 @@ aliases: ["LightGBM", "XGBoost"]
 ---
 # LightGBM and XGBoost in Practice
 
-> [!todo] Stub — not written yet. Run `/learn LightGBM and XGBoost in Practice` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn LightGBM and XGBoost in Practice
+> ```
 
 ## My Notes
 

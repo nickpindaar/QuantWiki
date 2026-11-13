@@ -22,7 +22,10 @@ aliases: ["Breeden-Litzenberger", "Digital Options"]
 ---
 # Pricing Event Contracts from Options
 
-> [!todo] Stub — not written yet. Run `/learn Pricing Event Contracts from Options` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Pricing Event Contracts from Options
+> ```
 
 ## My Notes
 

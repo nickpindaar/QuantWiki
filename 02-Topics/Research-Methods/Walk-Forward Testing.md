@@ -22,7 +22,10 @@ aliases: ["Walk-Forward Analysis"]
 ---
 # Walk-Forward Testing
 
-> [!todo] Stub — not written yet. Run `/learn Walk-Forward Testing` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Walk-Forward Testing
+> ```
 
 ## My Notes
 
