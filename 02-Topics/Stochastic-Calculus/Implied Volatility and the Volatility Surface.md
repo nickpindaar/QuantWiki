@@ -20,7 +20,10 @@ aliases: ["Implied Volatility", "Volatility Smile", "Vol Surface"]
 ---
 # Implied Volatility and the Volatility Surface
 
-> [!todo] Stub — not written yet. Run `/learn Implied Volatility and the Volatility Surface` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Implied Volatility and the Volatility Surface
+> ```
 
 ## My Notes
 

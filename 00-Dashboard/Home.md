@@ -15,6 +15,19 @@ const link = (parent, path, text, cls) => {
   return el;
 };
 
+// A command in a box with a copy button: one tap copies it, ready to paste into Claude
+const cmd = (parent, text) => {
+  const box = parent.createSpan({ cls: "qw-cmd" });
+  box.createEl("code", { text });
+  const btn = box.createEl("button", { cls: "qw-copy", text: "Copy", attr: { "aria-label": `Copy ${text}` } });
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(text); btn.setText("Copied"); }
+    catch (e) { btn.setText("Copy failed"); }
+    setTimeout(() => btn.setText("Copy"), 1500);
+  });
+  return box;
+};
+
 // Plan clock: Essentials Sprint, then a buffer week, then Deepening (all dates from the Study Plan frontmatter)
 const plan = dv.page("01-Curriculum/Study Plan") ?? {};
 const valid = d => !!d && d.isValid;
@@ -116,7 +129,7 @@ focus.createSpan({ cls: "qw-focus-label", text: "Next" });
 if (due) {
   focus.createEl("strong", { text: `${due} review${due === 1 ? "" : "s"} due` });
   focus.appendText(": run ");
-  focus.createEl("code", { text: "/quiz due" });
+  cmd(focus, "/quiz due");
   focus.appendText(nextUp ? ", then learn " : ".");
 } else {
   focus.appendText(nextUp ? "No reviews due. Learn " : "No reviews due. ");
@@ -124,11 +137,11 @@ if (due) {
 if (nextUp) {
   link(focus, nextUp.file.path, nextUp.file.name);
   focus.appendText(" with ");
-  focus.createEl("code", { text: `/learn ${nextUp.file.name}` });
+  cmd(focus, `/learn ${nextUp.file.name}`);
   focus.appendText(".");
 } else {
   focus.appendText("Every topic is started: work on weak spots with ");
-  focus.createEl("code", { text: "/quiz weak" });
+  cmd(focus, "/quiz weak");
   focus.appendText(".");
 }
 

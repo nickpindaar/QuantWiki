@@ -20,7 +20,10 @@ aliases: ["kNN"]
 ---
 # k-Nearest Neighbors
 
-> [!todo] Stub — not written yet. Run `/learn k-Nearest Neighbors` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn k-Nearest Neighbors
+> ```
 
 ## My Notes
 

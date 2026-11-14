@@ -20,7 +20,10 @@ aliases: ["Hidden Markov Model", "HMM"]
 ---
 # Regime Switching Models
 
-> [!todo] Stub — not written yet. Run `/learn Regime Switching Models` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Regime Switching Models
+> ```
 
 ## My Notes
 

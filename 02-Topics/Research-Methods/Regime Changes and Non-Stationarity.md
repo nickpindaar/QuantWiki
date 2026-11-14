@@ -20,7 +20,10 @@ aliases: ["Regime Change"]
 ---
 # Regime Changes and Non-Stationarity
 
-> [!todo] Stub — not written yet. Run `/learn Regime Changes and Non-Stationarity` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Regime Changes and Non-Stationarity
+> ```
 
 ## My Notes
 

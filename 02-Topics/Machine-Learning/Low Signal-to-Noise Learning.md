@@ -22,7 +22,10 @@ aliases: []
 ---
 # Low Signal-to-Noise Learning
 
-> [!todo] Stub — not written yet. Run `/learn Low Signal-to-Noise Learning` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Low Signal-to-Noise Learning
+> ```
 
 ## My Notes
 

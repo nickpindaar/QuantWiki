@@ -22,7 +22,10 @@ aliases: ["Bayes Rule", "Bayes' Theorem"]
 ---
 # Bayes Theorem
 
-> [!todo] Stub — not written yet. Run `/learn Bayes Theorem` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Bayes Theorem
+> ```
 
 ## My Notes
 

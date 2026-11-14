@@ -13,7 +13,7 @@ Request: $ARGUMENTS
 - `weak`: WEAK SPOTS.
 - A subject slug: that subject's started topics, lowest confidence first.
 
-At most 5 topics per session. Tell the user the list and roughly how many questions to expect. If a picked topic is still a stub, say so and offer `/learn` instead.
+At most 5 topics per session. Tell the user the list and roughly how many questions to expect. If a picked topic is still a stub, say so and offer `/learn <Title>` instead, in its own fenced code block so the user can copy it with one tap.
 
 ## Run it
 Read each topic note first, including its `## Mistakes` (re-test past mistakes). For each topic ask 3–5 questions, **one at a time**, and wait for the answer:
@@ -38,4 +38,4 @@ Run `wiki.py review "<Title>" --confidence N --score "<right>/<asked>" --method 
 If the answers expose a gap in a *different* topic (often a prerequisite), apply the Gap Capture Protocol to it, with `--question` describing what was missing.
 
 ## Wrap up
-A short table: topic | score | confidence before → after | next review. Then one line on what to focus on next.
+A short table: topic | score | confidence before → after | next review. Then one line on what to focus on next. If that means a command (for example `/learn <Title>` for a prerequisite stub), put it in its own fenced code block.

@@ -22,7 +22,10 @@ aliases: ["Bonferroni Correction", "False Discovery Rate", "FDR"]
 ---
 # Multiple Testing Corrections
 
-> [!todo] Stub — not written yet. Run `/learn Multiple Testing Corrections` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Multiple Testing Corrections
+> ```
 
 ## My Notes
 

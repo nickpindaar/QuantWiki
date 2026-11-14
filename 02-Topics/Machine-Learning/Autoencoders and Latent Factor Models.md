@@ -20,7 +20,10 @@ aliases: ["Autoencoder"]
 ---
 # Autoencoders and Latent Factor Models
 
-> [!todo] Stub — not written yet. Run `/learn Autoencoders and Latent Factor Models` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Autoencoders and Latent Factor Models
+> ```
 
 ## My Notes
 

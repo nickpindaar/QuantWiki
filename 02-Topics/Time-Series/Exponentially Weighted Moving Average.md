@@ -22,7 +22,10 @@ aliases: ["EWMA"]
 ---
 # Exponentially Weighted Moving Average
 
-> [!todo] Stub — not written yet. Run `/learn Exponentially Weighted Moving Average` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Exponentially Weighted Moving Average
+> ```
 
 ## My Notes
 

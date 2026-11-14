@@ -22,7 +22,10 @@ aliases: ["Event Contracts", "Polymarket", "Kalshi"]
 ---
 # Prediction Markets
 
-> [!todo] Stub — not written yet. Run `/learn Prediction Markets` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Prediction Markets
+> ```
 
 ## My Notes
 

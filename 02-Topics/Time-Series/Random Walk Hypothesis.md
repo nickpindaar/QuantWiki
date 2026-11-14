@@ -20,7 +20,10 @@ aliases: []
 ---
 # Random Walk Hypothesis
 
-> [!todo] Stub — not written yet. Run `/learn Random Walk Hypothesis` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Random Walk Hypothesis
+> ```
 
 ## My Notes
 

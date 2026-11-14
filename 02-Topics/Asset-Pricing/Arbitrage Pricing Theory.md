@@ -20,7 +20,10 @@ aliases: ["APT"]
 ---
 # Arbitrage Pricing Theory
 
-> [!todo] Stub — not written yet. Run `/learn Arbitrage Pricing Theory` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Arbitrage Pricing Theory
+> ```
 
 ## My Notes
 

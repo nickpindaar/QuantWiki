@@ -20,7 +20,10 @@ aliases: ["Matplotlib"]
 ---
 # Plotting for Research
 
-> [!todo] Stub — not written yet. Run `/learn Plotting for Research` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Plotting for Research
+> ```
 
 ## My Notes
 

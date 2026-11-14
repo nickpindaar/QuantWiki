@@ -20,7 +20,10 @@ aliases: ["Binary Search"]
 ---
 # Sorting and Searching
 
-> [!todo] Stub — not written yet. Run `/learn Sorting and Searching` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Sorting and Searching
+> ```
 
 ## My Notes
 

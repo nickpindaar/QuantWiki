@@ -20,7 +20,10 @@ aliases: ["PCA Risk Model"]
 ---
 # Statistical Factor Models
 
-> [!todo] Stub — not written yet. Run `/learn Statistical Factor Models` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Statistical Factor Models
+> ```
 
 ## My Notes
 

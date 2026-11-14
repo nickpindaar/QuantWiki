@@ -22,7 +22,10 @@ aliases: []
 ---
 # Expectation and Variance
 
-> [!todo] Stub — not written yet. Run `/learn Expectation and Variance` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Expectation and Variance
+> ```
 
 ## My Notes
 

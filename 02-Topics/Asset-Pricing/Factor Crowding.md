@@ -20,7 +20,10 @@ aliases: ["Crowding"]
 ---
 # Factor Crowding
 
-> [!todo] Stub — not written yet. Run `/learn Factor Crowding` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Factor Crowding
+> ```
 
 ## My Notes
 

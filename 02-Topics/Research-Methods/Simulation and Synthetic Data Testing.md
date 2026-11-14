@@ -20,7 +20,10 @@ aliases: ["Synthetic Data"]
 ---
 # Simulation and Synthetic Data Testing
 
-> [!todo] Stub — not written yet. Run `/learn Simulation and Synthetic Data Testing` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Simulation and Synthetic Data Testing
+> ```
 
 ## My Notes
 

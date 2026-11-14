@@ -22,7 +22,10 @@ aliases: ["Markowitz", "MVO"]
 ---
 # Mean-Variance Optimization
 
-> [!todo] Stub — not written yet. Run `/learn Mean-Variance Optimization` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Mean-Variance Optimization
+> ```
 
 ## My Notes
 

@@ -20,7 +20,10 @@ aliases: []
 ---
 # Matrix Inverse and Linear Systems
 
-> [!todo] Stub — not written yet. Run `/learn Matrix Inverse and Linear Systems` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Matrix Inverse and Linear Systems
+> ```
 
 ## My Notes
 

@@ -20,7 +20,10 @@ aliases: ["Barra", "Barra Model"]
 ---
 # Fundamental Factor Models
 
-> [!todo] Stub — not written yet. Run `/learn Fundamental Factor Models` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Fundamental Factor Models
+> ```
 
 ## My Notes
 

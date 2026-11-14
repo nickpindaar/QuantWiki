@@ -20,7 +20,10 @@ aliases: ["OFI"]
 ---
 # Order Flow Imbalance
 
-> [!todo] Stub — not written yet. Run `/learn Order Flow Imbalance` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Order Flow Imbalance
+> ```
 
 ## My Notes
 

@@ -20,7 +20,10 @@ aliases: ["Random Forest", "Bagging"]
 ---
 # Random Forests and Bagging
 
-> [!todo] Stub — not written yet. Run `/learn Random Forests and Bagging` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Random Forests and Bagging
+> ```
 
 ## My Notes
 

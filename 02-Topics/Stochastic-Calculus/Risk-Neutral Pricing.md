@@ -20,7 +20,10 @@ aliases: ["Risk-Neutral Measure"]
 ---
 # Risk-Neutral Pricing
 
-> [!todo] Stub — not written yet. Run `/learn Risk-Neutral Pricing` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Risk-Neutral Pricing
+> ```
 
 ## My Notes
 

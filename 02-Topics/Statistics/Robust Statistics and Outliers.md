@@ -20,7 +20,10 @@ aliases: ["Winsorization", "MAD"]
 ---
 # Robust Statistics and Outliers
 
-> [!todo] Stub — not written yet. Run `/learn Robust Statistics and Outliers` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Robust Statistics and Outliers
+> ```
 
 ## My Notes
 

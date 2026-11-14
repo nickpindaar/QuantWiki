@@ -22,7 +22,10 @@ aliases: ["Value Factor", "HML"]
 ---
 # Value
 
-> [!todo] Stub — not written yet. Run `/learn Value` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Value
+> ```
 
 ## My Notes
 

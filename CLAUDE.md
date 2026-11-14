@@ -158,7 +158,7 @@ Essential topics also carry two optional fields, placed right after `order`: `sp
 Status follows confidence (1–2 learning, 3–4 reviewing, 5 mastered). Review intervals: confidence 1 → 1 day, 2 → 3 days, 3 → 7, 4 → 21, 5 → 60. Confirming the same confidence (3 or higher) twice in a row doubles the previous interval, up to 180 days. The script applies all of this.
 
 ### Body structure
-A stub has the title, a `> [!todo] Stub …` callout and the tracking sections. `/learn` writes the content sections **between the title and `## My Notes`**:
+A stub has the title, a `> [!todo] Stub …` callout and the tracking sections. The callout holds the `/learn <Title>` command in a fenced code block, so the user can copy it with one tap. `/learn` writes the content sections **between the title and `## My Notes`**:
 
 ```
 # Title
@@ -249,3 +249,13 @@ Each subject MOC lists its topics under section headings, followed by a `## Prog
 
 ## Slash Commands
 `/today`, `/learn`, `/quiz`, `/ask`, `/problem`, `/process-inbox`, `/progress`, defined in `.claude/skills/`.
+
+**Commands in a copy box** (standing preference, set 2026-11-12). The user studies on a phone and wants to copy a command with one tap. When you tell the user to run a command (in a chat reply or in a note), put it in its own fenced code block. Write one command per block, with the full topic title filled in and nothing else in the block:
+
+````
+```
+/learn Bayes Theorem
+```
+````
+
+Obsidian and the Claude app both show a copy button on a fenced block, but not on inline code. Use inline code only when you name a command without asking the user to run it. Daily-log entries stay as plain one-line text.

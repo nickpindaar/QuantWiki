@@ -20,7 +20,10 @@ aliases: ["Short Selling", "Borrow Fee"]
 ---
 # Short Selling and Borrow Costs
 
-> [!todo] Stub — not written yet. Run `/learn Short Selling and Borrow Costs` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Short Selling and Borrow Costs
+> ```
 
 ## My Notes
 

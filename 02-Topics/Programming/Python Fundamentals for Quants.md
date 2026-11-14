@@ -20,7 +20,10 @@ aliases: []
 ---
 # Python Fundamentals for Quants
 
-> [!todo] Stub — not written yet. Run `/learn Python Fundamentals for Quants` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Python Fundamentals for Quants
+> ```
 
 ## My Notes
 

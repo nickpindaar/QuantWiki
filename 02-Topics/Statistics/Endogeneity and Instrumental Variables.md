@@ -20,7 +20,10 @@ aliases: ["Instrumental Variables", "2SLS"]
 ---
 # Endogeneity and Instrumental Variables
 
-> [!todo] Stub — not written yet. Run `/learn Endogeneity and Instrumental Variables` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Endogeneity and Instrumental Variables
+> ```
 
 ## My Notes
 

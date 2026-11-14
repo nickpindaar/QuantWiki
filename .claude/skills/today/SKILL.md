@@ -16,4 +16,4 @@ Time available: $ARGUMENTS (assume 2 hours if empty)
    5. Weak spots if time remains.
    Say whether the user is behind or ahead of the Study Plan phase.
 3. Save the plan: one `wiki.py log "<block>" --section Plan` call per block.
-4. Show the plan as a short checklist with the exact commands to run.
+4. Show the plan as a short checklist with the exact commands to run. Put each command in its own fenced code block under its checklist item, with the full topic title filled in (for example `/learn Bayes Theorem`, not a bare `/learn`). The user copies each one with a single tap (see "Commands in a copy box" in CLAUDE.md). Keep the `wiki.py log` text as plain one-line text.

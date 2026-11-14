@@ -20,7 +20,10 @@ aliases: ["Heap"]
 ---
 # Heaps and Priority Queues
 
-> [!todo] Stub — not written yet. Run `/learn Heaps and Priority Queues` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Heaps and Priority Queues
+> ```
 
 ## My Notes
 

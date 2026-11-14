@@ -22,7 +22,10 @@ aliases: ["Eigendecomposition"]
 ---
 # Eigenvalues and Eigenvectors
 
-> [!todo] Stub — not written yet. Run `/learn Eigenvalues and Eigenvectors` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Eigenvalues and Eigenvectors
+> ```
 
 ## My Notes
 

@@ -20,7 +20,10 @@ aliases: ["PIT Data"]
 ---
 # Point-in-Time Data
 
-> [!todo] Stub — not written yet. Run `/learn Point-in-Time Data` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Point-in-Time Data
+> ```
 
 ## My Notes
 

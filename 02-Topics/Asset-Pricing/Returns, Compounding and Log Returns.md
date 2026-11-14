@@ -22,7 +22,10 @@ aliases: ["Log Returns", "Simple Returns"]
 ---
 # Returns, Compounding and Log Returns
 
-> [!todo] Stub — not written yet. Run `/learn Returns, Compounding and Log Returns` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Returns, Compounding and Log Returns
+> ```
 
 ## My Notes
 

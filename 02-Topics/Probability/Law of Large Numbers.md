@@ -20,7 +20,10 @@ aliases: ["LLN"]
 ---
 # Law of Large Numbers
 
-> [!todo] Stub — not written yet. Run `/learn Law of Large Numbers` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Law of Large Numbers
+> ```
 
 ## My Notes
 

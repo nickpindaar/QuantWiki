@@ -20,7 +20,10 @@ aliases: ["Polymarket API", "Kalshi API"]
 ---
 # Prediction Market Data
 
-> [!todo] Stub — not written yet. Run `/learn Prediction Market Data` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Prediction Market Data
+> ```
 
 ## My Notes
 

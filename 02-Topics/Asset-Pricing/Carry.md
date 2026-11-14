@@ -20,7 +20,10 @@ aliases: ["Carry Trade"]
 ---
 # Carry
 
-> [!todo] Stub — not written yet. Run `/learn Carry` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Carry
+> ```
 
 ## My Notes
 

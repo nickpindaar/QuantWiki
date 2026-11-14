@@ -22,7 +22,10 @@ aliases: ["Matrix Rank"]
 ---
 # Linear Independence, Rank and Span
 
-> [!todo] Stub — not written yet. Run `/learn Linear Independence, Rank and Span` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Linear Independence, Rank and Span
+> ```
 
 ## My Notes
 

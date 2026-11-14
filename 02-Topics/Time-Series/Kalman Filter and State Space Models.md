@@ -20,7 +20,10 @@ aliases: ["Kalman Filter"]
 ---
 # Kalman Filter and State Space Models
 
-> [!todo] Stub — not written yet. Run `/learn Kalman Filter and State Space Models` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Kalman Filter and State Space Models
+> ```
 
 ## My Notes
 

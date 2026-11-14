@@ -22,7 +22,10 @@ aliases: ["Pandas", "groupby"]
 ---
 # Pandas Core Operations
 
-> [!todo] Stub — not written yet. Run `/learn Pandas Core Operations` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Pandas Core Operations
+> ```
 
 ## My Notes
 

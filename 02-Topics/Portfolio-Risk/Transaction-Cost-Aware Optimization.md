@@ -22,7 +22,10 @@ aliases: ["Cost-Aware Optimization"]
 ---
 # Transaction-Cost-Aware Optimization
 
-> [!todo] Stub — not written yet. Run `/learn Transaction-Cost-Aware Optimization` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Transaction-Cost-Aware Optimization
+> ```
 
 ## My Notes
 

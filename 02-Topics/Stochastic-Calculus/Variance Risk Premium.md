@@ -20,7 +20,10 @@ aliases: ["VRP"]
 ---
 # Variance Risk Premium
 
-> [!todo] Stub — not written yet. Run `/learn Variance Risk Premium` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Variance Risk Premium
+> ```
 
 ## My Notes
 

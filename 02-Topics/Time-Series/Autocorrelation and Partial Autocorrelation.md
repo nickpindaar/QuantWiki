@@ -22,7 +22,10 @@ aliases: ["ACF", "PACF"]
 ---
 # Autocorrelation and Partial Autocorrelation
 
-> [!todo] Stub — not written yet. Run `/learn Autocorrelation and Partial Autocorrelation` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Autocorrelation and Partial Autocorrelation
+> ```
 
 ## My Notes
 

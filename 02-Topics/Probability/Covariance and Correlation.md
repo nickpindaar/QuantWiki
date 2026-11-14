@@ -22,7 +22,10 @@ aliases: []
 ---
 # Covariance and Correlation
 
-> [!todo] Stub — not written yet. Run `/learn Covariance and Correlation` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Covariance and Correlation
+> ```
 
 ## My Notes
 

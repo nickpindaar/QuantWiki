@@ -22,7 +22,10 @@ aliases: ["Bayesian Statistics"]
 ---
 # Bayesian Inference Basics
 
-> [!todo] Stub — not written yet. Run `/learn Bayesian Inference Basics` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Bayesian Inference Basics
+> ```
 
 ## My Notes
 

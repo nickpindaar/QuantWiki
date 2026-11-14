@@ -20,7 +20,10 @@ aliases: ["Wiener Process"]
 ---
 # Brownian Motion
 
-> [!todo] Stub — not written yet. Run `/learn Brownian Motion` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Brownian Motion
+> ```
 
 ## My Notes
 

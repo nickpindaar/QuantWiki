@@ -20,7 +20,10 @@ aliases: ["Hat Matrix"]
 ---
 # Geometry of OLS
 
-> [!todo] Stub — not written yet. Run `/learn Geometry of OLS` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Geometry of OLS
+> ```
 
 ## My Notes
 

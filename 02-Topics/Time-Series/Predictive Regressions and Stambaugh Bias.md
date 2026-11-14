@@ -20,7 +20,10 @@ aliases: ["Stambaugh Bias"]
 ---
 # Predictive Regressions and Stambaugh Bias
 
-> [!todo] Stub — not written yet. Run `/learn Predictive Regressions and Stambaugh Bias` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Predictive Regressions and Stambaugh Bias
+> ```
 
 ## My Notes
 

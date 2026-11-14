@@ -22,7 +22,10 @@ aliases: ["IR", "IC", "Information Coefficient", "Information Ratio"]
 ---
 # Information Ratio and Information Coefficient
 
-> [!todo] Stub — not written yet. Run `/learn Information Ratio and Information Coefficient` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Information Ratio and Information Coefficient
+> ```
 
 ## My Notes
 

@@ -22,7 +22,10 @@ aliases: ["White Standard Errors", "Heteroscedasticity"]
 ---
 # Heteroskedasticity and Robust Standard Errors
 
-> [!todo] Stub — not written yet. Run `/learn Heteroskedasticity and Robust Standard Errors` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Heteroskedasticity and Robust Standard Errors
+> ```
 
 ## My Notes
 

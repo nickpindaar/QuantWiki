@@ -20,7 +20,10 @@ aliases: ["statsmodels", "scikit-learn"]
 ---
 # Statsmodels and Scikit-learn Workflow
 
-> [!todo] Stub — not written yet. Run `/learn Statsmodels and Scikit-learn Workflow` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Statsmodels and Scikit-learn Workflow
+> ```
 
 ## My Notes
 

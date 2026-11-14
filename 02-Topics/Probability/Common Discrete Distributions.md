@@ -22,7 +22,10 @@ aliases: ["Binomial Distribution", "Poisson Distribution", "Geometric Distributi
 ---
 # Common Discrete Distributions
 
-> [!todo] Stub — not written yet. Run `/learn Common Discrete Distributions` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Common Discrete Distributions
+> ```
 
 ## My Notes
 

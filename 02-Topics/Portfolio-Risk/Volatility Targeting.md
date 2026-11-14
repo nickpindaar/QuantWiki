@@ -20,7 +20,10 @@ aliases: ["Vol Targeting"]
 ---
 # Volatility Targeting
 
-> [!todo] Stub — not written yet. Run `/learn Volatility Targeting` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Volatility Targeting
+> ```
 
 ## My Notes
 

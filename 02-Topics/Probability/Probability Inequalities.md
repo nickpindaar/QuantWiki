@@ -20,7 +20,10 @@ aliases: ["Markov Inequality", "Chebyshev Inequality", "Jensen's Inequality"]
 ---
 # Probability Inequalities
 
-> [!todo] Stub — not written yet. Run `/learn Probability Inequalities` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Probability Inequalities
+> ```
 
 ## My Notes
 

@@ -22,7 +22,10 @@ aliases: ["Gradient Boosted Trees", "GBDT"]
 ---
 # Gradient Boosting
 
-> [!todo] Stub — not written yet. Run `/learn Gradient Boosting` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Gradient Boosting
+> ```
 
 ## My Notes
 

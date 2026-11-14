@@ -20,7 +20,10 @@ aliases: ["Quality Factor", "Profitability"]
 ---
 # Quality and Profitability
 
-> [!todo] Stub — not written yet. Run `/learn Quality and Profitability` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Quality and Profitability
+> ```
 
 ## My Notes
 

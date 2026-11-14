@@ -22,7 +22,10 @@ aliases: ["First-Step Analysis"]
 ---
 # Recursive Expectation
 
-> [!todo] Stub — not written yet. Run `/learn Recursive Expectation` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Recursive Expectation
+> ```
 
 ## My Notes
 

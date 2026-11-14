@@ -23,6 +23,6 @@ Requested topic: $ARGUMENTS
    - Flashcards: 5–10 atomic cards under `#flashcards/<subject>`.
    - Related: links to existing notes only (check with `wiki.py find`). Set `prerequisites` in the frontmatter (1–4 links) and add useful `aliases`.
    - Sources: link relevant `04-Sources` notes; give chapter references only when certain.
-   - Remove the `> [!todo] Stub` callout.
+   - Remove the whole `> [!todo] Stub` callout, including the fenced `/learn` command lines inside it.
 4. Run `wiki.py learned "<Title>"` (sets status and schedules the first quiz for tomorrow), then `wiki.py check` and fix anything it reports about this note.
-5. Reply briefly: what the note covers (3–5 bullets), anything you were unsure about (so the user can verify it against a book), and the next step: read it in Obsidian, ask questions, `/quiz <Title>` tomorrow.
+5. Reply briefly: what the note covers (3–5 bullets), anything you were unsure about (so the user can verify it against a book), and the next step: read it in Obsidian, ask questions, quiz it tomorrow. End with two fenced code blocks, one command each, so the user can copy them with one tap (see "Commands in a copy box" in CLAUDE.md): `/quiz <Title>` for tomorrow, and `/learn <Next Title>` for the next topic (the first NEXT UP entry from `wiki.py today`).

@@ -20,7 +20,10 @@ aliases: ["Elo Rating", "Bradley-Terry Model"]
 ---
 # Sports Rating Models
 
-> [!todo] Stub — not written yet. Run `/learn Sports Rating Models` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Sports Rating Models
+> ```
 
 ## My Notes
 

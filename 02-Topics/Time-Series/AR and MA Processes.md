@@ -22,7 +22,10 @@ aliases: ["AR(1)", "Autoregressive Process"]
 ---
 # AR and MA Processes
 
-> [!todo] Stub — not written yet. Run `/learn AR and MA Processes` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn AR and MA Processes
+> ```
 
 ## My Notes
 

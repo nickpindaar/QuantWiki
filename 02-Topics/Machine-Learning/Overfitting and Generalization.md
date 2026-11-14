@@ -20,7 +20,10 @@ aliases: ["Overfitting"]
 ---
 # Overfitting and Generalization
 
-> [!todo] Stub — not written yet. Run `/learn Overfitting and Generalization` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Overfitting and Generalization
+> ```
 
 ## My Notes
 

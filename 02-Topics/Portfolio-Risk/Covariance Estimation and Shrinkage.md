@@ -22,7 +22,10 @@ aliases: ["Ledoit-Wolf", "Covariance Shrinkage"]
 ---
 # Covariance Estimation and Shrinkage
 
-> [!todo] Stub — not written yet. Run `/learn Covariance Estimation and Shrinkage` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Covariance Estimation and Shrinkage
+> ```
 
 ## My Notes
 

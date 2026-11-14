@@ -20,7 +20,10 @@ aliases: ["Dark Pools", "Exchanges"]
 ---
 # Market Structure and Venues
 
-> [!todo] Stub — not written yet. Run `/learn Market Structure and Venues` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Market Structure and Venues
+> ```
 
 ## My Notes
 

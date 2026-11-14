@@ -20,7 +20,10 @@ aliases: ["Futures", "Futures Roll"]
 ---
 # Futures Basics and Rolling
 
-> [!todo] Stub — not written yet. Run `/learn Futures Basics and Rolling` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Futures Basics and Rolling
+> ```
 
 ## My Notes
 

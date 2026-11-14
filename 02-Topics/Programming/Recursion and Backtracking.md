@@ -20,7 +20,10 @@ aliases: ["Backtracking"]
 ---
 # Recursion and Backtracking
 
-> [!todo] Stub — not written yet. Run `/learn Recursion and Backtracking` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Recursion and Backtracking
+> ```
 
 ## My Notes
 

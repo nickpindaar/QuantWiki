@@ -20,7 +20,10 @@ aliases: ["Attenuation Bias"]
 ---
 # Errors-in-Variables and Attenuation Bias
 
-> [!todo] Stub — not written yet. Run `/learn Errors-in-Variables and Attenuation Bias` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Errors-in-Variables and Attenuation Bias
+> ```
 
 ## My Notes
 

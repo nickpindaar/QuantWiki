@@ -20,7 +20,10 @@ aliases: ["Alt Data"]
 ---
 # Alternative Data
 
-> [!todo] Stub — not written yet. Run `/learn Alternative Data` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Alternative Data
+> ```
 
 ## My Notes
 

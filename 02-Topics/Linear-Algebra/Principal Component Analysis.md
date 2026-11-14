@@ -22,7 +22,10 @@ aliases: ["PCA"]
 ---
 # Principal Component Analysis
 
-> [!todo] Stub — not written yet. Run `/learn Principal Component Analysis` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Principal Component Analysis
+> ```
 
 ## My Notes
 

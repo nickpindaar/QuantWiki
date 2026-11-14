@@ -20,7 +20,10 @@ aliases: ["SVD"]
 ---
 # Singular Value Decomposition
 
-> [!todo] Stub — not written yet. Run `/learn Singular Value Decomposition` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Singular Value Decomposition
+> ```
 
 ## My Notes
 

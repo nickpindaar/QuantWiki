@@ -20,7 +20,10 @@ aliases: ["Secretary Problem"]
 ---
 # Optimal Stopping
 
-> [!todo] Stub — not written yet. Run `/learn Optimal Stopping` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Optimal Stopping
+> ```
 
 ## My Notes
 

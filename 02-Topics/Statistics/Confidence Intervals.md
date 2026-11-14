@@ -22,7 +22,10 @@ aliases: []
 ---
 # Confidence Intervals
 
-> [!todo] Stub — not written yet. Run `/learn Confidence Intervals` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Confidence Intervals
+> ```
 
 ## My Notes
 

@@ -22,7 +22,10 @@ aliases: ["Excess Belief Movement"]
 ---
 # Prediction Market Prices as Martingales
 
-> [!todo] Stub — not written yet. Run `/learn Prediction Market Prices as Martingales` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Prediction Market Prices as Martingales
+> ```
 
 ## My Notes
 

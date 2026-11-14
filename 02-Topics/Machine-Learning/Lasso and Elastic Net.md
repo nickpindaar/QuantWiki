@@ -22,7 +22,10 @@ aliases: ["L1 Regularization", "Lasso", "Elastic Net"]
 ---
 # Lasso and Elastic Net
 
-> [!todo] Stub — not written yet. Run `/learn Lasso and Elastic Net` to generate the study note.
+> [!todo] Stub — not written yet. Copy the command below and send it to Claude to generate the study note.
+> ```
+> /learn Lasso and Elastic Net
+> ```
 
 ## My Notes
 
