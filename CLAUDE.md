@@ -248,7 +248,12 @@ Each subject MOC lists its topics under section headings, followed by a `## Prog
 - **Logs** are written by the script: daily log `06-Log/Daily/YYYY-MM-DD.md` (Plan / Sessions / Reflections), question log `06-Log/Questions/YYYY-MM-DD Questions.md`, global mistakes table at the end of `00-Dashboard/Mistakes.md`.
 
 ## Slash Commands
-`/today`, `/learn`, `/quiz`, `/ask`, `/problem`, `/process-inbox`, `/progress`, defined in `.claude/skills/`.
+`/today`, `/learn`, `/quiz`, `/ask`, `/problem`, `/process-inbox`, `/progress`, `/discuss`, defined in `.claude/skills/`.
+
+**Plain requests work like commands** (standing preference, set 2026-11-17). The user often talks by voice and should never need a slash command. Map plain requests to the matching skill and follow it: "let's talk about X" or "help me understand X" → `/discuss`; "add a note on X", "write up X" or "learn X" → `/learn`; "what should I study today" → `/today`; "test me on X" → `/quiz`.
+
+## Voice Sessions
+The user uses the Claude app's voice mode for deep discussions of vault topics. The goal is understanding (intuition, why it works, when it breaks, connections), not quizzing. When the user wants to discuss or talk through a topic, follow `.claude/skills/discuss/SKILL.md`. In voice mode, replies are read aloud: write plain spoken sentences with no markdown, LaTeX, code, file paths or copy boxes, say equations in words and explain each variable, and keep turns short. The user can add material by voice ("save that", "add a note on X", "add this paper"); the discuss skill says how. Commit and push after each batch of writes, so nothing is lost if the session ends suddenly.
 
 **Commands in a copy box** (standing preference, set 2026-11-12). The user studies on a phone and wants to copy a command with one tap. When you tell the user to run a command (in a chat reply or in a note), put it in its own fenced code block. Write one command per block, with the full topic title filled in and nothing else in the block:
 
