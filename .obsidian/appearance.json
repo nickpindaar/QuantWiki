@@ -3,5 +3,6 @@
   "enabledCssSnippets": [
     "quantwiki"
   ],
-  "theme": "obsidian"
+  "theme": "obsidian",
+  "showRibbon": true
 }
